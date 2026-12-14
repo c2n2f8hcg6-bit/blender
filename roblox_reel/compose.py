@@ -1,0 +1,255 @@
+"""Make captions, music + sound effects, and mux the final reel.
+
+python compose.py audio      -> build/captions.ass, build/music.wav, build/sfx.wav, build/mix.wav
+python compose.py video      -> build/liars_house.mp4 (needs build/frames/f_####.png)
+"""
+import json, math, os, subprocess, sys
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUILD = os.path.join(HERE, "build")
+SR = 48000
+T = json.load(open(os.path.join(BUILD, "timings.json")))
+SHOTS = json.load(open(os.path.join(BUILD, "shots_frames.json")))
+FPS = 30
+DUR = (SHOTS[-1]["f1"]) / FPS
+
+
+def at(name, offset_frames=0):
+    s = next(x for x in SHOTS if x["name"] == name)
+    return (s["f0"] - 1 + offset_frames) / FPS
+
+
+# ----------------------------------------------------------------------------- captions
+def ass_time(t):
+    t = max(0.0, t)
+    h = int(t // 3600)
+    m = int(t % 3600 // 60)
+    s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def captions():
+    head = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Word,Lilita One,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,10,5,5,40,40,0,1
+Style: Key,Lilita One,150,&H0033E1FF,&H0033E1FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,11,5,5,40,40,0,1
+Style: End,Lilita One,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,10,5,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    words = [w for b in T["beats"] for w in b["words"]]
+    words[0]["start"] = 0.0
+    lines = []
+    pop = r"{\pos(540,1180)\fscx65\fscy65\t(0,80,\fscx114\fscy114)\t(80,150,\fscx100\fscy100)}"
+    for i, w in enumerate(words):
+        end = words[i + 1]["start"] if i + 1 < len(words) else w["end"] + 0.4
+        end = min(end, w["end"] + 0.6)
+        txt = w["word"].strip(",.!?:;\"")
+        if not txt:
+            continue
+        style = "Key" if w["key"] else "Word"
+        lines.append(f"Dialogue: 0,{ass_time(w['start'])},{ass_time(end)},{style},,0,0,0,,{pop}{txt}")
+    t_end0 = words[-1]["end"] + 0.45
+    lines.append(f"Dialogue: 0,{ass_time(t_end0)},{ass_time(DUR)},End,,0,0,0,,"
+                 r"{\pos(540,1100)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}FOLLOW FOR")
+    lines.append(f"Dialogue: 0,{ass_time(t_end0 + 0.15)},{ass_time(DUR)},Key,,0,0,0,,"
+                 r"{\pos(540,1250)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}PART 2!")
+    open(os.path.join(BUILD, "captions.ass"), "w").write(head + "\n".join(lines) + "\n")
+    print("captions:", len(lines))
+
+
+# ----------------------------------------------------------------------------- synthesis
+def env_adsr(n, a=0.005, d=0.15, s=0.0, r=0.05):
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / max(a, 1e-4))
+    e *= np.where(t > a, s + (1 - s) * np.exp(-(t - a) / max(d, 1e-4)), 1)
+    tail = int(r * SR)
+    if tail and n > tail:
+        e[-tail:] *= np.linspace(1, 0, tail)
+    return e
+
+
+def tone(freq, dur, kind="sine", **env):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    ph = 2 * np.pi * freq * t
+    if kind == "sine":
+        w = np.sin(ph)
+    elif kind == "square":
+        w = np.sign(np.sin(ph)) * 0.5 + 0.5 * np.sin(ph)
+    elif kind == "tri":
+        w = 2 / np.pi * np.arcsin(np.sin(ph))
+    elif kind == "pluck":
+        w = sum(np.sin(ph * k) / k * (0.75 ** k) for k in range(1, 7))
+    return w * env_adsr(n, **env)
+
+
+def lowpass(x, cutoff):
+    a = math.exp(-2 * math.pi * cutoff / SR)
+    y = np.zeros_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc = (1 - a) * x[i] + a * acc
+        y[i] = acc
+    return y
+
+
+def add(buf, sig, t, gain=1.0):
+    i = int(t * SR)
+    if i >= len(buf):
+        return
+    j = min(len(buf), i + len(sig))
+    buf[i:j] += sig[: j - i] * gain
+
+
+def midi(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+def music(total):
+    bpm = 124
+    beat = 60 / bpm
+    buf = np.zeros(int(total * SR) + SR)
+    prog = [(60, [60, 64, 67]), (55, [55, 59, 62, 67]), (57, [57, 60, 64]), (53, [53, 57, 60, 65])]
+    rng = np.random.default_rng(3)
+    hat = rng.standard_normal(int(0.04 * SR)) * env_adsr(int(0.04 * SR), 0.001, 0.012)
+    hat = hat - lowpass(hat, 6000)
+    kick_n = int(0.18 * SR)
+    tk = np.arange(kick_n) / SR
+    kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tk * 30)) * tk) * np.exp(-tk * 18)
+    melody = [72, 74, 76, 79, 76, 74, 72, 67, 69, 72, 74, 72, 69, 67, 65, 67]
+    t = 0.0
+    bar = 0
+    while t < total:
+        root, chord = prog[bar % 4]
+        for b in range(4):
+            tb = t + b * beat
+            add(buf, kick, tb, 0.55)
+            add(buf, hat, tb + beat / 2, 0.18)
+            add(buf, tone(midi(root - 12), beat * 0.9, "tri", d=0.25, s=0.3), tb, 0.30)
+            for k, n in enumerate(chord):
+                add(buf, tone(midi(n), beat * 0.45, "pluck", d=0.12), tb + beat / 2 + k * 0.012, 0.07)
+        if bar % 2 == 1:
+            for k in range(8):
+                m = melody[(bar * 4 + k) % len(melody)]
+                add(buf, tone(midi(m), beat * 0.4, "square", d=0.09), t + k * beat / 2, 0.035)
+        t += 4 * beat
+        bar += 1
+    buf = buf[: int(total * SR)]
+    fade = int(1.2 * SR)
+    buf[-fade:] *= np.linspace(1, 0, fade)
+    return buf
+
+
+def sweep(f0, f1, dur, kind="sine", gain=1.0):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = f0 * (f1 / f0) ** (t / dur)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    w = np.sin(ph) if kind == "sine" else np.sign(np.sin(ph)) * 0.6
+    return w * env_adsr(n, 0.01, dur * 0.8, 0.4, 0.05) * gain
+
+
+def noise_swell(dur, cutoff=1500, rise=0.6):
+    n = int(dur * SR)
+    x = np.random.default_rng(1).standard_normal(n)
+    x = lowpass(x, cutoff)
+    e = np.minimum(1, np.arange(n) / (rise * n)) * np.linspace(1, 0.2, n)
+    return x / (np.abs(x).max() + 1e-9) * e
+
+
+def sfx(total):
+    buf = np.zeros(int(total * SR) + SR)
+    shrink = sweep(900, 180, 0.42, "square", 0.25) + sweep(700, 140, 0.42, gain=0.3)
+    grow = sweep(200, 1000, 0.5, "square", 0.22) + sweep(160, 800, 0.5, gain=0.3)
+    ding = tone(midi(88), 0.6, "sine", d=0.3) * 0.35
+    ding[: int(0.5 * SR)] += tone(midi(95), 0.5, "sine", d=0.25) * 0.2
+    rumble_n = int(1.4 * SR)
+    rumble = lowpass(np.random.default_rng(5).standard_normal(rumble_n), 120)
+    rumble = rumble / np.abs(rumble).max() * env_adsr(rumble_n, 0.1, 1.0, 0.6, 0.3)
+    whoosh = noise_swell(1.1, 2500)
+    pop = sweep(300, 1200, 0.08, gain=0.4)
+
+    add(buf, shrink, at("house_shrink_demo", 16))
+    add(buf, grow, at("house_grow_demo", 6))
+    for n in ("toby_house_shrink1", "toby_house_shrink2", "toby_house_shrink3"):
+        add(buf, shrink, at(n, 3))
+    add(buf, shrink * 0.8, at("shoebox_reveal"), 0.6)
+    add(buf, pop, at("toby_plan_close"))
+    add(buf, ding, at("toby_plan_close", 2), 0.8)
+    add(buf, grow, at("mansion_grow1", 4))
+    add(buf, grow, at("mansion_grow2", 2))
+    add(buf, whoosh, at("mansion_clouds"), 0.5)
+    for k in range(5):
+        add(buf, ding, at("million_sign", k * 7), 0.5)
+    add(buf, rumble, at("ground_shake"), 0.9)
+    add(buf, whoosh, at("house_rocket"), 0.9)
+    add(buf, grow, at("house_rocket"), 0.8)
+    add(buf, whoosh, at("house_clouds"), 0.7)
+    add(buf, whoosh, at("house_past_max"), 0.7)
+    for k in range(4):
+        add(buf, ding, at("toby_wins", k * 6), 0.5)
+    add(buf, shrink, at("final_shrink", 8))
+    add(buf, pop, at("final_box"))
+    for s in SHOTS[1:]:                       # very soft tick on every cut
+        add(buf, pop * 0.12, (s["f0"] - 1) / FPS)
+    return buf[: int(total * SR)]
+
+
+def run(cmd):
+    print("+", " ".join(cmd)[:200])
+    subprocess.run(cmd, check=True)
+
+
+def audio():
+    captions()
+    total = DUR
+    m = music(total)
+    s = sfx(total)
+    sf.write(os.path.join(BUILD, "music.wav"), (m / np.abs(m).max() * 0.5).astype(np.float32), SR)
+    sf.write(os.path.join(BUILD, "sfx.wav"), (s / max(1, np.abs(s).max()) * 0.6).astype(np.float32), SR)
+    # voice + sfx + music (ducked under the voice), then loudness-normalise the whole mix
+    run(["ffmpeg", "-v", "error", "-y",
+         "-i", os.path.join(BUILD, "voice.wav"), "-i", os.path.join(BUILD, "music.wav"),
+         "-i", os.path.join(BUILD, "sfx.wav"),
+         "-filter_complex",
+         "[0]aresample=48000,apad,asplit=2[v][vk];"
+         "[1]volume=0.55[m];[m][vk]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=300[md];"
+         "[2]volume=0.9[s];[v][md][s]amix=inputs=3:normalize=0:duration=shortest,"
+         f"atrim=0:{total:.3f}[out]",
+         "-map", "[out]", "-ar", "48000", os.path.join(BUILD, "premix.wav")])
+    # two-pass loudnorm to -14 LUFS, true peak -1.5 dBFS
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(BUILD, "premix.wav"), "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    js = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(BUILD, "premix.wav"), "-af",
+         f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
+         f"measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true",
+         "-ar", "48000", os.path.join(BUILD, "mix.wav")])
+
+
+def video():
+    out = os.path.join(BUILD, "liars_house.mp4")
+    ass = os.path.join(BUILD, "captions.ass").replace(":", "\\:")
+    fonts = os.path.join(HERE, "assets")
+    run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", os.path.join(BUILD, "frames", "f_%04d.png"),
+         "-i", os.path.join(BUILD, "mix.wav"),
+         "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,subtitles='{ass}':fontsdir='{fonts}',format=yuv420p",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", "30",
+         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    {"audio": audio, "video": video}[sys.argv[1]]()

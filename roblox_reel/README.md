@@ -1,0 +1,27 @@
+# The Liar's House: a Roblox-style story reel made in Blender
+
+A 9:16, ~80 s "In this town…" story reel built entirely from code. It copies the format of the three
+reference TikToks (see `REEL_ANALYSIS.md`) and tells a new story: in this town, every lie shrinks your house.
+
+| File | What it does |
+|---|---|
+| `REEL_ANALYSIS.md` | Measured breakdown of the 3 reference reels and the formula copied |
+| `story.json` | The script: 25 narration beats, each with its shot names (`*word*` = yellow caption) |
+| `make_voice.py` | Narration with Kokoro TTS (local), one clip per beat → `build/voice.wav`, `build/timings.json` |
+| `build_scene.py` | Builds the whole film procedurally in Blender: town, blocky characters with face swaps, props, 51 animated shots → `build/reel.blend` |
+| `render.py` | EEVEE render of previews or frame ranges → `build/frames/` |
+| `compose.py` | One-word pop captions (ASS), synth music bed + SFX, loudness to −14 LUFS, final mux → `build/liars_house.mp4` |
+| `assets/LilitaOne-Regular.ttf` | Caption font (SIL Open Font License, `assets/OFL.txt`) |
+
+## Rebuild
+```bash
+pip install kokoro-onnx soundfile        # Python 3.11 env for TTS
+pip install bpy pillow                   # Python 3.11 env for Blender (bpy 5.0)
+python make_voice.py kokoro-v1.0.onnx voices-v1.0.bin build    # model files: github.com/thewh1teagle/kokoro-onnx releases
+python build_scene.py
+python render.py range 1 2386 67 3       # 720x1280, 3 TAA samples (upscaled to 1080x1920 at mux)
+python compose.py audio
+python compose.py video
+```
+Open `build/reel.blend` in Blender 5.0 to tweak any shot by hand. Shots are keyed between the frame
+ranges in `build/shots_frames.json`.
