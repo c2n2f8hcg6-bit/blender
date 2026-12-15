@@ -459,5 +459,6 @@
  "true_peak": -2.0,
  "narration_file": "assets/voice/ep2_narration_david.mp3",
  "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
- "squeak_dir": "assets/voice"
+ "squeak_dir": "assets/voice",
+ "squeak_file": "assets/voice/local/patryk_call.wav"
 }
