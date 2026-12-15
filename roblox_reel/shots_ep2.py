@@ -53,8 +53,8 @@ def squeak_anim(f0, after="smile"):
     PATRYK.face(f0 + 17, after)
     for e, sgn in zip(PATRYK.ears, (1, -1)):
         key_rot(e, f0, (math.radians(-6), math.radians(-10 * sgn), 0), "BEZIER")
-        key_rot(e, f0 + 4, (math.radians(-26), math.radians(-24 * sgn), 0), "BEZIER")
-        key_rot(e, f0 + 12, (math.radians(-2), math.radians(-6 * sgn), 0), "BEZIER")
+        key_rot(e, f0 + 4, (math.radians(-26), math.radians(12 * sgn), 0), "BEZIER")     # spread outward
+        key_rot(e, f0 + 12, (math.radians(-2), math.radians(-14 * sgn), 0), "BEZIER")
         key_rot(e, f0 + 18, (math.radians(-6), math.radians(-10 * sgn), 0), "CONSTANT")
     loc = Vector(PATRYK.root.location)
     key_loc(PATRYK.root, f0, loc, "BEZIER")
