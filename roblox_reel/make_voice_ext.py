@@ -167,6 +167,13 @@ if story.get("squeak_file") and os.path.exists(os.path.join(HERE, story["squeak_
     orig = load(os.path.join(HERE, story["squeak_file"]))
     squeaks = {m: orig for m in squeaks}
     print("using the original call", story["squeak_file"])
+# named calls per beat ("call": "patryk"): {"file": committed clip, "local": optional original, not in git}
+calls = {}
+for name_, c_ in story.get("calls", {}).items():
+    loc_ = c_.get("local") and os.path.join(HERE, c_["local"])
+    use_ = loc_ if loc_ and os.path.exists(loc_) else os.path.join(HERE, c_["file"])
+    calls[name_] = load(use_)
+    print("call", name_, os.path.relpath(use_, HERE))
 narr_rms = np.sqrt((take ** 2).mean() / max(1e-9, (np.abs(take) > 0.02).mean()))
 chunks = [np.zeros(int(LEAD_IN * SR), dtype=np.float32)]
 t = LEAD_IN
@@ -176,7 +183,7 @@ old_t = json.load(open(os.path.join(out_dir, "timings.json"))) if KEEP else None
 placed = []
 for i, beat in enumerate(story["beats"]):
     if "squeak" in beat:
-        a = squeaks[beat["squeak"]]
+        a = calls[beat["call"]] if "call" in beat else squeaks[beat["squeak"]]
         a = a / (np.sqrt((a[np.abs(a) > 0.02] ** 2).mean()) + 1e-9) * narr_rms * 0.9
         kind = "squeak"
     else:

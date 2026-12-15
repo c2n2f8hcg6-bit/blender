@@ -80,3 +80,27 @@ export REEL_STORY=story_ep4.json REEL_BUILD=build_ep4
 python make_voice_ext.py build_ep4 && python build_scene.py && python render.py range 1 2090 67 3
 python compose.py audio && python compose.py video      # -> build_ep4/locked_in.mp4
 ```
+
+## Episode 5: "Views Town"
+Nobody in town looks up from their phone: the only thing that matters is views. Patryk the bunny gets ten
+million for saying his name, then Sardino Sprintino (a sardine in red sneakers, an original meme creature)
+gets fifty million. Everyone fights for number one with bigger stunts and crazier memes, but nobody has a
+real friend, except Mia, who has zero views and flies her kite. When the WiFi goes down the town panics,
+hears her laughing and, for the first time, looks up. Someone secretly films it, and the video hits one
+billion views; Mia doesn't even know. Who filmed it?
+
+| File | What it does |
+|---|---|
+| `story_ep5.json` | Script (21 beats, 40 shots), labels, SFX cues, named calls, no music, end card |
+| `shots_ep5.py` | Cast (Patryk, Sardino Sprintino, Mia, creators, the hooded filmer), phones, view bubbles, the town-hall leaderboard screen, WiFi tower, shots |
+| `assets/voice/ep5_narration_david.mp3`, `ep5_narration_words.json` | ElevenLabs take and its word timestamps |
+| `assets/voice/ep5_sardino_call.wav` | ElevenLabs "Sardino Sprintino!" call ("Gianmarco - Roman Italian Male") |
+
+Beats can name a call (`"call": "patryk"`); the story's `calls` map gives the committed clip and an
+optional local original (not in git) that is used when present.
+
+```bash
+export REEL_STORY=story_ep5.json REEL_BUILD=build_ep5
+python make_voice_ext.py build_ep5 && python build_scene.py && python render.py range 1 1955 67 3
+python compose.py audio && python compose.py video      # -> build_ep5/views_town.mp4
+```
