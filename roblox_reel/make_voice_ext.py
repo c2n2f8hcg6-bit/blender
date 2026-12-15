@@ -12,6 +12,7 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 out_dir = sys.argv[1]
+KEEP = "--keep-timings" in sys.argv[2:]   # frames already rendered: re-place audio, keep timings.json
 os.makedirs(out_dir, exist_ok=True)
 story = json.load(open(os.path.join(HERE, os.environ.get("REEL_STORY", "story.json"))))
 SR = 24000
@@ -127,7 +128,16 @@ chunks = [np.zeros(int(LEAD_IN * SR), dtype=np.float32)]
 t = LEAD_IN
 beats_out = []
 li = 0
+old_t = json.load(open(os.path.join(out_dir, "timings.json"))) if KEEP else None
 for i, beat in enumerate(story["beats"]):
+    if KEEP:
+        t = old_t["beats"][i]["start"]
+        if len(chunks) > 1:
+            have = sum(len(c) for c in chunks) / SR
+            chunks.append(np.zeros(max(0, int((t - have) * SR)), dtype=np.float32))
+            if t < have:           # previous clip ran long: overlap by trimming its tail
+                cut = int((have - t) * SR)
+                chunks[-2] = chunks[-2][: max(0, len(chunks[-2]) - cut)]
     if "squeak" in beat:
         a = squeaks[beat["squeak"]]
         a = a / (np.sqrt((a[np.abs(a) > 0.02] ** 2).mean()) + 1e-9) * narr_rms * 0.9
@@ -153,12 +163,22 @@ for i, beat in enumerate(story["beats"]):
     beats_out.append({"index": i, "start": round(t, 3), "end": round(t + dur, 3), "shots": beat["shots"],
                       "words": words, "kind": kind})
     gap = GAP + beat.get("pause", 0.0)
+    if KEEP:
+        chunks += [a.astype(np.float32), np.zeros(0, dtype=np.float32)]
+        continue
     chunks += [a.astype(np.float32), np.zeros(int(gap * SR), dtype=np.float32)]
     print(f"beat {i:2d} {kind:9s} {dur:5.2f}s  {clean(beat.get('narration', beat['text']))[:60]}")
     t += dur + gap
 
 chunks.append(np.zeros(int(0.5 * SR), dtype=np.float32))
 full = np.concatenate(chunks)
+if KEEP:
+    n = int(round(old_t["duration"] * SR))
+    full = np.pad(full, (0, max(0, n - len(full))))[:n]
+    full = full / max(1.0, np.abs(full).max() / 0.97)
+    sf.write(os.path.join(out_dir, "voice.wav"), full, SR)
+    print("voice re-placed on the existing timings,", round(n / SR, 2), "s")
+    sys.exit(0)
 full = full / max(1.0, np.abs(full).max() / 0.97)
 sf.write(os.path.join(out_dir, "voice.wav"), full, SR)
 total = len(full) / SR
