@@ -131,6 +131,8 @@ def midi(m):
 
 def music(total):
     cfg = STORY.get("music", {})
+    if cfg is False:                   # "music": false -> voice and sound effects only
+        return np.zeros(int(total * SR))
     bpm = cfg.get("bpm", 124)
     beat = 60 / bpm
     buf = np.zeros(int(total * SR) + SR)
@@ -295,7 +297,7 @@ def audio():
     total = DUR
     m = music(total)
     s = sfx(total)
-    sf.write(os.path.join(BUILD, "music.wav"), (m / np.abs(m).max() * 0.5).astype(np.float32), SR)
+    sf.write(os.path.join(BUILD, "music.wav"), (m / max(1e-9, np.abs(m).max()) * 0.5).astype(np.float32), SR)
     sf.write(os.path.join(BUILD, "sfx.wav"), (s / max(1, np.abs(s).max()) * 0.6).astype(np.float32), SR)
     # voice + sfx + music (ducked under the voice), then loudness-normalise the whole mix
     run(["ffmpeg", "-v", "error", "-y",

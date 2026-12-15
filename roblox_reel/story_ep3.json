@@ -355,17 +355,7 @@
    0.9
   ]
  ],
- "music": {
-  "bpm": 122,
-  "mode": "minor"
- },
- "duck_music": [
-  [
-   "p2_night_town",
-   "p2_max_smirk",
-   0.4
-  ]
- ],
+ "music": false,
  "loudness": -12,
  "true_peak": -2.0,
  "end_card": [
