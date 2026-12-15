@@ -273,15 +273,23 @@ box("GfTable", (3.6, 2.0, 0.2), (-132, 10.2, 2.4), C["pink"], bevel=0.05)
 for tx in (-1.5, 1.5):
     for ty in (-0.7, 0.7):
         box(f"GfLeg{tx}{ty}", (0.18, 0.18, 2.3), (-132 + tx, 10.2 + ty, 1.15), C["white"], bevel=0.03)
-prim("sphere", "Bowl", (-132.4, 10.2, 3.35), (0.85, 0.85, 0.8), see_through(hexc("#bfeaff"), 0.14), sub=3,
-     smooth=True)
-prim("cyl", "BowlWater", (-132.4, 10.2, 3.2), (0.75, 0.75, 0.6), see_through(hexc("#3fb6ff"), 0.25), seg=20)
-FISH = empty("Fish", (-132.4, 10.2, 3.35))
-prim("sphere", "FishBody", (0, 0, 0), (0.3, 0.16, 0.22), mat(hexc("#ff8a1f"), emit=0.6), FISH, sub=2, smooth=True)
-prim("cone", "FishTail", (0.36, 0, 0), (0.18, 0.06, 0.22), mat(hexc("#ff8a1f"), emit=0.6), FISH,
-     rot=(0, math.radians(-90), 0), seg=4)
-prim("sphere", "FishEye", (-0.18, -0.13, 0.06), (0.05, 0.03, 0.05), C["black"], FISH, sub=1)
-prim("cone", "FishHat", (-0.05, 0, 0.32), (0.11, 0.11, 0.26), C["yellow"], FISH, seg=10)
+BOWL = prim("sphere", "Bowl", (-132.6, 10.2, 3.5), (1.02, 1.02, 0.96), see_through(hexc("#e6f8ff"), 0.06), sub=3,
+             smooth=True)
+BOWL_W = prim("cyl", "BowlWater", (-132.6, 10.2, 3.3), (0.9, 0.9, 0.72), see_through(hexc("#5cc4ff"), 0.12), seg=20)
+for o_ in (BOWL, BOWL_W):              # glass must not shade the fish inside it
+    o_.visible_shadow = False
+    bsdf_ = o_.active_material.node_tree.nodes["Principled BSDF"]
+    bsdf_.inputs["Roughness"].default_value = 0.2
+    bsdf_.inputs["Specular IOR Level"].default_value = 0.08
+FISH = empty("Fish", (-132.6, 10.2, 3.45))
+FISH_M = mat(hexc("#ff8a00"), emit=0.8, rough=0.8)
+prim("sphere", "FishBody", (0, 0, 0), (0.42, 0.23, 0.31), FISH_M, FISH, sub=2, smooth=True)
+prim("cone", "FishTail", (0.5, 0, 0), (0.25, 0.08, 0.3), FISH_M, FISH, rot=(0, math.radians(-90), 0), seg=4)
+prim("cone", "FishFin", (0.02, 0, 0.3), (0.16, 0.05, 0.16), FISH_M, FISH, seg=4)
+for ey_ in (-1, 1):
+    prim("sphere", f"FishEyeW{ey_}", (-0.25, 0.17 * ey_, 0.08), (0.09, 0.05, 0.09), C["white"], FISH, sub=1)
+    prim("sphere", f"FishEye{ey_}", (-0.29, 0.2 * ey_, 0.08), (0.05, 0.03, 0.05), C["black"], FISH, sub=1)
+prim("cone", "FishHat", (-0.08, 0, 0.44), (0.15, 0.15, 0.34), C["yellow"], FISH, seg=10)
 prim("cyl", "GfCake", (-131.0, 10.0, 2.85), (0.55, 0.55, 0.7), C["white"], seg=16)
 prim("cyl", "GfCakeTop", (-131.0, 10.0, 3.22), (0.57, 0.57, 0.08), C["pink"], seg=16)
 prim("cyl", "GfCandle", (-131.0, 10.0, 3.55), (0.06, 0.06, 0.55), C["blue"], seg=8)
@@ -490,6 +498,26 @@ def huss_mouth(a, f0, base="smirk"):
         a.face(f0 + dt + 4, base)
 
 
+HUSS_HITS = (1, 7, 13, 29, 36, 42)     # frames (from the beat start) where each HUSS of the call lands
+HUSS_CUT = 29                          # second triplet: jump-cut to a new angle, like the meme edit
+
+
+def huss_cam(f0, f1, a, b, punch=1.22):
+    """Two angles, hard cut on the second HUSS triplet, a snap zoom on every HUSS."""
+    fc = f0 + HUSS_CUT
+    cam(f0, fc - 1, *a[:4], lens=a[4])
+    cam(fc, f1, *b[:4], lens=b[4])
+    for dt in HUSS_HITS:
+        f = f0 + dt
+        L = a[4] if f < fc else b[4]
+        if f - 1 > f0 and f - 1 != fc - 1:
+            key(cam_data, "lens", f - 1, L, "CONSTANT")
+        key(cam_data, "lens", f, L * punch, "BEZIER")
+        key(cam_data, "lens", f + 5, L, "CONSTANT" if f + 5 == fc - 1 else "BEZIER")
+    key(cam_data, "lens", fc - 1, a[4], "CONSTANT")
+    key(cam_data, "lens", f1, b[4], "CONSTANT")
+
+
 def dance(a, f0, f1, k=0, used=None):
     period = 12 + (k % 3) * 2
     ph = (k * 5) % period
@@ -595,7 +623,7 @@ def e4_goldfish(f0, f1, used):
         a = CROWD[29 - k]
         place(a, f0, V(-132 + dx, 10.6, 0.3), fac, "grin", used)
         a.cheer(f0 + 2 * k, f1, 12)
-    cam(f0, f1, V(-131.2, 4.4, 4.8), V(-132.2, 10.6, 4.0), V(-131.7, 6.2, 4.3), V(-132.3, 10.4, 3.8), lens=30)
+    cam(f0, f1, V(-131.7, 5.6, 4.5), V(-132.4, 10.3, 2.95), V(-132.0, 6.9, 4.2), V(-132.5, 10.3, 3.0), lens=30)
 
 
 @scene()
@@ -613,7 +641,8 @@ def e4_huss_dribble(f0, f1, used):
     pos = leo_on_court(f0, used, V(-44, 16.5, COURT_Z), 8, "smirk")
     dribble(LEO, f0, f1, pos, 8, used, period=7)
     huss_mouth(LEO, f0)
-    cam(f0, f1, V(-42.2, 11.6, 1.4), V(-44, 16.5, 3.9), V(-42.8, 12.6, 1.6), V(-44, 16.5, 4.1), lens=24)
+    huss_cam(f0, f1, (V(-38.6, 8.8, 4.6), V(-44, 16.5, 3.4), V(-39.2, 9.6, 4.5), V(-44, 16.5, 3.5), 30),
+             (V(-41.7, 10.2, 1.3), V(-44, 16.5, 3.6), V(-42.0, 10.9, 1.4), V(-44, 16.5, 3.7), 22))
 
 
 @scene()
@@ -637,7 +666,8 @@ def e4_huss_cross(f0, f1, used):
     pos = leo_on_court(f0, used, V(-44, 16, COURT_Z), -20, "smirk")
     dribble(LEO, f0, f1, pos, -20, used, period=8, cross=True)
     huss_mouth(LEO, f0)
-    cam(f0, f1, V(-37.2, 10.4, 4.0), V(-44, 16, 3.4), V(-37.9, 10.9, 4.1), V(-44, 16, 3.5), lens=26)
+    huss_cam(f0, f1, (V(-37.2, 10.4, 4.0), V(-44, 16, 3.4), V(-37.9, 10.9, 4.1), V(-44, 16, 3.5), 26),
+             (V(-45.8, 10.0, 1.3), V(-44, 16, 3.6), V(-45.6, 10.7, 1.4), V(-44, 16, 3.7), 22))
 
 
 @scene()
@@ -685,8 +715,8 @@ def e4_huss_swish(f0, f1, used):
     huss_mouth(LEO, f0)
     fe = shoot(LEO, f0 + 14, pos, 180, RIM, used, flight=24)
     swish(NET, fe)
-    cam(f0, f0 + 16, V(-41.2, 19.2, 6.2), V(-44.5, 13.2, 5.2), V(-41.8, 19.6, 6.8), V(-44.3, 15, 6.0), lens=28)
-    cam(f0 + 16, f1, V(-41.8, 19.6, 6.8), V(-44.3, 15, 6.0), V(-42.2, 19.6, 7.4), V(-44, 21.7, 7.1), lens=28, lens1=34)
+    huss_cam(f0, f1, (V(-41.2, 19.2, 6.2), V(-44.5, 13.2, 5.2), V(-41.8, 19.6, 6.8), V(-44.3, 15, 6.0), 28),
+             (V(-42.4, 17.6, 4.6), V(-44, 21.6, 7.2), V(-42.6, 18.0, 4.8), V(-44, 21.7, 7.1), 30))
 
 
 @scene()
@@ -809,9 +839,8 @@ def e4_final_shot(f0, f1, used):
     key_loc(OPP1.root, f0 + 22, V(101.4, -53.8, AZ + 0.9), "BEZIER")
     key_loc(OPP1.root, f0 + 32, V(101.4, -53.8, AZ), "CONSTANT")
     fe = shoot(LEO, f0 + 20, LEO_P, 0, ARIM, used, flight=46, gather=10, z0=AZ, make=False, jump=1.3)
-    mid = f0 + 24
-    cam(f0, mid, V(106.4, -46.4, 3.0), V(100, -50.5, 5.0), V(105.6, -48.6, 4.4), V(100, -52.5, 6.6), lens=26)
-    cam(mid, f1, V(105.6, -48.6, 4.4), V(100, -52.5, 6.6), V(103.6, -55.0, 6.8), V(100, -61.0, 8.2), lens=26, lens1=30)
+    huss_cam(f0, f1, (V(106.4, -46.4, 3.0), V(100, -50.5, 5.0), V(105.8, -47.4, 3.6), V(100, -51.5, 5.8), 26),
+             (V(95.6, -49.0, 4.6), V(100, -55.0, 7.6), V(96.6, -54.0, 6.6), V(100, -61.0, 8.2), 26))
 
 
 @scene(night=False)
@@ -898,7 +927,8 @@ def e4_huss_alone(f0, f1, used):
     pos = leo_on_court(f0, used, V(-44, 15.8, COURT_Z), 0, "smirk")
     dribble(LEO, f0, f1, pos, 0, used, period=7)
     huss_mouth(LEO, f0)
-    cam(f0, f1, V(-44.8, 4.2, 6.0), V(-44, 16, 3.6), V(-44.4, 9.4, 4.6), V(-44, 16, 3.9), lens=30)
+    huss_cam(f0, f1, (V(-44.8, 4.2, 6.0), V(-44, 16, 3.6), V(-44.6, 6.0, 5.6), V(-44, 16, 3.7), 30),
+             (V(-41.6, 9.8, 1.3), V(-44, 15.8, 3.6), V(-41.9, 10.5, 1.4), V(-44, 15.8, 3.7), 22))
 
 
 def scout_dark(f0, used, pos=V(-50.4, 26.4, 0.25), facing=35):

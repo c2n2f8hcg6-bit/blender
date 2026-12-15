@@ -109,6 +109,22 @@ for i, c in enumerate(cuts):
 
 # exact line cuts and word times when the take came with word timestamps ([word, start, end])
 WORDS = None
+
+
+def snap_to_silence(a, s, e, first_on, last_on, prev_end, thr_db=-46):
+    """Word timestamps are coarse: a line can end on the first sound of the next word, or
+    begin after its own first sound has started. Move each edge into the nearest real gap."""
+    i0, i1 = int(last_on * SR), int(e * SR)
+    gaps = [g for g in silences(a[i0:i1], thr_db, 0.05) if g[0] > 0.1]
+    if gaps and gaps[-1][1] < (i1 - i0) / SR - 0.015:    # sound after the last gap = a leak
+        e = last_on + min(gaps[-1][0] + 0.06, gaps[-1][1])
+    w0 = max(prev_end + 0.01, first_on - 0.35, 0.0)
+    gaps = silences(a[int(w0 * SR):int((first_on + 0.03) * SR)], thr_db, 0.04)
+    if gaps:                                                 # start just before the first sound
+        s = w0 + max(gaps[-1][0], gaps[-1][1] - 0.04)
+    return s, e
+
+
 if story.get("narration_words"):
     allw = json.load(open(os.path.join(HERE, story["narration_words"])))
     WORDS, segs, q = [], [], 0
@@ -120,6 +136,9 @@ if story.get("narration_words"):
         nxt = allw[q][1] if q < len(allw) else len(take) / SR
         s = max(0.0, ws_[0][1] - 0.06)
         e = min(len(take) / SR, ws_[-1][2] + 0.12, nxt - 0.03)
+        if segs:                                   # the earlier line's audio may run past its timestamp
+            s = min(s, max(segs[-1][1] + 0.02, ws_[0][1] - 0.35))
+        s, e = snap_to_silence(take, s, e, ws_[0][1], ws_[-1][1], segs[-1][1] if segs else -1.0)
         segs.append((s, e))
         WORDS.append([(w[1] - s, w[2] - s) for w in ws_])
     assert q == len(allw), "narration_words do not match the narration lines"
@@ -164,6 +183,11 @@ for i, beat in enumerate(story["beats"]):
         s, e = segs[li]
         a = take[int(s * SR):int(e * SR)]
         a = a if WORDS else tighten(a)
+        if WORDS:                                  # click-free edges
+            nf = int(0.012 * SR)
+            a = a.copy()
+            a[:nf] *= np.linspace(0, 1, nf)
+            a[-nf:] *= np.linspace(1, 0, nf)
         li += 1
         kind = "narration"
     dur = len(a) / SR
