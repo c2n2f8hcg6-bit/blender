@@ -47,6 +47,21 @@ ALL_FACES = list(FACES)
 PATRYK = Actor("Patryk", "red", "fur", skin="fur", hair=None, extras=[hoodie_bunny, bunny], faces=ALL_FACES)
 
 
+def squeak_anim(f0, after="smile"):
+    """Patryk shouts his name: mouth open, ears jump, a little hop."""
+    PATRYK.face(f0, "open")
+    PATRYK.face(f0 + 17, after)
+    for e, sgn in zip(PATRYK.ears, (1, -1)):
+        key_rot(e, f0, (math.radians(-6), math.radians(-10 * sgn), 0), "BEZIER")
+        key_rot(e, f0 + 4, (math.radians(-26), math.radians(-24 * sgn), 0), "BEZIER")
+        key_rot(e, f0 + 12, (math.radians(-2), math.radians(-6 * sgn), 0), "BEZIER")
+        key_rot(e, f0 + 18, (math.radians(-6), math.radians(-10 * sgn), 0), "CONSTANT")
+    loc = Vector(PATRYK.root.location)
+    key_loc(PATRYK.root, f0, loc, "BEZIER")
+    key_loc(PATRYK.root, f0 + 5, loc + V(0, 0, 0.35), "BEZIER")
+    key_loc(PATRYK.root, f0 + 10, loc, "CONSTANT")
+
+
 def ear_flop(f0, f1, period=10, amt=14):
     f, s = f0, 1
     while f <= f1:
@@ -435,8 +450,8 @@ def patryk_intro(f0, f1, used):
 def patryk_bunny(f0, f1, used):
     max_top(f0, 9.0)
     with_button(PATRYK, f0, P_YARD, 0, "pbutton", used, "neutral")
-    PATRYK.face(f0 + 10, "smile")
-    ear_flop(f0 + 4, f1, 10, 16)
+    squeak_anim(f0, "smile")
+    ear_flop(f0 + 20, f1, 10, 16)
     h = P_YARD + V(0, 0, 5.2)
     cam(f0, f1, h + V(0.4, -5.2, -0.1), h, h + V(0.3, -4.2, -0.1), h, lens=32)
 
@@ -532,6 +547,7 @@ def patryk_shock_zoom(f0, f1, used):
     max_top(f0, 90.0)
     PATRYK.place(f0, P_YARD + V(0, -2.5, 0), 0, "shock")
     PATRYK.arms_pose(f0, (0, -40, 0), (0, 40, 0), "CONSTANT")
+    squeak_anim(f0, "shock")
     used.add(PATRYK)
     cam(f0, f0 + 6, V(0, 0.5, 4.9), V(0, 8, 4.9), V(0, 4.8, 4.9), V(0, 8, 4.9), lens=30, lens1=40)
     shake(f0 + 6, f1, V(0, 4.8, 4.9), 0.08)
@@ -698,6 +714,7 @@ def patryk_no(f0, f1, used):
     PATRYK.place(f0, V(21.5, 5.0, 0.25), 25, "shock")
     PATRYK.arms_pose(f0, (-70, 0, -10), (-70, 0, 10), "CONSTANT")
     key_rot(PATRYK.neck, f0, (math.radians(-14), 0, 0))
+    squeak_anim(f0, "shock")
     used.add(PATRYK)
     cam(f0, f1, V(23.4, 1.2, 4.2), V(21.5, 5.0, 4.9), V(23.1, 2.0, 4.3), V(21.5, 5.0, 4.9), lens=32)
 
@@ -752,8 +769,8 @@ def patryk_alone(f0, f1, used):
     key_loc(bp, f0, M_TOP + rotz(STAND_OFF, -10))
     key_rot(bp, f0, (0, 0, math.radians(-10)))
     used.add(bp)
-    PATRYK.place(f0, V(21.5, 5.0, 0.25), 15, "sad")
-    key_rot(PATRYK.neck, f0, (math.radians(10), 0, 0))
+    PATRYK.place(f0, V(21.5, 5.0, 0.25), 15, "shock")
+    squeak_anim(f0, "sad")
     used.add(PATRYK)
     cam(f0, f1, V(21.0, 1.5, 4.7), V(21.5, 5.0, 4.4), V(19.5, -3.5, 5.6), V(21.5, 5.0, 4.0), lens=32, lens1=28)
 
@@ -842,3 +859,32 @@ def patryk_camera(f0, f1, used):
     for s_ in SPARKS:
         key_scale(s_, f0, 0.8, "CONSTANT")
     cam(f0, f1, V(-0.6, 3.5, 4.8), V(-0.4, 10.5, 3.9), V(-0.5, 5.0, 4.7), V(-0.4, 10.5, 4.0), lens=30)
+
+
+@shot
+def patryk_squeak_podium(f0, f1, used):
+    PATRYK.place(f0, V(100, -64.5, 0.8), 180, "open")
+    PATRYK.arms_pose(f0, (-150, 0, -15), (-150, 0, 15), "CONSTANT")
+    squeak_anim(f0, "shock")
+    used.add(PATRYK)
+    h = V(100, -64.5, 5.9)
+    cam(f0, f1, h + V(0.6, 3.6, 0.1), h, h + V(0.4, 2.9, 0.1), h, lens=32)
+
+
+@shot
+def patryk_wave(f0, f1, used):
+    mtn(f0, used)
+    street(f0, used)
+    with_button(PATRYK, f0, P_YARD, 0, "pbutton", used, "grin")
+    _, red, gold = BTN["pbutton"]
+    key(red, "hide_render", f0, True)
+    key(gold, "hide_render", f0, False)
+    squeak_anim(f0, "grin")
+    PATRYK.wave(f0 + 2, f1, 10)
+    sp = PROPS["sparkle"]
+    key_loc(sp, f0, P_YARD + STAND_OFF)
+    used.add(sp)
+    for s_ in SPARKS:
+        key_scale(s_, f0, 0.8, "CONSTANT")
+    h = P_YARD + V(0, 0, 4.4)
+    cam(f0, f1, h + V(0.3, -6.2, 0.2), h, h + V(0.2, -7.2, 0.4), h, lens=30)

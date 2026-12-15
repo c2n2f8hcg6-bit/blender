@@ -1,2 +1,5 @@
 *.ttf -filter -diff -merge binary
 *.mp4 -filter -diff -merge binary
+*.mp3 -filter -diff -merge binary
+*.wav -filter -diff -merge binary
+*.m4a -filter -diff -merge binary

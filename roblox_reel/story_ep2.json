@@ -7,42 +7,50 @@
  "beats": [
   {
    "text": "In this town, everyone got a *button*!",
-   "speed": 1.35,
    "shots": [
     "town_dive",
     "street_buttons"
-   ]
+   ],
+   "narration": "[dramatic] In this town... everyone got a button!"
   },
   {
    "text": "Press it, and you get *a million dollars*!",
-   "speed": 1.33,
    "label": "$1,000,000",
    "shots": [
     "press_demo"
-   ]
+   ],
+   "narration": "Press it, and you get a million dollars!"
   },
   {
    "text": "But somebody in town *disappears*!",
-   "speed": 1.31,
    "pause": 0.2,
    "shots": [
     "poof_demo"
-   ]
+   ],
+   "narration": "But somebody in town... disappears."
   },
   {
    "text": "On day one, everyone pressed it.",
    "label": "DAY 1",
    "shots": [
     "press_row"
-   ]
+   ],
+   "narration": "On day one, everyone pressed it."
   },
   {
    "text": "Everyone except *Patryk*. The *bunny*.",
    "shots": [
-    "patryk_intro",
-    "patryk_bunny"
+    "patryk_intro"
    ],
-   "pause": 0.25
+   "pause": 0.25,
+   "narration": "Everyone... except Patryk. The bunny."
+  },
+  {
+   "text": "*PATRYK!*",
+   "squeak": "happy",
+   "shots": [
+    "patryk_bunny"
+   ]
   },
   {
    "text": "His best friend *Max* pressed it *ten times*,",
@@ -50,19 +58,22 @@
    "shots": [
     "max_press_fast",
     "max_cash"
-   ]
+   ],
+   "narration": "His best friend Max pressed it ten times,"
   },
   {
    "text": "and built the *biggest mansion* in town.",
    "shots": [
     "mansion_rise"
-   ]
+   ],
+   "narration": "and built the biggest mansion in town."
   },
   {
    "text": "But the town was getting *quiet*.",
    "shots": [
     "poof_walker"
-   ]
+   ],
+   "narration": "But the town was getting... quiet."
   },
   {
    "text": "By day three, half the houses were *empty*.",
@@ -70,12 +81,20 @@
    "shots": [
     "night_street",
     "night_patryk"
-   ]
+   ],
+   "narration": "By day three, half the houses were empty."
   },
   {
    "text": "Then Patryk noticed something *terrifying*.",
    "shots": [
-    "patryk_think",
+    "patryk_think"
+   ],
+   "narration": "Then Patryk noticed something terrifying."
+  },
+  {
+   "text": "*PATRYK?!*",
+   "squeak": "scared",
+   "shots": [
     "patryk_shock_zoom"
    ]
   },
@@ -85,25 +104,36 @@
     "flash_poof1",
     "flash_poof2"
    ],
-   "pause": 0.2
+   "pause": 0.2,
+   "narration": "Every single person who vanished... had pressed the button."
   },
   {
    "text": "Every press was a bet on *your own life*.",
    "shots": [
     "button_extreme"
-   ]
+   ],
+   "narration": "Every press was a bet on your own life."
   },
   {
    "text": "Patryk ran to the town square to *warn everyone*.",
    "shots": [
     "patryk_run",
     "patryk_podium"
-   ]
+   ],
+   "narration": "Patryk ran to the town square to warn everyone."
   },
   {
    "text": "\"*Stop pressing!* It's taking *us*!\"",
    "shots": [
     "patryk_shout"
+   ],
+   "narration": "[shouting] \"Stop pressing! It's taking us!\""
+  },
+  {
+   "text": "*PATRYK?!*",
+   "squeak": "scared",
+   "shots": [
+    "patryk_squeak_podium"
    ]
   },
   {
@@ -111,7 +141,8 @@
    "shots": [
     "crowd_poof"
    ],
-   "pause": 0.2
+   "pause": 0.2,
+   "narration": "They laughed... and pressed it again."
   },
   {
    "text": "By day seven, only *two* people were left.",
@@ -119,26 +150,36 @@
    "shots": [
     "empty_square",
     "empty_aerial"
-   ]
+   ],
+   "narration": "By day seven, only two people were left."
   },
   {
    "text": "Patryk, and *Max*.",
    "shots": [
     "two_shot"
    ],
-   "pause": 0.2
+   "pause": 0.2,
+   "narration": "Patryk... and Max."
   },
   {
    "text": "Max had pressed it *ninety-nine* times.",
    "label": "$99,000,000",
    "shots": [
     "money_mountain"
-   ]
+   ],
+   "narration": "Max had pressed it ninety-nine times."
   },
   {
    "text": "One more, and he'd have *one hundred million*.",
    "shots": [
-    "max_reach",
+    "max_reach"
+   ],
+   "narration": "One more, and he'd have one hundred million."
+  },
+  {
+   "text": "*PATRYK?!*",
+   "squeak": "scared",
+   "shots": [
     "patryk_no"
    ]
   },
@@ -146,7 +187,8 @@
    "text": "Patryk begged him. \"*Don't*.\"",
    "shots": [
     "patryk_beg"
-   ]
+   ],
+   "narration": "Patryk begged him. [whispers] \"Don't.\""
   },
   {
    "text": "Max smiled, and *pressed* it.",
@@ -154,28 +196,39 @@
     "max_smile",
     "press_close"
    ],
-   "pause": 0.35
+   "pause": 0.35,
+   "narration": "Max smiled... and pressed it."
   },
   {
    "text": "*Poof*.",
    "shots": [
     "max_poof"
    ],
-   "pause": 0.8
+   "pause": 0.8,
+   "narration": "Poof."
+  },
+  {
+   "text": "*PATRYK?!*",
+   "squeak": "scared",
+   "shots": [
+    "patryk_alone"
+   ]
   },
   {
    "text": "Now Patryk is the *last person* in town.",
    "shots": [
     "hook_alone",
     "hook_aerial"
-   ]
+   ],
+   "narration": "Now Patryk is the last person in town."
   },
   {
    "text": "And this morning, his button turned *gold*.",
    "shots": [
     "gold_reveal"
    ],
-   "pause": 0.25
+   "pause": 0.25,
+   "narration": "And this morning... his button turned gold."
   },
   {
    "text": "With a new message: press it, and *everyone comes back*.",
@@ -183,18 +236,28 @@
    "shots": [
     "gold_message",
     "patryk_hope"
-   ]
+   ],
+   "narration": "With a new message: press it, and everyone comes back."
   },
   {
    "text": "But *all the money* disappears forever.",
    "shots": [
     "money_everywhere"
-   ]
+   ],
+   "narration": "But all the money disappears forever."
   },
   {
    "text": "What would *you* do?",
    "shots": [
     "patryk_camera"
+   ],
+   "narration": "What would YOU do?"
+  },
+  {
+   "text": "*PATRYK!*",
+   "squeak": "happy",
+   "shots": [
+    "patryk_wave"
    ]
   }
  ],
@@ -392,8 +455,9 @@
   "bpm": 122,
   "mode": "minor"
  },
- "voice_old": "am_puck",
- "voice_fx": "rubberband=pitch=0.89:formant=preserved,highpass=f=90,equalizer=f=1500:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=-2,acompressor=threshold=0.1:ratio=3:attack=6:release=90:makeup=1.5",
  "loudness": -12,
- "true_peak": -2.0
+ "true_peak": -2.0,
+ "narration_file": "assets/voice/ep2_narration_david.mp3",
+ "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
+ "squeak_dir": "assets/voice"
 }

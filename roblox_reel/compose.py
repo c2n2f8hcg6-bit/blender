@@ -56,7 +56,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for i, w in enumerate(words):
         end = words[i + 1]["start"] if i + 1 < len(words) else w["end"] + 0.4
         end = min(end, w["end"] + 0.6)
-        txt = w["word"].strip(",.!?:;\"")
+        txt = w["word"] if w.get("keep_punct") else w["word"].strip(",.!?:;\"")
         if not txt:
             continue
         style = "Key" if w["key"] else "Word"

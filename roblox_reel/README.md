@@ -34,12 +34,13 @@ and ends on a choice for the viewer ("What would you do?").
 | File | What it does |
 |---|---|
 | `story_ep2.json` | Script (29 beats, 41 shots), top label cards (`"label"`), pauses, SFX cue list, music mood |
-| `shots_ep2.py` | Episode 2 cast (Patryk, Max), props (button stands, cash, money mountain, poofs) and shots; run inside `build_scene.py` |
+| `shots_ep2.py` | Episode 2 cast (Patryk the bunny, Max), props (button stands, cash, money mountain, poofs) and shots; run inside `build_scene.py` |
+| `make_voice_ext.py` | Builds the voice track from a pre-made narration take (`assets/voice/ep2_narration_david.mp3`, ElevenLabs "David", eleven_v4) cut into beats at its pauses, plus Patryk's "PATRYK!" squeaks (`assets/voice/squeak_*.wav`) |
 
 Every script reads the story and build folder from the environment, so episode 1 rebuilds unchanged:
 ```bash
 export REEL_STORY=story_ep2.json REEL_BUILD=build_ep2
-python make_voice.py kokoro-v1.0.onnx voices-v1.0.bin build_ep2
+python make_voice_ext.py build_ep2          # narration take + squeaks -> voice.wav, timings.json
 python build_scene.py
 python render.py range 1 2055 67 3
 python compose.py audio
