@@ -25,3 +25,23 @@ python compose.py video
 ```
 Open `build/reel.blend` in Blender 5.0 to tweak any shot by hand. Shots are keyed between the frame
 ranges in `build/shots_frames.json`.
+
+## Episode 2: "The Million Dollar Button"
+Everyone in town gets a button: press it and you get $1,000,000, but somebody disappears. Patryk is the
+only one who never presses it. Opens on a flash-forward hook ("Patryk is the last person left in this town")
+and ends on a choice for the viewer ("What would you do?").
+
+| File | What it does |
+|---|---|
+| `story_ep2.json` | Script (29 beats, 41 shots), top label cards (`"label"`), pauses, SFX cue list, music mood |
+| `shots_ep2.py` | Episode 2 cast (Patryk, Max), props (button stands, cash, money mountain, poofs) and shots; run inside `build_scene.py` |
+
+Every script reads the story and build folder from the environment, so episode 1 rebuilds unchanged:
+```bash
+export REEL_STORY=story_ep2.json REEL_BUILD=build_ep2
+python make_voice.py kokoro-v1.0.onnx voices-v1.0.bin build_ep2
+python build_scene.py
+python render.py range 1 2055 67 3
+python compose.py audio
+python compose.py video                  # -> build_ep2/million_button.mp4
+```

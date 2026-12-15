@@ -8,7 +8,8 @@ import bpy, bmesh, json, math, os, random, sys
 from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(HERE, "build")
+BUILD = os.path.join(HERE, os.environ.get("REEL_BUILD", "build"))
+STORY = json.load(open(os.path.join(HERE, os.environ.get("REEL_STORY", "story.json"))))
 FONT = os.path.join(HERE, "assets", "LilitaOne-Regular.ttf")
 T = json.load(open(os.path.join(BUILD, "timings.json")))
 FPS = 30
@@ -1462,9 +1463,16 @@ def final_box(f0, f1, used):
     cam(f0, f1, V(6, 2, 4.5), V(2.5, 15, 3), V(4.5, 6, 4), V(2.5, 15, 3), lens=26)
 
 
+# ----------------------------------------------------------------------------- episode extras
+EP_NIGHT, EP_FLIP, EP_INIT = set(), set(), None
+if STORY.get("shots_module"):
+    _p = os.path.join(HERE, STORY["shots_module"])
+    exec(compile(open(_p).read(), _p, "exec"))
+
 # ----------------------------------------------------------------------------- run the shot list
 FLIP_SUN = {"mayor_podium", "million_sign", "toby_podium", "toby_confess1", "toby_confess2", "toby_wins",
             "mayor_ask", "toby_think", "toby_smile", "toby_charity"}
+FLIP_SUN |= EP_FLIP
 ALL_PARKABLE = [a.root for a in ACTORS.values()] + list(PROPS.values())
 shots = T["shots"]
 shots[-1]["end"] = round(T["duration"] + TAIL, 3)
@@ -1477,6 +1485,8 @@ max_top(1, MAX_TOP0)
 key_scale(DEMO, 1, 1.0)
 for d_ in DUST:
     key_scale(d_, 1, 0.01)
+if EP_INIT:
+    EP_INIT()
 
 for i, s in enumerate(shots):
     f0 = frame(s["start"])
@@ -1485,8 +1495,11 @@ for i, s in enumerate(shots):
     fn = SHOTS.get(s["name"])
     if fn is None:
         raise SystemExit(f"no shot function for {s['name']}")
-    if s["name"] not in ("shoebox_night", "shoebox_legs"):
+    if s["name"] not in ("shoebox_night", "shoebox_legs") and s["name"] not in EP_NIGHT:
         set_day(f0, flip=s["name"] in FLIP_SUN)
+    if EP_INIT:                               # actors can vanish (scale 0) in episode 2
+        for a in ACTORS.values():
+            key_scale(a.root, f0, 1.0)
     fn(f0, f1, used)
     roots_used = {u.root if isinstance(u, Actor) else u for u in used}
     for o in ALL_PARKABLE:

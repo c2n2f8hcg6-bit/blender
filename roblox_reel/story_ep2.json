@@ -1,0 +1,400 @@
+{
+ "title": "The Million Dollar Button",
+ "out": "million_button.mp4",
+ "shots_module": "shots_ep2.py",
+ "voice": "am_puck",
+ "speed": 0.9,
+ "beats": [
+  {
+   "text": "*Patryk* is the *last person* left in this town.",
+   "shots": [
+    "hook_alone",
+    "hook_aerial"
+   ]
+  },
+  {
+   "text": "And it's all because of *this button*.",
+   "shots": [
+    "hook_button"
+   ],
+   "pause": 0.15
+  },
+  {
+   "text": "One week ago, every person in town got one.",
+   "label": "7 DAYS AGO",
+   "shots": [
+    "street_buttons",
+    "porch_button"
+   ]
+  },
+  {
+   "text": "Press it, and you get *a million dollars*.",
+   "label": "$1,000,000",
+   "shots": [
+    "press_demo"
+   ]
+  },
+  {
+   "text": "But somebody in town *disappears*.",
+   "shots": [
+    "poof_demo"
+   ],
+   "pause": 0.25
+  },
+  {
+   "text": "On day one, everyone pressed it.",
+   "label": "DAY 1",
+   "shots": [
+    "press_row"
+   ]
+  },
+  {
+   "text": "Everyone except *Patryk*.",
+   "shots": [
+    "patryk_intro"
+   ],
+   "pause": 0.3
+  },
+  {
+   "text": "His best friend *Max* pressed it *ten times*,",
+   "label": "10 PRESSES",
+   "shots": [
+    "max_press_fast",
+    "max_cash"
+   ]
+  },
+  {
+   "text": "and built the *biggest mansion* in town.",
+   "shots": [
+    "mansion_rise"
+   ]
+  },
+  {
+   "text": "But the town was getting *quiet*.",
+   "shots": [
+    "poof_walker"
+   ]
+  },
+  {
+   "text": "By day three, half the houses were *empty*.",
+   "label": "DAY 3",
+   "shots": [
+    "night_street",
+    "night_patryk"
+   ]
+  },
+  {
+   "text": "Then Patryk noticed something *terrifying*.",
+   "shots": [
+    "patryk_think",
+    "patryk_shock_zoom"
+   ]
+  },
+  {
+   "text": "Every single person who vanished had *pressed the button*.",
+   "shots": [
+    "flash_poof1",
+    "flash_poof2"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Every press was a bet on *your own life*.",
+   "shots": [
+    "button_extreme"
+   ]
+  },
+  {
+   "text": "Patryk ran to the town square to *warn everyone*.",
+   "shots": [
+    "patryk_run",
+    "patryk_podium"
+   ]
+  },
+  {
+   "text": "\"*Stop pressing!* It's taking *us*!\"",
+   "shots": [
+    "patryk_shout"
+   ]
+  },
+  {
+   "text": "They *laughed*, and pressed it again.",
+   "shots": [
+    "crowd_poof"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "By day seven, only *two* people were left.",
+   "label": "DAY 7",
+   "shots": [
+    "empty_square",
+    "empty_aerial"
+   ]
+  },
+  {
+   "text": "Patryk, and *Max*.",
+   "shots": [
+    "two_shot"
+   ],
+   "pause": 0.2
+  },
+  {
+   "text": "Max had pressed it *ninety-nine* times.",
+   "label": "$99,000,000",
+   "shots": [
+    "money_mountain"
+   ]
+  },
+  {
+   "text": "One more, and he'd have *one hundred million*.",
+   "shots": [
+    "max_reach",
+    "patryk_no"
+   ]
+  },
+  {
+   "text": "Patryk begged him. \"*Don't*.\"",
+   "shots": [
+    "patryk_beg"
+   ]
+  },
+  {
+   "text": "Max smiled, and *pressed* it.",
+   "shots": [
+    "max_smile",
+    "press_close"
+   ],
+   "pause": 0.35
+  },
+  {
+   "text": "*Poof*.",
+   "shots": [
+    "max_poof"
+   ],
+   "pause": 0.8
+  },
+  {
+   "text": "Now Patryk is the *last person* in town.",
+   "shots": [
+    "patryk_alone",
+    "final_aerial"
+   ]
+  },
+  {
+   "text": "And this morning, his button turned *gold*.",
+   "shots": [
+    "gold_reveal"
+   ],
+   "pause": 0.25
+  },
+  {
+   "text": "With a new message: press it, and *everyone comes back*.",
+   "label": "BRING EVERYONE BACK?",
+   "shots": [
+    "gold_message",
+    "patryk_hope"
+   ]
+  },
+  {
+   "text": "But *all the money* disappears forever.",
+   "shots": [
+    "money_everywhere"
+   ]
+  },
+  {
+   "text": "What would *you* do?",
+   "shots": [
+    "patryk_camera"
+   ]
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "hook_alone",
+   0,
+   0.7
+  ],
+  [
+   "whoosh",
+   "hook_aerial",
+   0,
+   0.5
+  ],
+  [
+   "ding",
+   "hook_button",
+   6,
+   0.6
+  ],
+  [
+   "click",
+   "press_demo",
+   18,
+   1.0
+  ],
+  [
+   "poof",
+   "poof_demo",
+   14,
+   1.0
+  ],
+  [
+   "click",
+   "press_row",
+   10,
+   1.0
+  ],
+  [
+   "cash",
+   "press_row",
+   13,
+   0.7
+  ],
+  [
+   "clicks",
+   "max_press_fast",
+   4,
+   1.0
+  ],
+  [
+   "cash",
+   "max_cash",
+   0,
+   0.8
+  ],
+  [
+   "grow",
+   "mansion_rise",
+   4,
+   1.0
+  ],
+  [
+   "poof",
+   "poof_walker",
+   14,
+   1.0
+  ],
+  [
+   "boom",
+   "patryk_shock_zoom",
+   0,
+   0.6
+  ],
+  [
+   "click",
+   "flash_poof1",
+   4,
+   0.9
+  ],
+  [
+   "poof",
+   "flash_poof1",
+   14,
+   1.0
+  ],
+  [
+   "click",
+   "flash_poof2",
+   3,
+   0.9
+  ],
+  [
+   "poof",
+   "flash_poof2",
+   12,
+   1.0
+  ],
+  [
+   "poof",
+   "crowd_poof",
+   8,
+   1.0
+  ],
+  [
+   "poof",
+   "crowd_poof",
+   14,
+   0.9
+  ],
+  [
+   "poof",
+   "crowd_poof",
+   20,
+   0.9
+  ],
+  [
+   "whoosh",
+   "empty_aerial",
+   0,
+   0.5
+  ],
+  [
+   "cash",
+   "money_mountain",
+   0,
+   0.6
+  ],
+  [
+   "click",
+   "press_close",
+   10,
+   1.0
+  ],
+  [
+   "boom",
+   "max_poof",
+   6,
+   0.6
+  ],
+  [
+   "poof",
+   "max_poof",
+   6,
+   1.0
+  ],
+  [
+   "whoosh",
+   "final_aerial",
+   0,
+   0.6
+  ],
+  [
+   "shine",
+   "gold_reveal",
+   6,
+   1.0
+  ],
+  [
+   "ding",
+   "gold_message",
+   4,
+   0.6
+  ],
+  [
+   "cash",
+   "press_demo",
+   22,
+   1.0
+  ],
+  [
+   "poof",
+   "crowd_poof",
+   26,
+   0.9
+  ]
+ ],
+ "duck_music": [
+  [
+   "max_poof",
+   "patryk_alone",
+   0.25
+  ]
+ ],
+ "gap": 0.32,
+ "music": {
+  "bpm": 116,
+  "mode": "minor"
+ }
+}

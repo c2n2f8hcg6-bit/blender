@@ -6,7 +6,7 @@ python render.py range <start> <end> <scale%> <samples>    -> build/frames/f_###
 import bpy, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(HERE, "build")
+BUILD = os.path.join(HERE, os.environ.get("REEL_BUILD", "build"))
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 bpy.ops.wm.open_mainfile(filepath=os.path.join(BUILD, "reel.blend"))
 sc = bpy.context.scene

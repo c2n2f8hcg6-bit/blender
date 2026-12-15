@@ -12,10 +12,10 @@ from kokoro_onnx import Kokoro
 HERE = os.path.dirname(os.path.abspath(__file__))
 model, voices, out_dir = sys.argv[1:4]
 os.makedirs(out_dir, exist_ok=True)
-story = json.load(open(os.path.join(HERE, "story.json")))
 kok = Kokoro(model, voices)
 
-GAP = 0.22          # silence between beats (s)
+story = json.load(open(os.path.join(HERE, os.environ.get("REEL_STORY", "story.json"))))
+GAP = story.get("gap", 0.22)   # silence between beats (s); a beat may add "pause"
 LEAD_IN = 0.15      # silence at video start
 SR = 24000
 
@@ -66,8 +66,9 @@ for i, beat in enumerate(story["beats"]):
     beats_out.append({"index": i, "start": round(t, 3), "end": round(t + dur, 3),
                       "shots": beat["shots"], "words": words})
     print(f"beat {i:2d} {dur:5.2f}s  {spoken[:60]}")
-    chunks += [audio, np.zeros(int(GAP * SR), dtype=np.float32)]
-    t += dur + GAP
+    gap = GAP + beat.get("pause", 0.0)
+    chunks += [audio, np.zeros(int(gap * SR), dtype=np.float32)]
+    t += dur + gap
 
 chunks.append(np.zeros(int(0.6 * SR), dtype=np.float32))
 full = np.concatenate(chunks)

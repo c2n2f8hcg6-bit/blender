@@ -8,7 +8,8 @@ import numpy as np
 import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(HERE, "build")
+BUILD = os.path.join(HERE, os.environ.get("REEL_BUILD", "build"))
+STORY = json.load(open(os.path.join(HERE, os.environ.get("REEL_STORY", "story.json"))))
 SR = 48000
 T = json.load(open(os.path.join(BUILD, "timings.json")))
 SHOTS = json.load(open(os.path.join(BUILD, "shots_frames.json")))
@@ -43,6 +44,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Word,Lilita One,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,10,5,5,40,40,0,1
 Style: Key,Lilita One,150,&H0033E1FF,&H0033E1FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,11,5,5,40,40,0,1
 Style: End,Lilita One,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,10,5,5,40,40,0,1
+Style: Label,Lilita One,76,&H00FFFFFF,&H00FFFFFF,&H00301C12,&H00000000,0,0,0,0,100,100,2,0,3,18,0,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -59,6 +61,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             continue
         style = "Key" if w["key"] else "Word"
         lines.append(f"Dialogue: 0,{ass_time(w['start'])},{ass_time(end)},{style},,0,0,0,,{pop}{txt}")
+    # top label cards ("DAY 3", "$1,000,000", ...) for beats that have one
+    beats = T["beats"]
+    for j, (b, sb) in enumerate(zip(beats, STORY["beats"])):
+        if not sb.get("label"):
+            continue
+        t0 = b["start"] if j else 0.0
+        t1 = beats[j + 1]["start"] if j + 1 < len(beats) else DUR
+        col = r"\c&H33E1FF&" if sb["label"].startswith("$") else ""
+        lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1 - 0.05)},Label,,0,0,0,,"
+                     r"{\pos(540,430)\fscx50\fscy50\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)\fad(0,120)" + col + "}" + sb["label"])
     t_end0 = words[-1]["end"] + 0.45
     lines.append(f"Dialogue: 0,{ass_time(t_end0)},{ass_time(DUR)},End,,0,0,0,,"
                  r"{\pos(540,1100)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}FOLLOW FOR")
@@ -117,10 +129,13 @@ def midi(m):
 
 
 def music(total):
-    bpm = 124
+    cfg = STORY.get("music", {})
+    bpm = cfg.get("bpm", 124)
     beat = 60 / bpm
     buf = np.zeros(int(total * SR) + SR)
     prog = [(60, [60, 64, 67]), (55, [55, 59, 62, 67]), (57, [57, 60, 64]), (53, [53, 57, 60, 65])]
+    if cfg.get("mode") == "minor":     # Am - F - C - G, a little mysterious
+        prog = [(57, [57, 60, 64]), (53, [53, 57, 60, 65]), (60, [60, 64, 67]), (55, [55, 59, 62, 67])]
     rng = np.random.default_rng(3)
     hat = rng.standard_normal(int(0.04 * SR)) * env_adsr(int(0.04 * SR), 0.001, 0.012)
     hat = hat - lowpass(hat, 6000)
@@ -128,6 +143,8 @@ def music(total):
     tk = np.arange(kick_n) / SR
     kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tk * 30)) * tk) * np.exp(-tk * 18)
     melody = [72, 74, 76, 79, 76, 74, 72, 67, 69, 72, 74, 72, 69, 67, 65, 67]
+    if cfg.get("mode") == "minor":
+        melody = [69, 72, 76, 74, 72, 71, 69, 64, 65, 69, 72, 71, 69, 67, 64, 67]
     t = 0.0
     bar = 0
     while t < total:
@@ -146,6 +163,14 @@ def music(total):
         t += 4 * beat
         bar += 1
     buf = buf[: int(total * SR)]
+    for a_, b_, g in STORY.get("duck_music", []):          # dramatic dips, e.g. after the twist
+        i0, i1 = int(at(a_) * SR), int(at(b_) * SR)
+        r = int(0.12 * SR)
+        env = np.ones(len(buf))
+        env[i0:i1] = g
+        env[max(0, i0 - r):i0] = np.linspace(1, g, i0 - max(0, i0 - r))
+        env[i1:i1 + r] = np.linspace(g, 1, len(env[i1:i1 + r]))
+        buf *= env
     fade = int(1.2 * SR)
     buf[-fade:] *= np.linspace(1, 0, fade)
     return buf
@@ -168,8 +193,53 @@ def noise_swell(dur, cutoff=1500, rise=0.6):
     return x / (np.abs(x).max() + 1e-9) * e
 
 
+def sfx_kit():
+    rng = np.random.default_rng(11)
+    k = {}
+    n = int(0.05 * SR)
+    click = rng.standard_normal(n) * env_adsr(n, 0.0005, 0.008)
+    k["click"] = (click - lowpass(click, 2500)) * 0.9 + tone(1800, 0.05, "sine", d=0.01) * 0.4
+    clicks = np.zeros(int(1.2 * SR))
+    for i in range(8):
+        add(clicks, k["click"], i * 4 / FPS, 0.9)
+    k["clicks"] = clicks
+    ding = tone(midi(88), 0.6, "sine", d=0.3) * 0.35
+    ding[: int(0.5 * SR)] += tone(midi(95), 0.5, "sine", d=0.25) * 0.2
+    k["ding"] = ding
+    cash = np.zeros(int(0.8 * SR))
+    rn = int(0.25 * SR)
+    rattle = rng.standard_normal(rn) * env_adsr(rn, 0.002, 0.08)
+    add(cash, rattle - lowpass(rattle, 3000), 0, 0.5)
+    add(cash, tone(midi(91), 0.5, "sine", d=0.22), 0.08, 0.3)
+    add(cash, tone(midi(96), 0.45, "sine", d=0.2), 0.14, 0.22)
+    k["cash"] = cash
+    pn = int(0.45 * SR)
+    puff = lowpass(rng.standard_normal(pn), 1800) * env_adsr(pn, 0.004, 0.12)
+    puff = puff / np.abs(puff).max() * 0.8
+    add(puff, sweep(500, 1400, 0.12, gain=0.35), 0)
+    k["poof"] = puff
+    bn = int(1.0 * SR)
+    tb = np.arange(bn) / SR
+    k["boom"] = np.sin(2 * np.pi * (38 + 70 * np.exp(-tb * 12)) * tb) * np.exp(-tb * 4) * 0.9
+    k["whoosh"] = noise_swell(1.1, 2500)
+    k["grow"] = sweep(200, 1000, 0.5, "square", 0.22) + sweep(160, 800, 0.5, gain=0.3)
+    shine = np.zeros(int(1.2 * SR))
+    for i, m in enumerate((84, 88, 91, 96, 100)):
+        add(shine, tone(midi(m), 0.6, "sine", d=0.3), i * 0.06, 0.25)
+    k["shine"] = shine
+    return k
+
+
 def sfx(total):
     buf = np.zeros(int(total * SR) + SR)
+    if "sfx" in STORY:                         # data-driven cue list: [kind, shot, frame offset, gain]
+        kit = sfx_kit()
+        for kind, name, off, gain in STORY["sfx"]:
+            add(buf, kit[kind], at(name, off), gain)
+        pop = sweep(300, 1200, 0.08, gain=0.4)
+        for s in SHOTS[1:]:
+            add(buf, pop * 0.12, (s["f0"] - 1) / FPS)
+        return buf[: int(total * SR)]
     shrink = sweep(900, 180, 0.42, "square", 0.25) + sweep(700, 140, 0.42, gain=0.3)
     grow = sweep(200, 1000, 0.5, "square", 0.22) + sweep(160, 800, 0.5, gain=0.3)
     ding = tone(midi(88), 0.6, "sine", d=0.3) * 0.35
@@ -240,7 +310,7 @@ def audio():
 
 
 def video():
-    out = os.path.join(BUILD, "liars_house.mp4")
+    out = os.path.join(BUILD, STORY.get("out", "liars_house.mp4"))
     ass = os.path.join(BUILD, "captions.ass").replace(":", "\\:")
     fonts = os.path.join(HERE, "assets")
     run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", os.path.join(BUILD, "frames", "f_%04d.png"),
