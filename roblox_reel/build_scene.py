@@ -52,20 +52,20 @@ def fix_interpolation():
     so set every key's interpolation explicitly (last write for a frame wins)."""
     from bpy_extras import anim_utils
     want = {}
-    for idd, dp, f, interp in KEYLOG:
-        want[(idd.name, type(idd).__name__, dp, f)] = interp
+    for idd, dp, f, interp in KEYLOG:          # by pointer: embedded node trees all share one name
+        want[(idd.as_pointer(), dp, f)] = interp
     ids = {}
     for idd, dp, f, interp in KEYLOG:
-        ids[(idd.name, type(idd).__name__)] = idd
+        ids[idd.as_pointer()] = idd
     n = 0
-    for (name, tname), idd in ids.items():
+    for ptr, idd in ids.items():
         ad = idd.animation_data
         if not ad or not ad.action:
             continue
         cb = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
         for fc in cb.fcurves:
             for kp in fc.keyframe_points:
-                it = want.get((name, tname, fc.data_path, int(round(kp.co.x))))
+                it = want.get((ptr, fc.data_path, int(round(kp.co.x))))
                 if it:
                     kp.interpolation = it
                     n += 1

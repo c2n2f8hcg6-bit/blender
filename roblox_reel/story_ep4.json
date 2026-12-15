@@ -1,0 +1,462 @@
+{
+ "title": "Locked In",
+ "out": "locked_in.mp4",
+ "shots_module": "shots_ep4.py",
+ "narration_file": "assets/voice/ep4_narration_david.mp3",
+ "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "squeak_file": "assets/voice/local/huss_call.wav",
+ "squeak_voice": "original HUSS cut from the reference (local only); repo copy: ElevenLabs 'Kai - Energetic Anime Hero'",
+ "beats": [
+  {
+   "text": "In this town... *EVERYONE* parties! Every single *night!*",
+   "shots": [
+    "e4_town_dive",
+    "e4_street_party"
+   ],
+   "narration": "[dramatic] In this town... EVERYONE parties! Every single night!"
+  },
+  {
+   "text": "*Pool parties.* *Pizza parties.* Even a birthday party... for a *goldfish!*",
+   "shots": [
+    "e4_pool",
+    "e4_pizza",
+    "e4_goldfish"
+   ],
+   "narration": "Pool parties. Pizza parties. Even a birthday party... for a goldfish!"
+  },
+  {
+   "text": "Everyone... except *Leo.*",
+   "shots": [
+    "e4_leo_reveal"
+   ],
+   "narration": "Everyone... except Leo."
+  },
+  {
+   "text": "*HUSS! HUSS!*",
+   "shots": [
+    "e4_huss_dribble"
+   ],
+   "squeak": "happy",
+   "pause": 0.25
+  },
+  {
+   "text": "Every night, while the whole town danced... Leo was *LOCKED IN.*",
+   "shots": [
+    "e4_dancers_far",
+    "e4_leo_shoot"
+   ],
+   "label": "LOCKED IN",
+   "narration": "Every night, while the whole town danced... Leo was LOCKED IN."
+  },
+  {
+   "text": "*HUSS! HUSS!*",
+   "shots": [
+    "e4_huss_cross"
+   ],
+   "squeak": "happy",
+   "pause": 0.25
+  },
+  {
+   "text": "His friends laughed. *Leo! Come party!* You'll never make it *anyway!*",
+   "shots": [
+    "e4_friends_fence",
+    "e4_friend_point"
+   ],
+   "narration": "His friends laughed. Leo! Come party! You'll never make it anyway!"
+  },
+  {
+   "text": "Leo didn't even *look* at them.",
+   "shots": [
+    "e4_leo_ignore"
+   ],
+   "narration": "Leo didn't even look at them."
+  },
+  {
+   "text": "*HUSS! HUSS!*",
+   "shots": [
+    "e4_huss_swish"
+   ],
+   "squeak": "happy",
+   "pause": 0.25
+  },
+  {
+   "text": "Day *one.*",
+   "shots": [
+    "e4_day1"
+   ],
+   "label": "DAY 1",
+   "narration": "Day one."
+  },
+  {
+   "text": "Day *one hundred.*",
+   "shots": [
+    "e4_day100"
+   ],
+   "label": "DAY 100",
+   "narration": "Day one hundred."
+  },
+  {
+   "text": "Day *three hundred sixty-five.*",
+   "shots": [
+    "e4_day365"
+   ],
+   "label": "DAY 365",
+   "narration": "Day three hundred sixty-five."
+  },
+  {
+   "text": "Then... the biggest game in town. *The championship!*",
+   "shots": [
+    "e4_arena_wide",
+    "e4_arena_crowd"
+   ],
+   "label": "CHAMPIONSHIP",
+   "narration": "Then... the biggest game in town. The championship!"
+  },
+  {
+   "text": "*One second* left. Leo's team was losing... by *ONE point.*",
+   "shots": [
+    "e4_scoreboard",
+    "e4_leo_team"
+   ],
+   "label": "0:01",
+   "narration": "One second left. Leo's team was losing... by ONE point."
+  },
+  {
+   "text": "The ball came to *Leo.* The whole town *held its breath...*",
+   "shots": [
+    "e4_pass_to_leo",
+    "e4_crowd_breath"
+   ],
+   "narration": "The ball came to Leo. The whole town held its breath..."
+  },
+  {
+   "text": "*HUSS! HUSS!*",
+   "shots": [
+    "e4_final_shot"
+   ],
+   "squeak": "happy",
+   "pause": 0.25
+  },
+  {
+   "text": "*SWISH!* Leo *WON!*",
+   "shots": [
+    "e4_swish",
+    "e4_win_cheer"
+   ],
+   "narration": "SWISH! Leo WON!"
+  },
+  {
+   "text": "The same friends who laughed... now begged for his *autograph.*",
+   "shots": [
+    "e4_friends_beg",
+    "e4_autograph"
+   ],
+   "narration": "The same friends who laughed... now begged for his autograph."
+  },
+  {
+   "text": "But that night... while everyone *partied again...*",
+   "shots": [
+    "e4_night_party2",
+    "e4_court_far"
+   ],
+   "narration": "But that night... while everyone partied again..."
+  },
+  {
+   "text": "*HUSS! HUSS!*",
+   "shots": [
+    "e4_huss_alone"
+   ],
+   "squeak": "happy",
+   "pause": 0.25
+  },
+  {
+   "text": "someone was watching Leo from the *shadows.*",
+   "shots": [
+    "e4_shadow_figure",
+    "e4_shadow_close"
+   ],
+   "narration": "someone was watching Leo from the shadows."
+  },
+  {
+   "text": "A *pro scout.* With a contract worth... *ONE MILLION* dollars.",
+   "shots": [
+    "e4_scout_reveal",
+    "e4_contract"
+   ],
+   "label": "$1,000,000",
+   "narration": "A pro scout. With a contract worth... ONE MILLION dollars."
+  },
+  {
+   "text": "Will Leo *sign it?* Follow for *part two!*",
+   "shots": [
+    "e4_leo_decide",
+    "e4_end"
+   ],
+   "narration": "Will Leo sign it? Follow for part two!"
+  }
+ ],
+ "sfx": [
+  [
+   "whoosh",
+   "e4_town_dive",
+   0,
+   0.8
+  ],
+  [
+   "cheer",
+   "e4_town_dive",
+   4,
+   0.6
+  ],
+  [
+   "cheer",
+   "e4_street_party",
+   0,
+   0.7
+  ],
+  [
+   "ding",
+   "e4_pool",
+   2,
+   0.4
+  ],
+  [
+   "poof",
+   "e4_pool",
+   30,
+   0.6
+  ],
+  [
+   "ding",
+   "e4_goldfish",
+   4,
+   0.5
+  ],
+  [
+   "whoosh",
+   "e4_leo_reveal",
+   28,
+   0.5
+  ],
+  [
+   "drone",
+   "e4_leo_reveal",
+   30,
+   0.5
+  ],
+  [
+   "whoosh",
+   "e4_leo_shoot",
+   18,
+   0.6
+  ],
+  [
+   "ding",
+   "e4_leo_shoot",
+   44,
+   0.5
+  ],
+  [
+   "cheer",
+   "e4_friends_fence",
+   0,
+   0.4
+  ],
+  [
+   "whoosh",
+   "e4_leo_ignore",
+   37,
+   0.5
+  ],
+  [
+   "ding",
+   "e4_huss_swish",
+   38,
+   0.6
+  ],
+  [
+   "whoosh",
+   "e4_day1",
+   0,
+   0.6
+  ],
+  [
+   "whoosh",
+   "e4_day100",
+   0,
+   0.6
+  ],
+  [
+   "ding",
+   "e4_day100",
+   28,
+   0.5
+  ],
+  [
+   "whoosh",
+   "e4_day365",
+   0,
+   0.6
+  ],
+  [
+   "ding",
+   "e4_day365",
+   56,
+   0.6
+  ],
+  [
+   "boom",
+   "e4_arena_wide",
+   0,
+   0.6
+  ],
+  [
+   "cheer",
+   "e4_arena_wide",
+   0,
+   0.9
+  ],
+  [
+   "cheer",
+   "e4_arena_crowd",
+   0,
+   0.8
+  ],
+  [
+   "drone",
+   "e4_scoreboard",
+   0,
+   0.7
+  ],
+  [
+   "click",
+   "e4_scoreboard",
+   20,
+   0.8
+  ],
+  [
+   "click",
+   "e4_scoreboard",
+   50,
+   0.8
+  ],
+  [
+   "whoosh",
+   "e4_pass_to_leo",
+   10,
+   0.6
+  ],
+  [
+   "drone",
+   "e4_crowd_breath",
+   0,
+   0.8
+  ],
+  [
+   "whoosh",
+   "e4_final_shot",
+   20,
+   0.8
+  ],
+  [
+   "ding",
+   "e4_swish",
+   5,
+   1.0
+  ],
+  [
+   "boom",
+   "e4_swish",
+   12,
+   0.7
+  ],
+  [
+   "cheer",
+   "e4_swish",
+   12,
+   1.0
+  ],
+  [
+   "cheer",
+   "e4_win_cheer",
+   0,
+   1.0
+  ],
+  [
+   "shine",
+   "e4_win_cheer",
+   0,
+   0.6
+  ],
+  [
+   "cheer",
+   "e4_friends_beg",
+   0,
+   0.5
+  ],
+  [
+   "cheer",
+   "e4_night_party2",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "e4_court_far",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "e4_shadow_figure",
+   0,
+   0.8
+  ],
+  [
+   "whoosh",
+   "e4_shadow_close",
+   0,
+   0.5
+  ],
+  [
+   "boom",
+   "e4_scout_reveal",
+   0,
+   0.5
+  ],
+  [
+   "shine",
+   "e4_contract",
+   0,
+   0.9
+  ],
+  [
+   "cash",
+   "e4_contract",
+   6,
+   0.7
+  ],
+  [
+   "drone",
+   "e4_leo_decide",
+   0,
+   0.6
+  ],
+  [
+   "whoosh",
+   "e4_end",
+   0,
+   0.5
+  ]
+ ],
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "PART 2!"
+ ],
+ "narration_words": "assets/voice/ep4_narration_words.json",
+ "squeak_synth": "assets/voice/ep4_huss_synth.wav"
+}

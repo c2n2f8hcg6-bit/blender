@@ -62,3 +62,21 @@ export REEL_STORY=story_ep3.json REEL_BUILD=build_ep3
 python make_voice_ext.py build_ep3 && python build_scene.py && python render.py range 1 1871 67 3
 python compose.py audio && python compose.py video   # -> build_ep3/golden_button_part2.mp4
 ```
+
+## Episode 4: "Locked In"
+Every night the whole town parties (pool party, pizza party, a goldfish's birthday), but Leo trains alone
+on his court, shouting "HUSS!" on every move. His friends laugh; a year later he hits the last-second
+shot to win the championship, and that night a pro scout steps out of the shadows with a $1,000,000 contract.
+
+| File | What it does |
+|---|---|
+| `story_ep4.json` | Script (23 beats, 37 shots), labels, SFX cues, no music, end card "FOLLOW FOR / PART 2!" |
+| `shots_ep4.py` | Cast (Leo, teammates, scout), Leo's night court, party street, championship arena, shots |
+| `assets/voice/ep4_narration_david.mp3`, `ep4_narration_words.json` | ElevenLabs take and its word timestamps |
+| `assets/voice/ep4_huss_synth.wav` | ElevenLabs "HUSS!" call used in the repo build (the original call stays local, not in git) |
+
+```bash
+export REEL_STORY=story_ep4.json REEL_BUILD=build_ep4
+python make_voice_ext.py build_ep4 && python build_scene.py && python render.py range 1 2090 67 3
+python compose.py audio && python compose.py video      # -> build_ep4/locked_in.mp4
+```

@@ -140,6 +140,9 @@ def tighten(a):
 
 
 squeaks = {m: load(os.path.join(HERE, story["squeak_dir"], f"squeak_{m}.wav")) for m in ("happy", "scared", "sad")}
+if story.get("squeak_synth"):            # a committed stand-in for the call (used when there is no local file)
+    _syn = load(os.path.join(HERE, story["squeak_synth"]))
+    squeaks = {m: _syn for m in squeaks}
 # an optional original call (not in git: assets/voice/local/) replaces every synthetic squeak
 if story.get("squeak_file") and os.path.exists(os.path.join(HERE, story["squeak_file"])):
     orig = load(os.path.join(HERE, story["squeak_file"]))
