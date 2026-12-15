@@ -340,4 +340,4 @@ def video():
 
 
 if __name__ == "__main__":
-    {"audio": audio, "video": video}[sys.argv[1]]()
+    {"audio": audio, "video": video, "captions": captions}[sys.argv[1]]()

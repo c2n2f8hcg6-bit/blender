@@ -88,10 +88,17 @@ for i, beat in enumerate(story["beats"]):
     ends = np.cumsum(ws) / ws.sum() * dur
     starts = np.concatenate([[0], ends[:-1]])
     words = []
-    for rw, s, e in zip(raw_words, starts, ends):
+    inside = False                      # words between *...* are key words, also mid-span ones
+    keyflags = []
+    for rw in raw_words:
+        n = rw.count("*")
+        keyflags.append(inside or n > 0)
+        if n % 2:
+            inside = not inside
+    for rw, s, e, kf in zip(raw_words, starts, ends, keyflags):
         words.append({
             "word": rw.replace("*", "").strip('"'),
-            "key": "*" in rw,
+            "key": kf,
             "start": round(t + s, 3),
             "end": round(t + e, 3),
         })
