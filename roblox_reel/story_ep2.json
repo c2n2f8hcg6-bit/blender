@@ -6,40 +6,28 @@
  "speed": 0.9,
  "beats": [
   {
-   "text": "*Patryk* is the *last person* left in this town.",
+   "text": "In this town, everyone got a *button*!",
+   "speed": 1.08,
    "shots": [
-    "hook_alone",
-    "hook_aerial"
+    "town_dive",
+    "street_buttons"
    ]
   },
   {
-   "text": "And it's all because of *this button*.",
-   "shots": [
-    "hook_button"
-   ],
-   "pause": 0.15
-  },
-  {
-   "text": "One week ago, every person in town got one.",
-   "label": "7 DAYS AGO",
-   "shots": [
-    "street_buttons",
-    "porch_button"
-   ]
-  },
-  {
-   "text": "Press it, and you get *a million dollars*.",
+   "text": "Press it, and you get *a million dollars*!",
+   "speed": 1.06,
    "label": "$1,000,000",
    "shots": [
     "press_demo"
    ]
   },
   {
-   "text": "But somebody in town *disappears*.",
+   "text": "But somebody in town *disappears*!",
+   "speed": 1.04,
+   "pause": 0.2,
    "shots": [
     "poof_demo"
-   ],
-   "pause": 0.25
+   ]
   },
   {
    "text": "On day one, everyone pressed it.",
@@ -49,11 +37,12 @@
    ]
   },
   {
-   "text": "Everyone except *Patryk*.",
+   "text": "Everyone except *Patryk*. The *bunny*.",
    "shots": [
-    "patryk_intro"
+    "patryk_intro",
+    "patryk_bunny"
    ],
-   "pause": 0.3
+   "pause": 0.25
   },
   {
    "text": "His best friend *Max* pressed it *ten times*,",
@@ -177,8 +166,8 @@
   {
    "text": "Now Patryk is the *last person* in town.",
    "shots": [
-    "patryk_alone",
-    "final_aerial"
+    "hook_alone",
+    "hook_aerial"
    ]
   },
   {
@@ -212,21 +201,27 @@
  "sfx": [
   [
    "boom",
-   "hook_alone",
+   "town_dive",
    0,
-   0.7
+   0.8
+  ],
+  [
+   "whoosh",
+   "town_dive",
+   0,
+   0.8
+  ],
+  [
+   "ding",
+   "street_buttons",
+   4,
+   0.5
   ],
   [
    "whoosh",
    "hook_aerial",
    0,
    0.5
-  ],
-  [
-   "ding",
-   "hook_button",
-   6,
-   0.6
   ],
   [
    "click",
@@ -355,12 +350,6 @@
    1.0
   ],
   [
-   "whoosh",
-   "final_aerial",
-   0,
-   0.6
-  ],
-  [
    "shine",
    "gold_reveal",
    6,
@@ -383,6 +372,12 @@
    "crowd_poof",
    26,
    0.9
+  ],
+  [
+   "boom",
+   "hook_alone",
+   0,
+   0.5
   ]
  ],
  "duck_music": [
@@ -394,7 +389,7 @@
  ],
  "gap": 0.32,
  "music": {
-  "bpm": 116,
+  "bpm": 122,
   "mode": "minor"
  }
 }

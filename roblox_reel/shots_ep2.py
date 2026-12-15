@@ -14,8 +14,46 @@ def hoodie(a):
     box(a.name + "_pocket", (1.2, 0.06, 0.5), (0, -0.53, 2.45), mat(hexc("#c22f2b")), a.root, 0.05)
 
 
+C["fur"] = mat(hexc("#d9a066"))
+C["fur_light"] = mat(hexc("#fff1dc"))
+C["ear_pink"] = mat(hexc("#ff9fc0"))
+C["nose"] = mat(hexc("#ff6f9a"), rough=0.3)
+
+
+def bunny(a):
+    """Long ears, nose, whiskers, buck teeth and a cotton tail: Patryk is a bunny."""
+    for side, x in (("L", 0.34), ("R", -0.34)):
+        e = empty(f"{a.name}_ear{side}", (x, 0.08, 1.25), a.neck)
+        e.rotation_euler = (math.radians(-6), math.radians(-10 if x > 0 else 10), 0)
+        box(f"{a.name}_earo{side}", (0.4, 0.24, 1.7), (0, 0, 0.85), C["fur"], e, 0.12)
+        box(f"{a.name}_eari{side}", (0.22, 0.06, 1.25), (0, -0.12, 0.85), C["ear_pink"], e, 0.04)
+        a.ears = getattr(a, "ears", []) + [e]
+    box(a.name + "_nose", (0.24, 0.08, 0.17), (0, -0.72, 0.6), C["nose"], a.neck, 0.05)
+    for x in (-1, 1):
+        for dz in (0.55, 0.65):
+            box(f"{a.name}_whisk{x}{dz}", (0.42, 0.03, 0.03), (x * 0.5, -0.71, dz), C["black"], a.neck, 0.0,
+                rot=(0, x * (dz - 0.6) * 3.0, 0))
+    box(a.name + "_teeth", (0.26, 0.06, 0.16), (0, -0.715, 0.33), C["white"], a.neck, 0.02)
+    prim("sphere", a.name + "_tail", (0, 0.62, 2.05), (0.38, 0.38, 0.38), C["fur_light"], a.root, sub=2, smooth=True)
+
+
+def hoodie_bunny(a):
+    box(a.name + "_hood", (1.7, 0.75, 0.75), (0, 0.6, 4.05), C["red"], a.root, 0.25)
+    for x in (-0.32, 0.32):
+        box(a.name + f"_string{x}", (0.09, 0.06, 0.7), (x, -0.53, 3.45), C["white"], a.root, 0.02)
+
+
 ALL_FACES = list(FACES)
-PATRYK = Actor("Patryk", "red", "navy", hair="black", hair_style="spiky", extras=[hoodie], faces=ALL_FACES)
+PATRYK = Actor("Patryk", "red", "fur", skin="fur", hair=None, extras=[hoodie_bunny, bunny], faces=ALL_FACES)
+
+
+def ear_flop(f0, f1, period=10, amt=14):
+    f, s = f0, 1
+    while f <= f1:
+        for e, sgn in zip(PATRYK.ears, (1, -1)):
+            key_rot(e, f, (math.radians(-6 - amt * (s > 0)), math.radians(-10 * sgn), 0), "BEZIER")
+        f += period // 2
+        s = -s
 MAXB = Actor("MaxB", "blue", "navy", hair="black", extras=[glasses, vest], faces=ALL_FACES)
 
 # ----------------------------------------------------------------------------- props
@@ -272,6 +310,23 @@ def hook_button(f0, f1, used):
     cam(f0, f1, V(0.6, -6.5, 3.6), V(1.3, -0.4, 2.9), V(1.0, -3.4, 3.15), V(1.2, -0.4, 2.75), lens=30, lens1=40)
 
 
+@shot
+def town_dive(f0, f1, used):
+    max_top(f0, 9.0)
+    xs = [-41, -36.5, -32, -27.5]
+    for k, x in enumerate(xs):
+        a = CROWD[k]
+        with_button(a, f0, V(x, 10.5, 0.25), R2.uniform(-12, 12), f"btn{k}", used, "grin")
+        a.cheer(f0 + k * 2, f1, 8)
+    for k, x in enumerate((-66, -44, -88, 0, 44, 66)):
+        a = CROWD[20 + k]
+        with_button(a, f0, V(x + (3 if x == 0 else 0), 10.5, 0.25), 0, f"btn{4 + k}", used, "grin")
+        a.cheer(f0 + k, f1, 10)
+    mid = f0 + int((f1 - f0) * 0.75)
+    cam(f0, mid, V(-44, -30, 26), V(-34.5, 10.5, 1.5), V(-35, -3.5, 6.5), V(-34.5, 10.5, 3.4), lens=24, lens1=26)
+    shake(mid, f1, V(-35, -3.5, 6.5), 0.12)
+
+
 def yard_crowd(f0, used, xs, faces, pressing=False):
     for k, (x, fc) in enumerate(zip(xs, faces)):
         a = CROWD[k]
@@ -374,6 +429,16 @@ def patryk_intro(f0, f1, used):
     MAXB.cheer(f0 + 4, f1)
     cash_at(1, f0, V(21, 11.6, 0.25), used, 1.2, 0.8)
     cam(f0, f1, V(0.4, 0.5, 4.6), V(0, 10.5, 4.1), V(0.3, 3.6, 4.7), V(0, 10.5, 4.3), lens=28, lens1=32)
+
+
+@shot
+def patryk_bunny(f0, f1, used):
+    max_top(f0, 9.0)
+    with_button(PATRYK, f0, P_YARD, 0, "pbutton", used, "neutral")
+    PATRYK.face(f0 + 10, "smile")
+    ear_flop(f0 + 4, f1, 10, 16)
+    h = P_YARD + V(0, 0, 5.2)
+    cam(f0, f1, h + V(0.4, -5.2, -0.1), h, h + V(0.3, -4.2, -0.1), h, lens=32)
 
 
 @shot

@@ -47,7 +47,7 @@ t = LEAD_IN
 beats_out = []
 for i, beat in enumerate(story["beats"]):
     spoken = beat["text"].replace("*", "")
-    audio, sr = kok.create(spoken, voice=story["voice"], speed=story["speed"], lang="en-us")
+    audio, sr = kok.create(spoken, voice=story["voice"], speed=beat.get("speed", story["speed"]), lang="en-us")
     assert sr == SR
     audio = trim(audio.astype(np.float32))
     dur = len(audio) / SR
