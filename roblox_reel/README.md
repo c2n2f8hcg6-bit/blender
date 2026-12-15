@@ -82,25 +82,26 @@ python compose.py audio && python compose.py video      # -> build_ep4/locked_in
 ```
 
 ## Episode 5: "Views Town"
-Nobody in town looks up from their phone: the only thing that matters is views. Patryk the bunny gets ten
-million for saying his name, then Sardino Sprintino (a sardine in red sneakers, an original meme creature)
-gets fifty million. Everyone fights for number one with bigger stunts and crazier memes, but nobody has a
-real friend, except Mia, who has zero views and flies her kite. When the WiFi goes down the town panics,
-hears her laughing and, for the first time, looks up. Someone secretly films it, and the video hits one
-billion views; Mia doesn't even know. Who filmed it?
+Nobody in town looks up from their phone: the only thing that matters is views, and every post and swipe
+makes the "PATRYK!" sound. Sardino Sprintino (a sardine in red sneakers, an original meme creature) gets
+fifty million views and takes the top of the leaderboard. Everyone fights for number one with bigger
+stunts and crazier memes, but nobody has a real friend, except Mia, who has zero views and flies her kite.
+When the WiFi goes down the town panics, hears her laughing and, for the first time, looks up. Someone
+secretly films it, and the video hits one billion views; Mia doesn't even know. Who filmed it?
 
 | File | What it does |
 |---|---|
-| `story_ep5.json` | Script (21 beats, 40 shots), labels, SFX cues, named calls, no music, end card |
-| `shots_ep5.py` | Cast (Patryk, Sardino Sprintino, Mia, creators, the hooded filmer), phones, view bubbles, the town-hall leaderboard screen, WiFi tower, shots |
+| `story_ep5.json` | Script (19 beats, 37 shots), labels, SFX cues, named calls, no music, end card |
+| `shots_ep5.py` | Cast (Sardino Sprintino, Mia, creators, the hooded filmer), phones, view bubbles, the posting close-up, the town-hall leaderboard screen, WiFi tower, shots |
 | `assets/voice/ep5_narration_david.mp3`, `ep5_narration_words.json` | ElevenLabs take and its word timestamps |
 | `assets/voice/ep5_sardino_call.wav` | ElevenLabs "Sardino Sprintino!" call ("Gianmarco - Roman Italian Male") |
 
-Beats can name a call (`"call": "patryk"`); the story's `calls` map gives the committed clip and an
-optional local original (not in git) that is used when present.
+Beats can name a call (`"call": "sardino"`); `sfx_files` adds recorded sound cues (the PATRYK post/swipe
+sound: the committed synthetic clip, or a local original that is not in git). `narration_skip` drops a
+line of the take without recording it again.
 
 ```bash
 export REEL_STORY=story_ep5.json REEL_BUILD=build_ep5
-python make_voice_ext.py build_ep5 && python build_scene.py && python render.py range 1 1955 67 3
+python make_voice_ext.py build_ep5 && python build_scene.py && python render.py range 1 1793 67 3
 python compose.py audio && python compose.py video      # -> build_ep5/views_town.mp4
 ```

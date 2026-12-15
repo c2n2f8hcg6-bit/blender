@@ -73,35 +73,6 @@ def group_objs(root):
 
 
 # ----------------------------------------------------------------------------- cast
-C["fur"] = mat(hexc("#d9a066"))
-C["fur_light"] = mat(hexc("#fff1dc"))
-C["ear_pink"] = mat(hexc("#ff9fc0"))
-C["nose"] = mat(hexc("#ff6f9a"), rough=0.3)
-
-
-def bunny(a):
-    """Long ears, nose, whiskers, buck teeth and a cotton tail: Patryk is a bunny (episodes 2-3)."""
-    for side, x in (("L", 0.34), ("R", -0.34)):
-        e = empty(f"{a.name}_ear{side}", (x, 0.08, 1.25), a.neck)
-        e.rotation_euler = (math.radians(-6), math.radians(-10 if x > 0 else 10), 0)
-        box(f"{a.name}_earo{side}", (0.4, 0.24, 1.7), (0, 0, 0.85), C["fur"], e, 0.12)
-        box(f"{a.name}_eari{side}", (0.22, 0.06, 1.25), (0, -0.12, 0.85), C["ear_pink"], e, 0.04)
-        a.ears = getattr(a, "ears", []) + [e]
-    box(a.name + "_nose", (0.24, 0.08, 0.17), (0, -0.72, 0.6), C["nose"], a.neck, 0.05)
-    for x in (-1, 1):
-        for dz in (0.55, 0.65):
-            box(f"{a.name}_whisk{x}{dz}", (0.42, 0.03, 0.03), (x * 0.5, -0.71, dz), C["black"], a.neck, 0.0,
-                rot=(0, x * (dz - 0.6) * 3.0, 0))
-    box(a.name + "_teeth", (0.26, 0.06, 0.16), (0, -0.715, 0.33), C["white"], a.neck, 0.02)
-    prim("sphere", a.name + "_tail", (0, 0.62, 2.05), (0.38, 0.38, 0.38), C["fur_light"], a.root, sub=2, smooth=True)
-
-
-def hoodie_bunny(a):
-    box(a.name + "_hood", (1.7, 0.75, 0.75), (0, 0.6, 4.05), C["red"], a.root, 0.25)
-    for x in (-0.32, 0.32):
-        box(a.name + f"_string{x}", (0.09, 0.06, 0.7), (x, -0.53, 3.45), C["white"], a.root, 0.02)
-
-
 def hood_up(a):
     """A dark hood pulled over the head: only the face plate shows."""
     hm = mat(hexc("#2a2440"))
@@ -126,7 +97,6 @@ def cap(col):
 
 
 C["hoodie"] = mat(hexc("#2a2440"))
-PATRYK = Actor("Patryk", "red", "fur", skin="fur", hair=None, extras=[hoodie_bunny, bunny], faces=ALL_FACES)
 MIA = Actor("Mia", "yellow", "blue", skin="skin2", hair="brown", hair_style="long", extras=[bow], faces=ALL_FACES)
 ZOE = Actor("Zoe", "pink", "white", skin="skin", hair="yellow", hair_style="long", faces=ALL_FACES)
 KAI = Actor("Kai", "lime", "black", skin="skin3", hair="orange", hair_style="spiky", extras=[cap("blue")],
@@ -134,26 +104,6 @@ KAI = Actor("Kai", "lime", "black", skin="skin3", hair="orange", hair_style="spi
 BO = Actor("Bo", "purple", "grey", skin="skin", hair="black", faces=ALL_FACES)
 HOOD = Actor("Hood", "hoodie", "black", skin="skin", extras=[hood_up], faces=["smirk", "neutral", "grin"])
 CREATORS = [ZOE, KAI, BO]
-
-
-def squeak_anim(f0, after="smile"):
-    """Patryk shouts his name: mouth open, ears jump, a little hop."""
-    PATRYK.face(f0, "open")
-    PATRYK.face(f0 + 17, after)
-    for e, sgn in zip(PATRYK.ears, (1, -1)):
-        key_rot(e, f0, (math.radians(-6), math.radians(-10 * sgn), 0), "BEZIER")
-        key_rot(e, f0 + 4, (math.radians(-26), math.radians(12 * sgn), 0), "BEZIER")
-        key_rot(e, f0 + 12, (math.radians(-2), math.radians(-14 * sgn), 0), "BEZIER")
-        key_rot(e, f0 + 18, (math.radians(-6), math.radians(-10 * sgn), 0), "CONSTANT")
-    loc = Vector(PATRYK.root.location)
-    key_loc(PATRYK.root, f0, loc, "BEZIER")
-    key_loc(PATRYK.root, f0 + 5, loc + V(0, 0, 0.35), "BEZIER")
-    key_loc(PATRYK.root, f0 + 10, loc, "CONSTANT")
-
-
-def ears_rest(f):
-    for e, sgn in zip(PATRYK.ears, (1, -1)):
-        key_rot(e, f, (math.radians(-6), math.radians(-10 * sgn), 0))
 
 
 # ---- Sardino Sprintino: a sardine on two legs in big red sneakers (an original meme creature)
@@ -231,7 +181,7 @@ def give_phone(a):
     PHONES[a.name] = p
 
 
-for a_ in CROWD + CREATORS + [PATRYK, HOOD]:
+for a_ in CROWD + CREATORS + [HOOD]:
     give_phone(a_)
 
 
@@ -255,6 +205,14 @@ def on_phone(a, f, look=28, high=False):
     else:
         a.arms_pose(f, (-35, 0, 10), (-62, 0, 22), "CONSTANT")
         key_rot(a.neck, f, (math.radians(look), 0, 0))
+
+
+def swipe(a, f, high=False):
+    """A quick thumb swipe / post: the phone hand flicks up and back (the PATRYK sound lands here)."""
+    base = (-110, 0, 18) if high else (-62, 0, 22)
+    a.arms_pose(f - 1, (-35, 0, 10) if not high else (0, 0, 0), base, "BEZIER")
+    a.arms_pose(f + 2, (-35, 0, 10) if not high else (0, 0, 0), (base[0] - 22, 0, base[2] + 14), "BEZIER")
+    a.arms_pose(f + 6, (-35, 0, 10) if not high else (0, 0, 0), base, "CONSTANT")
 
 
 def phone_walk(a, f0, f1, p0, p1, period=12, look=28):
@@ -346,6 +304,41 @@ def bubble(txt, f0, f1, loc, used, rise=2.0, facing=0, delay=0):
     key_loc(p, f1, V(*loc) + V(0, 0, rise), "CONSTANT")
 
 
+# ----------------------------------------------------------------------------- a phone screen up close (posting)
+BIGP = prop("bigphone")
+box("bp_body", (3.3, 0.3, 6.2), (0, 0, 0), PHONE_BODY, BIGP, 0.35)
+box("bp_screen", (3.0, 0.05, 5.6), (0, -0.16, 0), mat(hexc("#101624"), emit=0.8), BIGP, 0.2)
+box("bp_thumb", (2.6, 0.06, 2.6), (0, -0.2, 1.05), mat(hexc("#ff7ab8"), emit=1.4), BIGP, 0.1)
+prim("cone", "bp_play", (0, -0.25, 1.05), (0.6, 0.6, 0.06), mat(hexc("#ffffff"), emit=2.0), BIGP,
+     rot=(math.radians(90), math.radians(90), 0), seg=3)
+text("bp_title", "MY NEW VIDEO", (0, -0.22, -0.6), 0.36, mat(hexc("#ffffff"), emit=2.0), BIGP, extrude=0.01)
+BP_POST = empty("bp_post", (0, -0.22, -1.7), BIGP)
+box("bp_btn", (2.2, 0.06, 0.8), (0, 0, 0), mat(hexc("#ff2d55"), emit=1.6), BP_POST, 0.25)
+text("bp_btn_t", "POST", (0, -0.05, -0.02), 0.5, C["white"], BP_POST, extrude=0.01)
+BP_DONE = empty("bp_done", (0, -0.22, -1.7), BIGP)
+box("bp_btn2", (2.2, 0.06, 0.8), (0, 0, 0), mat(hexc("#22c55e"), emit=1.6), BP_DONE, 0.25)
+text("bp_btn2_t", "POSTED!", (0, -0.05, -0.02), 0.46, C["white"], BP_DONE, extrude=0.01)
+BP_VIEWS = [text(f"bp_views{i}", t_, (0, -0.22, -2.55), 0.3, mat(hexc("#5cff7a"), emit=2.0), BIGP, extrude=0.01)
+            for i, t_ in enumerate(("0 views", "12K views", "480K views", "1.2M views"))]
+BP_FINGER = box("bp_finger", (0.55, 0.55, 2.2), (0.4, -0.7, -4.6), C["skin"], BIGP, 0.2)
+
+
+def bigphone_post(f0, f1, tap):
+    hide(group_objs(BP_POST), f0, False)
+    hide(group_objs(BP_DONE), f0, True)
+    hide(group_objs(BP_POST), tap, True)
+    hide(group_objs(BP_DONE), tap, False)
+    for i, o in enumerate(BP_VIEWS):
+        key(o, "hide_render", f0, i != 0)
+    for i, o in enumerate(BP_VIEWS):
+        for j in range(len(BP_VIEWS)):
+            key(o, "hide_render", tap + 2 + j * 6, i != j)
+    key_loc(BP_FINGER, f0, (0.5, -0.7, -4.8), "BEZIER")
+    key_loc(BP_FINGER, tap - 2, (0.15, -0.5, -2.6), "BEZIER")
+    key_loc(BP_FINGER, tap, (0.15, -0.36, -2.45), "BEZIER")
+    key_loc(BP_FINGER, tap + 6, (0.45, -0.7, -4.6), "CONSTANT")
+
+
 # ----------------------------------------------------------------------------- the big screen on the town hall
 BB = empty("Billboard", (100, -70.4, 0))
 BB_FRAME = mat(hexc("#15161c"), rough=0.4)
@@ -381,10 +374,10 @@ def rank_board(name, rows):
     return g
 
 
-BB_RANK1 = rank_board("bbR1", (("PATRYK", "10M", P_EM), ("DJ TOAST", "8M", W_EM), ("SLIME KING", "5M", W_EM),
-                               ("ZOE", "2.4M", W_EM)))
-BB_RANK2 = rank_board("bbR2", (("SARDINO", "50M", P_EM), ("PATRYK", "10M", W_EM), ("SLIME KING", "9M", W_EM),
-                               ("ZOE", "2.4M", W_EM)))
+BB_RANK1 = rank_board("bbR1", (("DJ TOAST", "10M", P_EM), ("SLIME KING", "8M", W_EM), ("ZOE", "5M", W_EM),
+                               ("KAI", "2.4M", W_EM)))
+BB_RANK2 = rank_board("bbR2", (("SARDINO", "50M", P_EM), ("DJ TOAST", "10M", W_EM), ("SLIME KING", "9M", W_EM),
+                               ("ZOE", "5M", W_EM)))
 BB_DEAD = empty("bbDead", (0, 0, 0), BB)
 bb_text("bbDead_t", "NO SIGNAL", 0, 14.2, 3.0, R_EM, BB_DEAD)
 bb_text("bbDead_s", "WIFI DOWN", 0, 10.4, 1.4, W_EM, BB_DEAD)
@@ -475,20 +468,6 @@ def smoke_rise(f0, f1, center, used):
 
 
 # ----------------------------------------------------------------------------- props for the shots
-# Patryk's studio on his lawn: ring light + phone on a tripod
-PSTUDIO = V(0, 10.6, 0.25)
-RING_M, RING_B = emit_mat("ringlight", hexc("#fff6e8"), 6.0)
-RL = empty("RingLight", (0.0, 6.9, 0.25))
-prim("cyl", "rl_pole", (0, 0, 2.3), (0.08, 0.08, 4.6), C["black"], RL, seg=8)
-for k in range(3):
-    a_ = k / 3 * math.tau
-    box(f"rl_foot{k}", (0.1, 1.2, 0.1), (math.sin(a_) * 0.55, math.cos(a_) * 0.55, 0.1), C["black"], RL, 0,
-        rot=(0, 0, -a_))
-torus("rl_ring", (0, 0, 4.9), 1.15, 0.13, RING_M, RL, rot=(math.radians(90), 0, 0), seg=28, rseg=6)
-box("rl_phone", (0.62, 0.14, 1.05), (0, 0, 4.9), PHONE_BODY, RL, 0.06)
-box("rl_phscr", (0.52, 0.03, 0.9), (0, 0.075, 4.9), SCREEN_M, RL, 0.02)
-RL_LIGHT, RL_LO = point_light("RingGlow", (0, 7.6, 5.2), 500, (1.0, 0.95, 0.9), 1.0)
-
 # picnic table on a lawn (x=-110)
 PT = V(-110, 10.4, 0)
 box("pt_top", (6.0, 2.6, 0.24), (PT.x, PT.y, 2.3), C["wood"], bevel=0.05)
@@ -640,11 +619,7 @@ def scene(night=False, bb="rank1", wifi_on=True, phones_on=True, flip=False):
             key(HELMET, "hide_render", f0, True)
             key_loc(PHONE_FACE_LO, f0, PARK)
             key(PHONE_FACE_L, "energy", f0, 0)
-            key(RL_LIGHT, "energy", f0, 500)
-            ears_rest(f0)
             key_rot(BUCKET, f0, (0, 0, 0))
-            for o in (MIA, PATRYK):
-                pass
             fn(f0, f1, used)
         wrapped.__name__ = fn.__name__
         if night:
@@ -691,6 +666,8 @@ def v5_phone_walkers(f0, f1, used):
         used.add(a)
         phone_walk(a, f0, f1, p0, p0 + V(4.2, 0, 0), period=12)
     walkers(f0, f1, used, xs=(-120, -112), n=10, seed=5, idx0=6)
+    swipe(CROWD[1], f0 + 16)
+    bubble("+1M", f0, f1, V(-97.4, -2.2, 7.2), used, delay=17, rise=1.0)
     cam(f0, f1, V(-87.6, -2.2, 3.4), V(-98.5, -2.6, 3.8), V(-88.4, -2.2, 3.2), V(-97.5, -2.6, 3.8), lens=30)
 
 
@@ -760,46 +737,18 @@ def v5_billboard_wide(f0, f1, used):
     cam(f0, f1, V(100, -30.0, 3.4), V(100, -62, 9.5), V(100, -37.0, 6.4), V(100, -70, 13.0), lens=24, lens1=26)
 
 
-@scene()
-def v5_billboard_close(f0, f1, used):
-    cam(f0, f1, V(103.6, -56.0, 14.2), V(100.6, -70.4, 13.8), V(101.4, -57.5, 14.0), V(99.6, -70.4, 13.6), lens=32)
-
-
-# ----------------------------------------------------------------------------- 3-4: Patryk
-@scene()
-def v5_patryk_setup(f0, f1, used):
-    place(PATRYK, f0, PSTUDIO, 0, "grin", used)
-    phones(f0, False, {"Patryk"})
-    f = f0 + 6
-    for k in range(4):
-        PATRYK.arms_pose(f, ((-150, 0, -20), (-60, 0, -60), (-170, 0, 0), (-90, 0, -40))[k],
-                         ((-30, 0, 30), (-60, 0, 60), (-170, 0, 0), (-150, 0, 20))[k])
-        PATRYK.face(f, ("grin", "open", "smile", "grin")[k])
-        f += 14
-    bubble("+1M", f0, f1, V(-1.6, 10.0, 7.2), used, delay=10)
-    bubble("+5M", f0, f1, V(1.9, 10.0, 6.4), used, delay=26)
-    cam(f0, f1, V(2.6, 3.2, 5.2), V(0, 10.6, 3.8), V(1.6, 4.2, 5.0), V(0, 10.6, 4.0), lens=26)
+BIGP_AT = V(100, -34.0, 4.6)
 
 
 @scene()
-def v5_patryk_ring(f0, f1, used):
-    place(PATRYK, f0, PSTUDIO, 0, "smile", used)
-    phones(f0, False, {"Patryk"})
-    PATRYK.bob(f0, f1, 0.15, 14)
-    PATRYK.arms_pose(f0, (-30, 0, -20), (-150, 0, 20), "CONSTANT")
-    PATRYK.wave(f0 + 10, f1, 12)
-    bubble("10M", f0, f1, V(0.4, 9.6, 7.6), used, delay=4, rise=1.2)
-    # through the ring light: the ring frames his face
-    cam(f0, f1, V(-1.5, 7.3, 5.3), V(0, 10.6, 4.8), V(-1.2, 7.7, 5.2), V(0, 10.6, 4.85), lens=28)
-
-
-@scene()
-def v5_patryk_call(f0, f1, used):
-    place(PATRYK, f0, PSTUDIO, 0, "smile", used)
-    phones(f0, False, {"Patryk"})
-    PATRYK.arms_pose(f0, (-170, 0, -10), (-170, 0, 10), "CONSTANT")
-    squeak_anim(f0 + 1, "grin")
-    cam(f0, f1, V(0.6, 6.6, 4.6), V(0, 10.6, 4.9), V(0.5, 7.2, 4.7), V(0, 10.6, 5.0), lens=26)
+def v5_post_close(f0, f1, used):
+    used.add(BIGP)
+    key_loc(BIGP, f0, BIGP_AT)
+    key_rot(BIGP, f0, (0, 0, math.radians(8)))
+    bigphone_post(f0, f1, f0 + 14)
+    bubble("+1M", f0, f1, BIGP_AT + V(1.7, -0.6, 3.0), used, delay=16, rise=1.0)
+    cam(f0, f1, BIGP_AT + V(0.9, -6.6, 0.6), BIGP_AT + V(0, 0, 0.1), BIGP_AT + V(0.6, -5.6, 0.4), BIGP_AT + V(0, 0, 0),
+        lens=34)
 
 
 # ----------------------------------------------------------------------------- 5-7: Sardino Sprintino
@@ -866,12 +815,11 @@ def v5_sardino_counter(f0, f1, used):
 # ----------------------------------------------------------------------------- 8: the fight for number one
 @scene(bb="rank2")
 def v5_rank_fight(f0, f1, used):
-    place(PATRYK, f0, V(97.6, -52.0, 0.35), -90, "disgust", used)
-    phones(f0, False, {"Patryk"})
-    PATRYK.arms_pose(f0, (-20, 0, -40), (-20, 0, 40), "CONSTANT")
+    place(ZOE, f0, V(97.6, -52.0, 0.35), -90, "disgust", used)
+    on_phone(ZOE, f0, high=True)
     sard_place(f0, V(102.6, -52.0, 0.35), 90, used)
     sard_dance(f0, f1, period=10, wiggle=6)
-    PATRYK.nod(f0, f1, 6, 8)
+    ZOE.nod(f0, f1, 6, 8)
     cam(f0, f1, V(100.0, -40.0, 3.8), V(100, -54, 4.6), V(100.0, -42.5, 4.2), V(100, -56, 5.4), lens=26)
 
 
@@ -897,7 +845,8 @@ def v5_stunt_roof(f0, f1, used):
     for k, (x, fac) in enumerate(((-70.5, -130), (-61.6, 130))):
         place(CROWD[14 + k], f0, V(x, 6.4, 0.24), fac, "open", used)
         on_phone(CROWD[14 + k], f0, high=True)
-    bubble("+2M", f0, f1, V(-63.0, 9.4, 7.0), used, delay=26, facing=0)
+    bubble("+2M", f0, f1, V(-63.0, 9.4, 7.0), used, delay=30, facing=0)
+    swipe(CROWD[15], f0 + 28)
     cam(f0, f1, V(-60.0, -0.4, 4.4), V(-66, 11, 5.2), V(-60.8, 0.2, 3.8), V(-66, 10, 3.6), lens=24)
 
 
@@ -918,8 +867,9 @@ def v5_slime(f0, f1, used):
     hide(SLIME_COAT, ft + 11, False)
     a.face(ft + 10, "shock")
     a.face(ft + 26, "grin")
-    a.cheer(ft + 26, f1, 10)
-    bubble("+1M", f0, f1, V(-19.8, 10.0, 7.0), used, delay=28)
+    swipe(a, f0 + 30, high=True)
+    a.face(f0 + 30, "grin")
+    bubble("+1M", f0, f1, V(-19.8, 10.0, 7.0), used, delay=30)
     cam(f0, f1, V(-20.6, 2.0, 4.6), V(-22, 10.2, 5.4), V(-21.0, 3.0, 4.4), V(-22, 10.2, 5.0), lens=26)
 
 
@@ -1034,13 +984,13 @@ def v5_panic_street(f0, f1, used):
 
 @scene(bb="dead", wifi_on=False)
 def v5_phone_shake(f0, f1, used):
-    place(PATRYK, f0, V(-104, 2.0, 0.1), 0, "shock", used)
+    place(KAI, f0, V(-104, 2.0, 0.1), 0, "shock", used)
     f, s = f0, 1
     while f <= f1:
-        PATRYK.arms_pose(f, (-30, 0, -10), (-100 + 22 * s, 0, 20 + 10 * s), "LINEAR")
+        KAI.arms_pose(f, (-30, 0, -10), (-100 + 22 * s, 0, 20 + 10 * s), "LINEAR")
         f += 3
         s = -s
-    PATRYK.face(f0 + 14, "disgust")
+    KAI.face(f0 + 14, "disgust")
     sard_place(f0, V(-108.2, 5.6, 0.1), 20, used)
     hide(SARD_TEARS, f0, False)
     for k, t_ in enumerate(SARD_TEARS):
@@ -1118,8 +1068,8 @@ def v5_play_tag(f0, f1, used):
 
 @scene(wifi_on=False, phones_on=False)
 def v5_play_dance(f0, f1, used):
-    place(PATRYK, f0, V(34.0, 4.0, 0.1), 15, "grin", used)
-    dance(PATRYK, f0, f1, 0)
+    place(BO, f0, V(34.0, 4.0, 0.1), 15, "grin", used)
+    dance(BO, f0, f1, 0)
     sard_place(f0, V(38.4, 4.4, 0.1), -15, used)
     sard_dance(f0, f1, period=8, wiggle=16)
     for k, (x, y) in enumerate(((30.5, 6.6), (41.8, 6.8), (36.2, 8.4))):
@@ -1131,7 +1081,7 @@ def v5_play_dance(f0, f1, used):
 
 @scene(wifi_on=False, phones_on=False)
 def v5_friends_group(f0, f1, used):
-    row = [ZOE, KAI, MIA, PATRYK, BO]
+    row = [ZOE, KAI, MIA, CROWD[0], BO]
     for k, a in enumerate(row):
         pos = V(32.0 + k * 2.3, 5.0 + abs(k - 2) * 0.5, 0.1)
         place(a, f0, pos, (k - 2) * -8, "grin", used)

@@ -7,15 +7,23 @@
  "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
  "squeak_dir": "assets/voice",
  "calls": {
-  "patryk": {
-   "file": "assets/voice/squeak_happy.wav",
-   "local": "assets/voice/local/patryk_call.wav"
-  },
   "sardino": {
    "file": "assets/voice/ep5_sardino_call.wav"
   }
  },
- "call_voices": "PATRYK: original call (local only), repo copy synthetic; SARDINO: ElevenLabs 'Gianmarco - Roman Italian Male'",
+ "sfx_files": {
+  "patryk": {
+   "file": "assets/voice/squeak_happy.wav",
+   "local": "assets/voice/local/patryk_call.wav"
+  }
+ },
+ "narration_skip": [
+  {
+   "after": 2,
+   "narration": "Patryk the bunny got ten million views... just for saying his own name!"
+  }
+ ],
+ "call_voices": "SARDINO: ElevenLabs 'Gianmarco - Roman Italian Male'; the PATRYK sound on posts and swipes: original call (local only), repo copy synthetic",
  "music": false,
  "loudness": -12,
  "true_peak": -2.0,
@@ -44,28 +52,10 @@
    "text": "Because here, only one thing matters... *VIEWS!*",
    "shots": [
     "v5_billboard_wide",
-    "v5_billboard_close"
+    "v5_post_close"
    ],
    "narration": "Because here, only one thing matters... VIEWS!",
    "label": "VIEWS"
-  },
-  {
-   "text": "*Patryk* the bunny got *ten million* views... just for saying his own *name!*",
-   "shots": [
-    "v5_patryk_setup",
-    "v5_patryk_ring"
-   ],
-   "narration": "Patryk the bunny got ten million views... just for saying his own name!",
-   "label": "10,000,000"
-  },
-  {
-   "text": "*PATRYK!*",
-   "shots": [
-    "v5_patryk_call"
-   ],
-   "squeak": "happy",
-   "call": "patryk",
-   "pause": 0.2
   },
   {
    "text": "Then a *fish* in *sneakers* showed up...",
@@ -234,22 +224,46 @@
    0.6
   ],
   [
-   "cash",
-   "v5_billboard_close",
-   6,
-   0.5
+   "patryk",
+   "v5_phone_walkers",
+   16,
+   0.8
   ],
   [
-   "ding",
-   "v5_patryk_setup",
-   4,
+   "patryk",
+   "v5_post_close",
+   14,
+   0.9
+  ],
+  [
+   "cash",
+   "v5_post_close",
+   20,
    0.4
   ],
   [
-   "shine",
-   "v5_patryk_ring",
-   2,
-   0.5
+   "patryk",
+   "v5_sardino_counter",
+   22,
+   0.8
+  ],
+  [
+   "patryk",
+   "v5_stunt_roof",
+   30,
+   0.8
+  ],
+  [
+   "patryk",
+   "v5_slime",
+   30,
+   0.8
+  ],
+  [
+   "patryk",
+   "v5_billboard_on",
+   14,
+   0.9
   ],
   [
    "boom",

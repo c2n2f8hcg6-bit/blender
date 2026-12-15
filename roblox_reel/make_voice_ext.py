@@ -128,18 +128,32 @@ def snap_to_silence(a, s, e, first_on, last_on, prev_end, thr_db=-46):
 if story.get("narration_words"):
     allw = json.load(open(os.path.join(HERE, story["narration_words"])))
     WORDS, segs, q = [], [], 0
-    for li_, l in enumerate(lines):
+    # lines of the take that were dropped from the story ("narration_skip": [{"after": beat index, ...}])
+    skip_after = {}
+    for sk in story.get("narration_skip", []):
+        skip_after.setdefault(sk["after"], []).append(sk["narration"])
+    seq = []
+    for bi, b in enumerate(story["beats"]):
+        if "narration" in b:
+            seq.append((b["narration"], True))
+        seq += [(x, False) for x in skip_after.get(bi, [])]
+    prev_end = -1.0
+    for l, keep in seq:
         n = len(clean(l).split())
         ws_ = allw[q:q + n]
         assert len(ws_) == n, (l, ws_)
         q += n
+        if not keep:
+            prev_end = ws_[-1][2] + 0.05
+            continue
         nxt = allw[q][1] if q < len(allw) else len(take) / SR
         s = max(0.0, ws_[0][1] - 0.06)
         e = min(len(take) / SR, ws_[-1][2] + 0.12, nxt - 0.03)
-        if segs:                                   # the earlier line's audio may run past its timestamp
-            s = min(s, max(segs[-1][1] + 0.02, ws_[0][1] - 0.35))
-        s, e = snap_to_silence(take, s, e, ws_[0][1], ws_[-1][1], segs[-1][1] if segs else -1.0)
+        if prev_end > 0:                           # the earlier line's audio may run past its timestamp
+            s = min(s, max(prev_end + 0.02, ws_[0][1] - 0.35))
+        s, e = snap_to_silence(take, s, e, ws_[0][1], ws_[-1][1], prev_end)
         segs.append((s, e))
+        prev_end = e
         WORDS.append([(w[1] - s, w[2] - s) for w in ws_])
     assert q == len(allw), "narration_words do not match the narration lines"
 

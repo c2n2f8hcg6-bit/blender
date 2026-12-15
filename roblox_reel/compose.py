@@ -245,6 +245,13 @@ def sfx(total):
     buf = np.zeros(int(total * SR) + SR)
     if "sfx" in STORY:                         # data-driven cue list: [kind, shot, frame offset, gain]
         kit = sfx_kit()
+        for nm, c_ in STORY.get("sfx_files", {}).items():     # recorded cues: committed clip, or a local original
+            loc_ = c_.get("local") and os.path.join(HERE, c_["local"])
+            x, sr_ = sf.read(loc_ if loc_ and os.path.exists(loc_) else os.path.join(HERE, c_["file"]))
+            x = x.mean(1) if x.ndim > 1 else x
+            if sr_ != SR:
+                x = np.interp(np.arange(int(len(x) * SR / sr_)) * sr_ / SR, np.arange(len(x)), x)
+            kit[nm] = x / (np.abs(x).max() + 1e-9) * 0.9
         for kind, name, off, gain in STORY["sfx"]:
             add(buf, kit[kind], at(name, off), gain)
         pop = sweep(300, 1200, 0.08, gain=0.4)
