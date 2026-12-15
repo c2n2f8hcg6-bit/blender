@@ -105,3 +105,25 @@ export REEL_STORY=story_ep5.json REEL_BUILD=build_ep5
 python make_voice_ext.py build_ep5 && python build_scene.py && python render.py range 1 1793 67 3
 python compose.py audio && python compose.py video      # -> build_ep5/views_town.mp4
 ```
+
+## Episode 6: "Don't Open the Door"
+In this town, nobody opens the door at 3 AM, because that is when Tung Tung Tung Sahur comes. Leo thinks
+it is just a meme, until the knocking starts. He looks through the peephole, jumps out of the window and runs
+to his best friend Sam, who opens the door as Ballerina Cappuccina. The whole town has turned brainrot:
+Tralalero Tralala runs down the street, Bombardiro Crocodilo flies over, and anyone who hears the call
+changes. Leo hides behind the bins, until his phone plays a new video by itself, and his hands turn to wood.
+
+| File | What it does |
+|---|---|
+| `story_ep6.json` | Script (21 beats, 33 shots), labels, SFX cues (wooden knocks, phone buzz), named calls with word times, no music, end card |
+| `shots_ep6.py` | Tung Tung Tung Sahur (log, bat), Ballerina Cappuccina (Sam), Tralalero Tralala, Bombardiro Crocodilo and his bomb, brainrot heads for the townsfolk, Leo (skin that turns to wood), his bedroom, the peephole view, the phone close-ups, shots |
+| `assets/voice/ep6_narration_david.mp3`, `ep6_narration_words.json` | ElevenLabs take ("David") and its word timestamps |
+| `assets/voice/ep6_*_call.wav`, `ep6_tung_phone.wav` | ElevenLabs calls: Tung, Tralalero and Bombardiro ("Gianmarco - Roman Italian Male"), Ballerina ("Manuela"); the phone version is band-limited |
+
+A call can carry `"words": [[start, end], ...]` so its captions follow the voice.
+
+```bash
+export REEL_STORY=story_ep6.json REEL_BUILD=build_ep6
+python make_voice_ext.py build_ep6 && python build_scene.py && python render.py range 1 1700 67 3
+python compose.py audio && python compose.py video      # -> build_ep6/dont_open_the_door.mp4
+```

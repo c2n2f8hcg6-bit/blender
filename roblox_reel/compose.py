@@ -238,6 +238,22 @@ def sfx_kit():
     cn = int(1.8 * SR)
     crowd = lowpass(rng.standard_normal(cn), 2200) - lowpass(rng.standard_normal(cn), 300)
     k["cheer"] = crowd / (np.abs(crowd).max() + 1e-9) * env_adsr(cn, 0.25, 1.2, 0.5, 0.4) * (1 + 0.3 * np.sin(2 * np.pi * 3.1 * np.arange(cn) / SR))
+    # a hard knock on a wooden door: low body + hollow mid + a short click of the hit
+    kn = int(0.35 * SR)
+    tk = np.arange(kn) / SR
+    knock = (np.sin(2 * np.pi * 105 * tk) * np.exp(-tk * 22) + 0.6 * np.sin(2 * np.pi * 230 * tk) * np.exp(-tk * 30)
+             + 0.3 * np.sin(2 * np.pi * 470 * tk) * np.exp(-tk * 45))
+    hit = lowpass(rng.standard_normal(kn), 2500) * np.exp(-tk * 160) * 0.8
+    knock = knock + hit
+    k["knock"] = knock / np.abs(knock).max() * 0.95
+    # a phone on vibrate: two short buzzes
+    bz = np.zeros(int(0.7 * SR))
+    for s0 in (0.0, 0.36):
+        n_ = int(0.24 * SR)
+        tb_ = np.arange(n_) / SR
+        add(bz, (np.sign(np.sin(2 * np.pi * 160 * tb_)) * 0.4 + np.sin(2 * np.pi * 320 * tb_) * 0.3)
+            * env_adsr(n_, 0.01, 0.2, 0.8, 0.03), s0)
+    k["buzz"] = lowpass(bz, 1200)
     return k
 
 

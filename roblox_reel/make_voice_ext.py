@@ -213,10 +213,15 @@ for i, beat in enumerate(story["beats"]):
         kind = "narration"
     dur = len(a) / SR
     raw = beat["text"].split()
+    cw = story.get("calls", {}).get(beat.get("call"), {}).get("words") if kind == "squeak" else None
     if kind == "narration" and WORDS:
         assert len(WORDS[li - 1]) == len(raw), ("caption words must match the spoken line", beat["text"])
         starts = np.array([w[0] for w in WORDS[li - 1]])
         ends = np.array([w[1] for w in WORDS[li - 1]])
+    elif cw:                                       # a call with known word times ([start, end] per caption word)
+        assert len(cw) == len(raw), ("call words must match the caption", beat["text"])
+        starts = np.array([w[0] for w in cw])
+        ends = np.array([w[1] for w in cw])
     else:
         ws = word_weights([x.replace("*", "") for x in raw])
         ends = np.cumsum(ws) / ws.sum() * dur

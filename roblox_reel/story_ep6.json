@@ -1,0 +1,568 @@
+{
+ "title": "Don't Open the Door",
+ "out": "dont_open_the_door.mp4",
+ "shots_module": "shots_ep6.py",
+ "narration_file": "assets/voice/ep6_narration_david.mp3",
+ "narration_words": "assets/voice/ep6_narration_words.json",
+ "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "calls": {
+  "tung": {
+   "file": "assets/voice/ep6_tung_call.wav",
+   "words": [
+    [
+     0.04,
+     0.88
+    ],
+    [
+     1.08,
+     1.8
+    ],
+    [
+     1.96,
+     2.6
+    ],
+    [
+     2.76,
+     4.76
+    ],
+    [
+     5.08,
+     5.83
+    ]
+   ]
+  },
+  "tungphone": {
+   "file": "assets/voice/ep6_tung_phone.wav",
+   "words": [
+    [
+     0.04,
+     0.88
+    ],
+    [
+     1.08,
+     1.8
+    ],
+    [
+     1.96,
+     2.6
+    ]
+   ]
+  },
+  "ballerina": {
+   "file": "assets/voice/ep6_ballerina_call.wav",
+   "words": [
+    [
+     0.06,
+     0.62
+    ],
+    [
+     0.7,
+     1.94
+    ],
+    [
+     1.98,
+     2.95
+    ]
+   ]
+  },
+  "tralalero": {
+   "file": "assets/voice/ep6_tralalero_call.wav",
+   "words": [
+    [
+     0.1,
+     0.75
+    ],
+    [
+     0.83,
+     1.95
+    ]
+   ]
+  },
+  "bombardiro": {
+   "file": "assets/voice/ep6_bombardiro_call.wav",
+   "words": [
+    [
+     0.13,
+     0.74
+    ],
+    [
+     0.82,
+     1.85
+    ]
+   ]
+  }
+ },
+ "call_voices": "TUNG / TRALALERO / BOMBARDIRO: ElevenLabs 'Gianmarco - Roman Italian Male'; BALLERINA: ElevenLabs 'Manuela' (eleven_v4)",
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "PART 2!"
+ ],
+ "beats": [
+  {
+   "text": "In this town... *NEVER* open your door at *3 AM!*",
+   "shots": [
+    "b6_door_dive",
+    "b6_clock"
+   ],
+   "narration": "[dramatic] In this town... NEVER open your door at 3 AM!",
+   "label": "3:00 AM"
+  },
+  {
+   "text": "Because that's when *HE* comes...",
+   "shots": [
+    "b6_street_shadow"
+   ],
+   "narration": "[whispering] Because that's when HE comes..."
+  },
+  {
+   "text": "*TUNG...* *TUNG...* *TUNG...* *TUNG-TUNG-TUNG...* *SAHUR!*",
+   "shots": [
+    "b6_tung_reveal",
+    "b6_tung_close"
+   ],
+   "squeak": "happy",
+   "call": "tung",
+   "pause": 0.15
+  },
+  {
+   "text": "Leo thought it was just a *dumb meme.*",
+   "shots": [
+    "b6_leo_bed"
+   ],
+   "narration": "Leo thought it was just a dumb meme."
+  },
+  {
+   "text": "Then... *knock.* *Knock.* *KNOCK!*",
+   "shots": [
+    "b6_door_knock",
+    "b6_leo_shock"
+   ],
+   "narration": "[whispering] Then... knock. Knock. KNOCK!"
+  },
+  {
+   "text": "He looked through the *peephole...*",
+   "shots": [
+    "b6_leo_peep",
+    "b6_peephole"
+   ],
+   "narration": "He looked through the peephole..."
+  },
+  {
+   "text": "and *RAN!*",
+   "shots": [
+    "b6_window_jump"
+   ],
+   "narration": "[shouting] and RAN!"
+  },
+  {
+   "text": "He ran to his best friend *Sam's* house...",
+   "shots": [
+    "b6_run_street",
+    "b6_sam_door"
+   ],
+   "narration": "He ran to his best friend Sam's house..."
+  },
+  {
+   "text": "*BALLERINA* *CAPPUCCINA!* *Mi-mi-mi!*",
+   "shots": [
+    "b6_door_open",
+    "b6_ballerina_spin"
+   ],
+   "squeak": "happy",
+   "call": "ballerina",
+   "pause": 0.1
+  },
+  {
+   "text": "But Sam... was already *BRAINROT!*",
+   "shots": [
+    "b6_leo_shock2",
+    "b6_ballerina_close"
+   ],
+   "narration": "But Sam... was already BRAINROT!",
+   "label": "BRAINROT"
+  },
+  {
+   "text": "The *whole town* had *changed!*",
+   "shots": [
+    "b6_town_changed"
+   ],
+   "narration": "[shouting] The whole town had changed!"
+  },
+  {
+   "text": "*TRALALERO* *TRALALA!*",
+   "shots": [
+    "b6_tralalero"
+   ],
+   "squeak": "happy",
+   "call": "tralalero",
+   "pause": 0.05
+  },
+  {
+   "text": "*BOMBARDIRO* *CROCODILO!*",
+   "shots": [
+    "b6_bombardiro"
+   ],
+   "squeak": "happy",
+   "call": "bombardiro",
+   "pause": 0.1
+  },
+  {
+   "text": "Anyone who heard the call... turned into *brainrot!*",
+   "shots": [
+    "b6_bomb_drop",
+    "b6_poof_turn"
+   ],
+   "narration": "Anyone who heard the call... turned into brainrot!"
+  },
+  {
+   "text": "Leo *covered his ears* and *hid.*",
+   "shots": [
+    "b6_leo_hide"
+   ],
+   "narration": "Leo covered his ears and hid."
+  },
+  {
+   "text": "*Silence...* Was it *over?*",
+   "shots": [
+    "b6_empty_street",
+    "b6_leo_peek"
+   ],
+   "narration": "[whispering] Silence... Was it over?"
+  },
+  {
+   "text": "Then his phone *buzzed.* One *new video...*",
+   "shots": [
+    "b6_phone_buzz"
+   ],
+   "narration": "Then his phone buzzed. One new video..."
+  },
+  {
+   "text": "It started *playing...* by *itself.*",
+   "shots": [
+    "b6_phone_play"
+   ],
+   "narration": "It started playing... by itself."
+  },
+  {
+   "text": "*tung...* *tung...* *tung...*",
+   "shots": [
+    "b6_leo_listen"
+   ],
+   "squeak": "happy",
+   "call": "tungphone",
+   "pause": 0.1
+  },
+  {
+   "text": "Leo looked at his *hands...* they were turning into *WOOD!*",
+   "shots": [
+    "b6_hands",
+    "b6_hands_wood",
+    "b6_leo_scream"
+   ],
+   "narration": "Leo looked at his hands... they were turning into WOOD!",
+   "label": "WOOD"
+  },
+  {
+   "text": "Is it *too late* for Leo? Follow for part two!",
+   "shots": [
+    "b6_tung_behind",
+    "b6_end"
+   ],
+   "narration": "Is it too late for Leo? Follow for part two!"
+  }
+ ],
+ "sfx": [
+  [
+   "drone",
+   "b6_door_dive",
+   0,
+   0.7
+  ],
+  [
+   "ding",
+   "b6_clock",
+   14,
+   0.5
+  ],
+  [
+   "boom",
+   "b6_clock",
+   18,
+   0.6
+  ],
+  [
+   "drone",
+   "b6_street_shadow",
+   0,
+   0.6
+  ],
+  [
+   "click",
+   "b6_street_shadow",
+   10,
+   0.5
+  ],
+  [
+   "click",
+   "b6_street_shadow",
+   30,
+   0.5
+  ],
+  [
+   "knock",
+   "b6_tung_reveal",
+   9,
+   0.8
+  ],
+  [
+   "knock",
+   "b6_tung_reveal",
+   34,
+   0.8
+  ],
+  [
+   "knock",
+   "b6_tung_reveal",
+   60,
+   0.8
+  ],
+  [
+   "knock",
+   "b6_tung_reveal",
+   86,
+   0.5
+  ],
+  [
+   "knock",
+   "b6_tung_close",
+   5,
+   0.45
+  ],
+  [
+   "knock",
+   "b6_tung_close",
+   14,
+   0.45
+  ],
+  [
+   "knock",
+   "b6_tung_close",
+   23,
+   0.45
+  ],
+  [
+   "knock",
+   "b6_tung_close",
+   32,
+   0.45
+  ],
+  [
+   "knock",
+   "b6_tung_close",
+   41,
+   0.45
+  ],
+  [
+   "knock",
+   "b6_tung_close",
+   50,
+   0.45
+  ],
+  [
+   "boom",
+   "b6_tung_close",
+   61,
+   0.8
+  ],
+  [
+   "ding",
+   "b6_leo_bed",
+   6,
+   0.35
+  ],
+  [
+   "knock",
+   "b6_door_knock",
+   23,
+   1.0
+  ],
+  [
+   "knock",
+   "b6_leo_shock",
+   3,
+   1.0
+  ],
+  [
+   "knock",
+   "b6_leo_shock",
+   22,
+   1.0
+  ],
+  [
+   "boom",
+   "b6_leo_shock",
+   22,
+   0.5
+  ],
+  [
+   "drone",
+   "b6_peephole",
+   0,
+   0.8
+  ],
+  [
+   "boom",
+   "b6_peephole",
+   4,
+   0.8
+  ],
+  [
+   "poof",
+   "b6_window_jump",
+   4,
+   0.6
+  ],
+  [
+   "knock",
+   "b6_sam_door",
+   4,
+   0.7
+  ],
+  [
+   "knock",
+   "b6_sam_door",
+   12,
+   0.7
+  ],
+  [
+   "knock",
+   "b6_sam_door",
+   20,
+   0.7
+  ],
+  [
+   "shine",
+   "b6_door_open",
+   2,
+   0.6
+  ],
+  [
+   "shine",
+   "b6_ballerina_spin",
+   0,
+   0.4
+  ],
+  [
+   "boom",
+   "b6_leo_shock2",
+   0,
+   0.7
+  ],
+  [
+   "drone",
+   "b6_town_changed",
+   0,
+   0.6
+  ],
+  [
+   "boom",
+   "b6_bombardiro",
+   0,
+   0.4
+  ],
+  [
+   "poof",
+   "b6_bomb_drop",
+   22,
+   0.9
+  ],
+  [
+   "boom",
+   "b6_bomb_drop",
+   22,
+   0.8
+  ],
+  [
+   "shine",
+   "b6_poof_turn",
+   8,
+   0.6
+  ],
+  [
+   "poof",
+   "b6_poof_turn",
+   2,
+   0.6
+  ],
+  [
+   "drone",
+   "b6_leo_hide",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "b6_empty_street",
+   0,
+   0.5
+  ],
+  [
+   "buzz",
+   "b6_phone_buzz",
+   4,
+   0.9
+  ],
+  [
+   "buzz",
+   "b6_phone_buzz",
+   20,
+   0.9
+  ],
+  [
+   "click",
+   "b6_phone_play",
+   6,
+   0.6
+  ],
+  [
+   "drone",
+   "b6_leo_listen",
+   0,
+   0.7
+  ],
+  [
+   "knock",
+   "b6_hands_wood",
+   4,
+   0.7
+  ],
+  [
+   "boom",
+   "b6_leo_scream",
+   0,
+   0.8
+  ],
+  [
+   "drone",
+   "b6_tung_behind",
+   0,
+   0.9
+  ],
+  [
+   "knock",
+   "b6_tung_behind",
+   30,
+   0.9
+  ],
+  [
+   "boom",
+   "b6_end",
+   0,
+   0.7
+  ]
+ ]
+}
