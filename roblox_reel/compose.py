@@ -71,11 +71,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         col = r"\c&H33E1FF&" if sb["label"].startswith("$") else ""
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1 - 0.05)},Label,,0,0,0,,"
                      r"{\pos(540,430)\fscx50\fscy50\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)\fad(0,120)" + col + "}" + sb["label"])
+    END = STORY.get("end_card", ["FOLLOW FOR", "PART 2!"])
     t_end0 = words[-1]["end"] + 0.45
     lines.append(f"Dialogue: 0,{ass_time(t_end0)},{ass_time(DUR)},End,,0,0,0,,"
-                 r"{\pos(540,1100)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}FOLLOW FOR")
+                 r"{\pos(540,1100)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}" + END[0])
     lines.append(f"Dialogue: 0,{ass_time(t_end0 + 0.15)},{ass_time(DUR)},Key,,0,0,0,,"
-                 r"{\pos(540,1250)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}PART 2!")
+                 r"{\pos(540,1250)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}" + END[1])
     open(os.path.join(BUILD, "captions.ass"), "w").write(head + "\n".join(lines) + "\n")
     print("captions:", len(lines))
 
@@ -227,6 +228,14 @@ def sfx_kit():
     for i, m in enumerate((84, 88, 91, 96, 100)):
         add(shine, tone(midi(m), 0.6, "sine", d=0.3), i * 0.06, 0.25)
     k["shine"] = shine
+    k["shrink"] = sweep(900, 180, 0.42, "square", 0.25) + sweep(700, 140, 0.42, gain=0.3)
+    dn = int(2.6 * SR)
+    td = np.arange(dn) / SR
+    k["drone"] = (np.sin(2 * np.pi * 55 * td) + 0.7 * np.sin(2 * np.pi * 58.3 * td) + 0.3 * np.sin(2 * np.pi * 110 * td)) \
+        * np.minimum(1, td / 0.8) * np.linspace(1, 0, dn) * 0.5
+    cn = int(1.8 * SR)
+    crowd = lowpass(rng.standard_normal(cn), 2200) - lowpass(rng.standard_normal(cn), 300)
+    k["cheer"] = crowd / (np.abs(crowd).max() + 1e-9) * env_adsr(cn, 0.25, 1.2, 0.5, 0.4) * (1 + 0.3 * np.sin(2 * np.pi * 3.1 * np.arange(cn) / SR))
     return k
 
 

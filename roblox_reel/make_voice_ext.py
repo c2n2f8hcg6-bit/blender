@@ -107,6 +107,23 @@ for i, c in enumerate(cuts):
     segs.append((max(0, s - 0.04), min(len(take) / SR, e + 0.1)))
     prev = c
 
+# exact line cuts and word times when the take came with word timestamps ([word, start, end])
+WORDS = None
+if story.get("narration_words"):
+    allw = json.load(open(os.path.join(HERE, story["narration_words"])))
+    WORDS, segs, q = [], [], 0
+    for li_, l in enumerate(lines):
+        n = len(clean(l).split())
+        ws_ = allw[q:q + n]
+        assert len(ws_) == n, (l, ws_)
+        q += n
+        nxt = allw[q][1] if q < len(allw) else len(take) / SR
+        s = max(0.0, ws_[0][1] - 0.06)
+        e = min(len(take) / SR, ws_[-1][2] + 0.12, nxt - 0.03)
+        segs.append((s, e))
+        WORDS.append([(w[1] - s, w[2] - s) for w in ws_])
+    assert q == len(allw), "narration_words do not match the narration lines"
+
 
 def tighten(a):
     """Shorten pauses inside a line (from '...') to MAX_INNER_PAUSE."""
@@ -142,14 +159,20 @@ for i, beat in enumerate(story["beats"]):
         kind = "squeak"
     else:
         s, e = segs[li]
-        a = tighten(take[int(s * SR):int(e * SR)])
+        a = take[int(s * SR):int(e * SR)]
+        a = a if WORDS else tighten(a)
         li += 1
         kind = "narration"
     dur = len(a) / SR
     raw = beat["text"].split()
-    ws = word_weights([x.replace("*", "") for x in raw])
-    ends = np.cumsum(ws) / ws.sum() * dur
-    starts = np.concatenate([[0], ends[:-1]])
+    if kind == "narration" and WORDS:
+        assert len(WORDS[li - 1]) == len(raw), ("caption words must match the spoken line", beat["text"])
+        starts = np.array([w[0] for w in WORDS[li - 1]])
+        ends = np.array([w[1] for w in WORDS[li - 1]])
+    else:
+        ws = word_weights([x.replace("*", "") for x in raw])
+        ends = np.cumsum(ws) / ws.sum() * dur
+        starts = np.concatenate([[0], ends[:-1]])
     words, inside = [], False
     for rw, s0, e0 in zip(raw, starts, ends):
         n = rw.count("*")

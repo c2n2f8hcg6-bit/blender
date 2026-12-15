@@ -46,3 +46,19 @@ python render.py range 1 2055 67 3
 python compose.py audio
 python compose.py video                  # -> build_ep2/million_button.mp4
 ```
+
+## Episode 3: "The Golden Button (Part 2)"
+Patryk presses the golden button: everyone comes back, the money and the mansion vanish, the town
+cheers Patryk, and that night Max finds a black button ("a BILLION dollars... it takes EVERYONE").
+
+| File | What it does |
+|---|---|
+| `story_ep3.json` | Script (25 beats, 32 shots), labels, SFX cues, end card "FOLLOW FOR / PART 3!" |
+| `shots_ep3.py` | Loads `shots_ep2.py` (cast, props, helpers) and adds the part-2 props and shots |
+| `assets/voice/ep3_narration_david.mp3`, `ep3_narration_words.json` | ElevenLabs take and its word timestamps (exact line cuts and caption timing) |
+
+```bash
+export REEL_STORY=story_ep3.json REEL_BUILD=build_ep3
+python make_voice_ext.py build_ep3 && python build_scene.py && python render.py range 1 1871 67 3
+python compose.py audio && python compose.py video   # -> build_ep3/golden_button_part2.mp4
+```

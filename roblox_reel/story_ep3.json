@@ -1,0 +1,375 @@
+{
+ "title": "The Golden Button (Part 2)",
+ "out": "golden_button_part2.mp4",
+ "shots_module": "shots_ep3.py",
+ "voice": "am_santa",
+ "narration_file": "assets/voice/ep3_narration_david.mp3",
+ "narration_words": "assets/voice/ep3_narration_words.json",
+ "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "squeak_file": "assets/voice/local/patryk_call.wav",
+ "beats": [
+  {
+   "text": "In this town... only *one bunny* is left.",
+   "shots": [
+    "p2_town_empty",
+    "hook_alone"
+   ],
+   "label": "PART 2",
+   "narration": "[dramatic] In this town... only one bunny is left."
+  },
+  {
+   "text": "*PATRYK...*",
+   "shots": [
+    "p2_patryk_alone"
+   ],
+   "squeak": "sad"
+  },
+  {
+   "text": "And his button just turned *gold!*",
+   "shots": [
+    "gold_reveal"
+   ],
+   "narration": "And his button just turned gold!"
+  },
+  {
+   "text": "Press it, and *everyone comes back...* but all the money *disappears.* Forever.",
+   "shots": [
+    "gold_message",
+    "p2_cash_close",
+    "money_everywhere"
+   ],
+   "label": "BRING EVERYONE BACK?",
+   "narration": "Press it, and everyone comes back... but all the money disappears. Forever."
+  },
+  {
+   "text": "*Patryk* didn't even think.",
+   "shots": [
+    "p2_patryk_decide"
+   ],
+   "narration": "Patryk didn't even think."
+  },
+  {
+   "text": "*PATRYK!*",
+   "shots": [
+    "p2_squeak_gold"
+   ],
+   "squeak": "happy"
+  },
+  {
+   "text": "He *pressed* it.",
+   "shots": [
+    "p2_press_gold"
+   ],
+   "narration": "He pressed it."
+  },
+  {
+   "text": "The whole town *lit up...*",
+   "shots": [
+    "p2_flash_aerial"
+   ],
+   "narration": "The whole town lit up..."
+  },
+  {
+   "text": "and one by one... *everyone came back!*",
+   "shots": [
+    "p2_return_street",
+    "p2_return_square"
+   ],
+   "narration": "and one by one... everyone came back!"
+  },
+  {
+   "text": "*Max* appeared on top of his *money mountain...*",
+   "shots": [
+    "p2_max_appear"
+   ],
+   "narration": "Max appeared on top of his money mountain..."
+  },
+  {
+   "text": "and it *vanished* right under his feet!",
+   "shots": [
+    "p2_mountain_vanish"
+   ],
+   "narration": "and it vanished right under his feet!"
+  },
+  {
+   "text": "The mansion *shrank* back to normal.",
+   "shots": [
+    "p2_mansion_shrink"
+   ],
+   "narration": "The mansion shrank back to normal."
+  },
+  {
+   "text": "Everyone was *broke.* But everyone was *alive.*",
+   "shots": [
+    "p2_broke_street",
+    "p2_crowd_cheer"
+   ],
+   "label": "$0",
+   "narration": "Everyone was broke. But everyone was alive."
+  },
+  {
+   "text": "And they all knew who *saved* them.",
+   "shots": [
+    "p2_crowd_turn"
+   ],
+   "narration": "And they all knew who saved them."
+  },
+  {
+   "text": "They lifted *Patryk* up, and chanted his *name!*",
+   "shots": [
+    "p2_lift"
+   ],
+   "narration": "They lifted Patryk up, and chanted his name!"
+  },
+  {
+   "text": "*PATRYK!*",
+   "shots": [
+    "p2_lift_squeak"
+   ],
+   "squeak": "happy"
+  },
+  {
+   "text": "The mayor even gave him a *medal.*",
+   "shots": [
+    "p2_medal"
+   ],
+   "label": "HERO",
+   "narration": "The mayor even gave him a medal."
+  },
+  {
+   "text": "But that *night...* Max couldn't sleep.",
+   "shots": [
+    "p2_night_town"
+   ],
+   "narration": "But that night... Max couldn't sleep."
+  },
+  {
+   "text": "Because in his yard... something was *glowing.*",
+   "shots": [
+    "p2_night_max",
+    "p2_glow_reveal"
+   ],
+   "narration": "Because in his yard... something was glowing."
+  },
+  {
+   "text": "One *last button.* And this one... was *black.*",
+   "shots": [
+    "p2_black_button",
+    "p2_black_close"
+   ],
+   "narration": "One last button. And this one... was black."
+  },
+  {
+   "text": "Press it... and you get a *BILLION dollars.*",
+   "shots": [
+    "p2_black_orbit"
+   ],
+   "label": "$1,000,000,000",
+   "narration": "Press it... and you get a BILLION dollars."
+  },
+  {
+   "text": "But this time... it doesn't take *one person.*",
+   "shots": [
+    "p2_max_reach_black"
+   ],
+   "narration": "But this time... it doesn't take one person."
+  },
+  {
+   "text": "It takes... *EVERYONE.*",
+   "shots": [
+    "p2_town_night_wide"
+   ],
+   "narration": "It takes... EVERYONE."
+  },
+  {
+   "text": "*PATRYK?!*",
+   "shots": [
+    "p2_patryk_window"
+   ],
+   "squeak": "scared"
+  },
+  {
+   "text": "Will *Max* press it? Follow for *part three!*",
+   "shots": [
+    "p2_max_smirk"
+   ],
+   "narration": "Will Max press it? Follow for part three!"
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "p2_town_empty",
+   0,
+   0.8
+  ],
+  [
+   "whoosh",
+   "p2_town_empty",
+   0,
+   0.7
+  ],
+  [
+   "shine",
+   "gold_reveal",
+   6,
+   1.0
+  ],
+  [
+   "ding",
+   "gold_message",
+   4,
+   0.5
+  ],
+  [
+   "click",
+   "p2_press_gold",
+   8,
+   1.0
+  ],
+  [
+   "shine",
+   "p2_press_gold",
+   10,
+   1.0
+  ],
+  [
+   "boom",
+   "p2_flash_aerial",
+   0,
+   0.9
+  ],
+  [
+   "whoosh",
+   "p2_flash_aerial",
+   0,
+   0.6
+  ],
+  [
+   "poof",
+   "p2_return_street",
+   2,
+   0.9
+  ],
+  [
+   "poof",
+   "p2_return_street",
+   8,
+   0.8
+  ],
+  [
+   "poof",
+   "p2_return_street",
+   14,
+   0.8
+  ],
+  [
+   "poof",
+   "p2_return_square",
+   2,
+   0.9
+  ],
+  [
+   "poof",
+   "p2_return_square",
+   9,
+   0.8
+  ],
+  [
+   "cheer",
+   "p2_return_square",
+   12,
+   0.6
+  ],
+  [
+   "poof",
+   "p2_max_appear",
+   4,
+   1.0
+  ],
+  [
+   "shrink",
+   "p2_mountain_vanish",
+   4,
+   1.0
+  ],
+  [
+   "boom",
+   "p2_mountain_vanish",
+   18,
+   0.7
+  ],
+  [
+   "shrink",
+   "p2_mansion_shrink",
+   4,
+   1.0
+  ],
+  [
+   "cheer",
+   "p2_crowd_cheer",
+   0,
+   0.8
+  ],
+  [
+   "cheer",
+   "p2_lift",
+   0,
+   1.0
+  ],
+  [
+   "ding",
+   "p2_medal",
+   10,
+   0.8
+  ],
+  [
+   "shine",
+   "p2_medal",
+   10,
+   0.6
+  ],
+  [
+   "drone",
+   "p2_glow_reveal",
+   0,
+   0.9
+  ],
+  [
+   "boom",
+   "p2_black_button",
+   0,
+   0.8
+  ],
+  [
+   "drone",
+   "p2_black_orbit",
+   0,
+   0.7
+  ],
+  [
+   "boom",
+   "p2_town_night_wide",
+   0,
+   0.9
+  ]
+ ],
+ "music": {
+  "bpm": 122,
+  "mode": "minor"
+ },
+ "duck_music": [
+  [
+   "p2_night_town",
+   "p2_max_smirk",
+   0.4
+  ]
+ ],
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "PART 3!"
+ ]
+}
