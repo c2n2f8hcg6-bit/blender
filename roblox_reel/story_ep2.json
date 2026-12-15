@@ -2,12 +2,12 @@
  "title": "The Million Dollar Button",
  "out": "million_button.mp4",
  "shots_module": "shots_ep2.py",
- "voice": "am_puck",
- "speed": 0.9,
+ "voice": "am_santa",
+ "speed": 1.27,
  "beats": [
   {
    "text": "In this town, everyone got a *button*!",
-   "speed": 1.08,
+   "speed": 1.35,
    "shots": [
     "town_dive",
     "street_buttons"
@@ -15,7 +15,7 @@
   },
   {
    "text": "Press it, and you get *a million dollars*!",
-   "speed": 1.06,
+   "speed": 1.33,
    "label": "$1,000,000",
    "shots": [
     "press_demo"
@@ -23,7 +23,7 @@
   },
   {
    "text": "But somebody in town *disappears*!",
-   "speed": 1.04,
+   "speed": 1.31,
    "pause": 0.2,
    "shots": [
     "poof_demo"
@@ -391,5 +391,9 @@
  "music": {
   "bpm": 122,
   "mode": "minor"
- }
+ },
+ "voice_old": "am_puck",
+ "voice_fx": "rubberband=pitch=0.89:formant=preserved,highpass=f=90,equalizer=f=1500:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=-2,acompressor=threshold=0.1:ratio=3:attack=6:release=90:makeup=1.5",
+ "loudness": -12,
+ "true_peak": -2.0
 }

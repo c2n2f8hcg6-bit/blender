@@ -1,16 +1,20 @@
 """Generate the narration with Kokoro TTS (one clip per story beat) and write timings.json.
 
-Usage: python make_voice.py <kokoro.onnx> <voices.bin> <out_dir>
+Usage: python make_voice.py <kokoro.onnx> <voices.bin> <out_dir> [--fit]
+--fit keeps the beat timings already in <out_dir>/timings.json (frames may already be rendered):
+each beat is time-stretched, pitch unchanged, to its old length and only voice.wav is rewritten.
+The story may set "voice_fx", an ffmpeg filter chain applied to every beat (EQ, compression...).
 Word timings are estimated by spreading each beat's speech time across its words by length
 (plus small pauses at punctuation). Shot cuts land on beat boundaries, so they stay exact.
 """
-import json, re, sys, os
+import json, re, sys, os, subprocess, tempfile
 import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 model, voices, out_dir = sys.argv[1:4]
+FIT = "--fit" in sys.argv[4:]
 os.makedirs(out_dir, exist_ok=True)
 kok = Kokoro(model, voices)
 
@@ -41,6 +45,34 @@ def word_weights(words):
         w.append(weight)
     return np.array(w)
 
+
+def ffmpeg_fx(a, chain):
+    with tempfile.TemporaryDirectory() as d:
+        i, o = os.path.join(d, "i.wav"), os.path.join(d, "o.wav")
+        sf.write(i, a, SR)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", i, "-af", chain, "-ar", str(SR), "-ac", "1", o], check=True)
+        return sf.read(o, dtype="float32")[0]
+
+
+if FIT:
+    old = json.load(open(os.path.join(out_dir, "timings.json")))
+    full = np.zeros(int(round(old["duration"] * SR)), dtype=np.float32)
+    for beat, ob in zip(story["beats"], old["beats"]):
+        spoken = beat["text"].replace("*", "")
+        audio, sr = kok.create(spoken, voice=story["voice"], speed=beat.get("speed", story["speed"]), lang="en-us")
+        audio = trim(audio.astype(np.float32))
+        want = ob["end"] - ob["start"]
+        tempo = len(audio) / SR / want
+        chain = f"rubberband=tempo={tempo:.5f}"
+        if story.get("voice_fx"):
+            chain += "," + story["voice_fx"]
+        out = ffmpeg_fx(audio, chain)[: int(want * SR)]
+        i = int(round(ob["start"] * SR))
+        full[i:i + len(out)] += out[: len(full) - i]
+        print(f"beat {ob['index']:2d} tempo x{tempo:.2f}  {spoken[:60]}")
+    sf.write(os.path.join(out_dir, "voice.wav"), full, SR)
+    print("voice fitted to existing timings,", round(len(full) / SR, 2), "s")
+    sys.exit(0)
 
 chunks = [np.zeros(int(LEAD_IN * SR), dtype=np.float32)]
 t = LEAD_IN

@@ -298,13 +298,31 @@ def audio():
          "[2]volume=0.9[s];[v][md][s]amix=inputs=3:normalize=0:duration=shortest,"
          f"atrim=0:{total:.3f}[out]",
          "-map", "[out]", "-ar", "48000", os.path.join(BUILD, "premix.wav")])
-    # two-pass loudnorm to -14 LUFS, true peak -1.5 dBFS
+    # two-pass loudnorm (default -14 LUFS, true peak -1.5 dBFS; the story may ask for louder)
+    LUFS, TP = STORY.get("loudness", -14), STORY.get("true_peak", -1.5)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(BUILD, "premix.wav"), "-af",
-                        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                        f"loudnorm=I={LUFS}:TP={TP}:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     js = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    if "loudness" in STORY:
+        # loud TikTok-style master: gain to target, then a brickwall limiter holds the true peak
+        gain = LUFS - float(js["input_i"])
+        lim = 10 ** ((TP - 0.5) / 20)
+        for _ in range(4):                      # the limiter eats some loudness: iterate the gain
+            run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(BUILD, "premix.wav"), "-af",
+                 f"volume={gain:.2f}dB,alimiter=limit={lim:.4f}:attack=2:release=40:level=disabled:asc=1,"
+                 f"aresample=192000,alimiter=limit={lim:.4f}:attack=1:release=30:level=disabled,aresample=48000",
+                 "-ar", "48000", os.path.join(BUILD, "mix.wav")])
+            r = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(BUILD, "mix.wav"), "-af",
+                                "ebur128", "-f", "null", "-"], capture_output=True, text=True)
+            got = float(r.stderr[r.stderr.rindex(" I:"):].split()[1])
+            print(f"master gain {gain:+.2f} dB -> {got} LUFS")
+            if abs(got - LUFS) < 0.3:
+                break
+            gain += LUFS - got
+        return
     run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(BUILD, "premix.wav"), "-af",
-         f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
+         f"loudnorm=I={LUFS}:TP={TP}:LRA=11:measured_I={js['input_i']}:measured_TP={js['input_tp']}:"
          f"measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true",
          "-ar", "48000", os.path.join(BUILD, "mix.wav")])
 
