@@ -242,7 +242,7 @@ for x in range(-140, -70, 12):
 PARTY_LIGHTS = [point_light(f"Party{i}", loc, e, col, 1.0) for i, (loc, e, col) in enumerate((
     ((-92, 1, 6), 1300, (1.0, 0.3, 0.75)), ((-106, -2, 6), 1300, (0.3, 0.8, 1.0)),
     ((-120, 2, 6), 1300, (1.0, 0.85, 0.3)), ((-134, -1, 6), 1100, (0.6, 0.4, 1.0)),
-    ((-88, 9, 4), 700, (0.3, 0.9, 1.0)), ((-110, 9, 4.5), 700, (1.0, 0.6, 0.3)), ((-132, 9, 4.5), 700, (1.0, 0.4, 0.8))))]
+    ((-88, 9, 4), 700, (0.3, 0.9, 1.0)), ((-110, 9, 4.5), 700, (1.0, 0.6, 0.3)), ((-128.5, 5.5, 6.5), 500, (1.0, 0.75, 0.55))))]
 
 # pool party (lawn of house x=-88)
 POOL = V(-88, 10.2, 0)
@@ -282,7 +282,7 @@ for o_ in (BOWL, BOWL_W):              # glass must not shade the fish inside it
     bsdf_.inputs["Roughness"].default_value = 0.2
     bsdf_.inputs["Specular IOR Level"].default_value = 0.08
 FISH = empty("Fish", (-132.6, 10.2, 3.45))
-FISH_M = mat(hexc("#ff8a00"), emit=0.8, rough=0.8)
+FISH_M = mat(hexc("#ff6a00"), emit=0.5, rough=0.8)
 prim("sphere", "FishBody", (0, 0, 0), (0.42, 0.23, 0.31), FISH_M, FISH, sub=2, smooth=True)
 prim("cone", "FishTail", (0.5, 0, 0), (0.25, 0.08, 0.3), FISH_M, FISH, rot=(0, math.radians(-90), 0), seg=4)
 prim("cone", "FishFin", (0.02, 0, 0.3), (0.16, 0.05, 0.16), FISH_M, FISH, seg=4)
