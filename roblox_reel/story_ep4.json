@@ -198,24 +198,6 @@
  ],
  "sfx": [
   [
-   "whoosh",
-   "e4_town_dive",
-   0,
-   0.8
-  ],
-  [
-   "cheer",
-   "e4_town_dive",
-   4,
-   0.6
-  ],
-  [
-   "cheer",
-   "e4_street_party",
-   0,
-   0.7
-  ],
-  [
    "ding",
    "e4_pool",
    2,
@@ -234,39 +216,15 @@
    0.5
   ],
   [
-   "whoosh",
-   "e4_leo_reveal",
-   28,
-   0.5
-  ],
-  [
    "drone",
    "e4_leo_reveal",
    30,
    0.5
   ],
   [
-   "whoosh",
-   "e4_leo_shoot",
-   18,
-   0.6
-  ],
-  [
    "ding",
    "e4_leo_shoot",
    44,
-   0.5
-  ],
-  [
-   "cheer",
-   "e4_friends_fence",
-   0,
-   0.4
-  ],
-  [
-   "whoosh",
-   "e4_leo_ignore",
-   37,
    0.5
   ],
   [
@@ -276,28 +234,10 @@
    0.6
   ],
   [
-   "whoosh",
-   "e4_day1",
-   0,
-   0.6
-  ],
-  [
-   "whoosh",
-   "e4_day100",
-   0,
-   0.6
-  ],
-  [
    "ding",
    "e4_day100",
    28,
    0.5
-  ],
-  [
-   "whoosh",
-   "e4_day365",
-   0,
-   0.6
   ],
   [
    "ding",
@@ -310,18 +250,6 @@
    "e4_arena_wide",
    0,
    0.6
-  ],
-  [
-   "cheer",
-   "e4_arena_wide",
-   0,
-   0.9
-  ],
-  [
-   "cheer",
-   "e4_arena_crowd",
-   0,
-   0.8
   ],
   [
    "drone",
@@ -342,21 +270,9 @@
    0.8
   ],
   [
-   "whoosh",
-   "e4_pass_to_leo",
-   10,
-   0.6
-  ],
-  [
    "drone",
    "e4_crowd_breath",
    0,
-   0.8
-  ],
-  [
-   "whoosh",
-   "e4_final_shot",
-   20,
    0.8
   ],
   [
@@ -372,34 +288,10 @@
    0.7
   ],
   [
-   "cheer",
-   "e4_swish",
-   12,
-   1.0
-  ],
-  [
-   "cheer",
-   "e4_win_cheer",
-   0,
-   1.0
-  ],
-  [
    "shine",
    "e4_win_cheer",
    0,
    0.6
-  ],
-  [
-   "cheer",
-   "e4_friends_beg",
-   0,
-   0.5
-  ],
-  [
-   "cheer",
-   "e4_night_party2",
-   0,
-   0.5
   ],
   [
    "drone",
@@ -412,12 +304,6 @@
    "e4_shadow_figure",
    0,
    0.8
-  ],
-  [
-   "whoosh",
-   "e4_shadow_close",
-   0,
-   0.5
   ],
   [
    "boom",
@@ -442,12 +328,6 @@
    "e4_leo_decide",
    0,
    0.6
-  ],
-  [
-   "whoosh",
-   "e4_end",
-   0,
-   0.5
   ]
  ],
  "music": false,
