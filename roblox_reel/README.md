@@ -151,3 +151,25 @@ python make_voice_ext.py build_ep7 && python build_scene.py && python render.py 
 python compose.py audio && python compose.py video      # -> build_ep7/the_last_sahur.mp4
 python youtube_compilation.py build_ep7/in_this_town_all_episodes.mp4
 ```
+
+## Episode 8: "The Kid With No Power"
+In this town everyone gets a superpower on their tenth birthday. Mia gets fire, Jay gets speed... Leo blows
+out his candles and gets nothing, and the whole party calls him ZERO. A week later the sky turns red and a
+giant meteor falls on the town. Fire can't stop it, speed can't outrun it. Only Leo doesn't run: he closes
+his eyes, and a shield opens over the whole town. His power only wakes up when someone needs saving. But a
+hooded stranger watches from a rooftop... someone sent that meteor.
+
+| File | What it does |
+|---|---|
+| `story_ep8.json` | Script (16 beats, 25 shots), labels, SFX cues, the ZERO chant with word times |
+| `shots_ep8.py` | Stand-alone cast and sets: Leo, Mia (fire hands), Jay (speed streaks), a flying kid, the party (banner, cake with ten candles), the meteor, the shield dome, the blast, the hooded stranger with red eyes and a small meteor over his hand; red and dusk skies |
+| `assets/voice/ep8_narration_david.mp3`, `ep8_narration_words.json` | ElevenLabs take ("David") with its own word times |
+| `assets/voice/ep8_zero_call.wav` | "Zero! Zero! Zero!": six local Kokoro voices, pitched up and layered |
+
+`compose.py` has new cues for it: `crackle` (fire), `zap` (speed), `rumble` (the meteor), `shield`, `blast`.
+
+```bash
+export REEL_STORY=story_ep8.json REEL_BUILD=build_ep8
+python make_voice_ext.py build_ep8 && python build_scene.py && python render.py range 1 1341 67 3
+python compose.py audio && python compose.py video      # -> build_ep8/the_kid_with_no_power.mp4
+```

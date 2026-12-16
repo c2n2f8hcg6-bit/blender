@@ -1,0 +1,385 @@
+{
+ "title": "The Kid With No Power",
+ "out": "the_kid_with_no_power.mp4",
+ "shots_module": "shots_ep8.py",
+ "narration_file": "assets/voice/ep8_narration_david.mp3",
+ "narration_words": "assets/voice/ep8_narration_words.json",
+ "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "calls": {
+  "zero": {
+   "file": "assets/voice/ep8_zero_call.wav",
+   "words": [
+    [
+     0.07,
+     0.59
+    ],
+    [
+     0.63,
+     1.17
+    ],
+    [
+     1.2,
+     1.75
+    ]
+   ]
+  }
+ },
+ "call_voices": "ZERO chant: six local Kokoro voices, pitched up and layered",
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "PART 2!"
+ ],
+ "beats": [
+  {
+   "text": "In this town... everyone gets a *SUPERPOWER* on their *tenth birthday.*",
+   "shots": [
+    "e8_hook_fly",
+    "e8_party_wide"
+   ],
+   "narration": "[dramatic] In this town... everyone gets a SUPERPOWER on their tenth birthday.",
+   "label": "10TH BIRTHDAY"
+  },
+  {
+   "text": "Mia got *FIRE.*",
+   "shots": [
+    "e8_mia_fire"
+   ],
+   "narration": "Mia got FIRE."
+  },
+  {
+   "text": "Jay got *SPEED.*",
+   "shots": [
+    "e8_jay_speed"
+   ],
+   "narration": "Jay got SPEED."
+  },
+  {
+   "text": "Leo blew out his *candles...* and got... *nothing.*",
+   "shots": [
+    "e8_leo_candles",
+    "e8_leo_hands",
+    "e8_leo_nothing"
+   ],
+   "narration": "Leo blew out his candles... and got... nothing.",
+   "label": "0 POWERS",
+   "pause": 0.35
+  },
+  {
+   "text": "Everyone *laughed.* They called him *ZERO.*",
+   "shots": [
+    "e8_crowd_laugh",
+    "e8_leo_sad"
+   ],
+   "narration": "Everyone laughed. They called him ZERO."
+  },
+  {
+   "text": "*ZERO!* *ZERO!* *ZERO!*",
+   "shots": [
+    "e8_zero_chant"
+   ],
+   "squeak": "happy",
+   "call": "zero",
+   "pause": 0.1
+  },
+  {
+   "text": "One week later... the sky turned *RED.*",
+   "shots": [
+    "e8_town_calm",
+    "e8_sky_red"
+   ],
+   "narration": "One week later... the sky turned RED.",
+   "label": "1 WEEK LATER"
+  },
+  {
+   "text": "A giant *meteor* was falling straight at the *town!*",
+   "shots": [
+    "e8_meteor_reveal",
+    "e8_crowd_run"
+   ],
+   "narration": "A giant meteor was falling straight at the town!"
+  },
+  {
+   "text": "Mia's fire couldn't *stop* it.",
+   "shots": [
+    "e8_mia_blast"
+   ],
+   "narration": "Mia's fire couldn't stop it."
+  },
+  {
+   "text": "Jay's speed couldn't *outrun* it.",
+   "shots": [
+    "e8_jay_run"
+   ],
+   "narration": "Jay's speed couldn't outrun it."
+  },
+  {
+   "text": "Only *one kid* didn't run.",
+   "shots": [
+    "e8_leo_stand"
+   ],
+   "narration": "Only one kid didn't run.",
+   "pause": 0.25
+  },
+  {
+   "text": "Leo closed his *eyes...*",
+   "shots": [
+    "e8_leo_eyes"
+   ],
+   "narration": "Leo closed his eyes...",
+   "pause": 0.45
+  },
+  {
+   "text": "and a giant *SHIELD* appeared!",
+   "shots": [
+    "e8_shield_burst"
+   ],
+   "narration": "[shouting] and a giant SHIELD appeared!"
+  },
+  {
+   "text": "His power was *never nothing...* it only wakes up when someone needs *saving.*",
+   "shots": [
+    "e8_meteor_hit",
+    "e8_crowd_cheer",
+    "e8_leo_glow"
+   ],
+   "narration": "His power was never nothing... it only wakes up when someone needs saving."
+  },
+  {
+   "text": "But that meteor... was *no accident.*",
+   "shots": [
+    "e8_villain_roof"
+   ],
+   "narration": "But that meteor... was no accident."
+  },
+  {
+   "text": "Someone *SENT* it. Follow for part two!",
+   "shots": [
+    "e8_villain_eyes",
+    "e8_end"
+   ],
+   "narration": "Someone SENT it. Follow for part two!"
+  }
+ ],
+ "sfx": [
+  [
+   "shine",
+   "e8_hook_fly",
+   2,
+   0.5
+  ],
+  [
+   "zap",
+   "e8_hook_fly",
+   10,
+   0.4
+  ],
+  [
+   "ding",
+   "e8_party_wide",
+   6,
+   0.4
+  ],
+  [
+   "crackle",
+   "e8_mia_fire",
+   4,
+   0.9
+  ],
+  [
+   "crackle",
+   "e8_mia_fire",
+   12,
+   0.6
+  ],
+  [
+   "zap",
+   "e8_jay_speed",
+   6,
+   0.9
+  ],
+  [
+   "zap",
+   "e8_jay_speed",
+   12,
+   0.5
+  ],
+  [
+   "click",
+   "e8_leo_candles",
+   18,
+   0.4
+  ],
+  [
+   "poof",
+   "e8_leo_candles",
+   20,
+   0.35
+  ],
+  [
+   "drone",
+   "e8_leo_hands",
+   0,
+   0.35
+  ],
+  [
+   "ding",
+   "e8_leo_nothing",
+   6,
+   0.25
+  ],
+  [
+   "boom",
+   "e8_leo_sad",
+   0,
+   0.35
+  ],
+  [
+   "drone",
+   "e8_town_calm",
+   0,
+   0.3
+  ],
+  [
+   "rumble",
+   "e8_sky_red",
+   0,
+   0.6
+  ],
+  [
+   "boom",
+   "e8_sky_red",
+   14,
+   0.6
+  ],
+  [
+   "rumble",
+   "e8_meteor_reveal",
+   0,
+   0.9
+  ],
+  [
+   "boom",
+   "e8_meteor_reveal",
+   4,
+   0.7
+  ],
+  [
+   "rumble",
+   "e8_crowd_run",
+   0,
+   0.7
+  ],
+  [
+   "crackle",
+   "e8_mia_blast",
+   3,
+   0.9
+  ],
+  [
+   "poof",
+   "e8_mia_blast",
+   22,
+   0.6
+  ],
+  [
+   "rumble",
+   "e8_mia_blast",
+   0,
+   0.5
+  ],
+  [
+   "zap",
+   "e8_jay_run",
+   2,
+   0.8
+  ],
+  [
+   "rumble",
+   "e8_jay_run",
+   0,
+   0.6
+  ],
+  [
+   "rumble",
+   "e8_leo_stand",
+   0,
+   0.9
+  ],
+  [
+   "drone",
+   "e8_leo_stand",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "e8_leo_eyes",
+   0,
+   0.7
+  ],
+  [
+   "rumble",
+   "e8_leo_eyes",
+   0,
+   0.6
+  ],
+  [
+   "shield",
+   "e8_shield_burst",
+   2,
+   1.0
+  ],
+  [
+   "boom",
+   "e8_shield_burst",
+   2,
+   0.6
+  ],
+  [
+   "blast",
+   "e8_meteor_hit",
+   6,
+   1.0
+  ],
+  [
+   "boom",
+   "e8_meteor_hit",
+   6,
+   0.8
+  ],
+  [
+   "shine",
+   "e8_leo_glow",
+   6,
+   0.5
+  ],
+  [
+   "drone",
+   "e8_villain_roof",
+   0,
+   0.8
+  ],
+  [
+   "boom",
+   "e8_villain_eyes",
+   8,
+   0.8
+  ],
+  [
+   "crackle",
+   "e8_villain_eyes",
+   14,
+   0.7
+  ],
+  [
+   "boom",
+   "e8_end",
+   0,
+   0.6
+  ]
+ ]
+}

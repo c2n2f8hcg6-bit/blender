@@ -260,6 +260,31 @@ def sfx_kit():
         add(bz, (np.sign(np.sin(2 * np.pi * 160 * tb_)) * 0.4 + np.sin(2 * np.pi * 320 * tb_) * 0.3)
             * env_adsr(n_, 0.01, 0.2, 0.8, 0.03), s0)
     k["buzz"] = lowpass(bz, 1200)
+    # episode 8 (own generator, so the cues above stay as they were)
+    r8 = np.random.default_rng(808)
+    fn_ = int(0.9 * SR)                       # fire lighting up: a soft thump of flame + crackles
+    tf = np.arange(fn_) / SR
+    flame = lowpass(r8.standard_normal(fn_), 900) * env_adsr(fn_, 0.03, 0.5, 0.35, 0.3)
+    for c0 in r8.uniform(0.05, 0.8, 14):
+        cn_ = int(0.012 * SR)
+        add(flame, r8.standard_normal(cn_) * np.exp(-np.arange(cn_) / (0.002 * SR)) * 0.5, c0)
+    k["crackle"] = flame / (np.abs(flame).max() + 1e-9) * 0.85 + np.sin(2 * np.pi * 70 * tf) * np.exp(-tf * 9) * 0.5
+    k["zap"] = sweep(260, 2200, 0.22, "square", 0.22) + sweep(520, 3400, 0.22, gain=0.18)   # super speed
+    rn_ = int(3.0 * SR)                       # the meteor: a deep rumble that grows (no high hiss)
+    tr = np.arange(rn_) / SR
+    rum = lowpass(r8.standard_normal(rn_), 90)
+    rum = rum / (np.abs(rum).max() + 1e-9) + 0.5 * np.sin(2 * np.pi * 41 * tr) + 0.3 * np.sin(2 * np.pi * 43.5 * tr)
+    k["rumble"] = rum * np.minimum(1, tr / 2.2) * np.minimum(1, (3.0 - tr) / 0.3) * 0.6
+    sh = np.zeros(int(1.8 * SR))              # the shield: a rising bright chord with a hum under it
+    for i, m in enumerate((72, 76, 79, 84, 88, 91)):
+        add(sh, tone(midi(m), 1.3 - i * 0.1, "sine", d=0.5) * 0.22, i * 0.05)
+    add(sh, sweep(120, 480, 0.6, gain=0.35), 0)
+    k["shield"] = sh
+    xn = int(1.6 * SR)                        # the meteor hitting the shield
+    tx = np.arange(xn) / SR
+    blast = lowpass(r8.standard_normal(xn), 700) * np.exp(-tx * 2.6)
+    k["blast"] = (blast / (np.abs(blast).max() + 1e-9) * 0.7
+                  + np.sin(2 * np.pi * (30 + 60 * np.exp(-tx * 8)) * tx) * np.exp(-tx * 2.2) * 0.9)
     return k
 
 
