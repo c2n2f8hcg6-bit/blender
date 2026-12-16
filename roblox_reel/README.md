@@ -141,7 +141,7 @@ The next night... Brr Brr Patapim knocks.
 | `shots_ep7.py` | Loads `shots_ep6.py`, then adds the sneakers, Leo's opening front door, Tung's faces (sad, shouting, tear), the drum on the town hall and its sound rings, breakfast tables, the sunrise, Brr Brr Patapim, shots |
 | `assets/voice/ep7_narration_david.mp3`, `ep7_narration_words.json` | ElevenLabs take ("David"); word times from a DTW alignment against a local Kokoro read of the same lines |
 | `assets/voice/ep7_patapim_call.wav`, `ep7_tung_drum.wav` | "Brr brr Patapim!" ("Gianmarco"), and the Tung call with a drum-hall echo |
-| `youtube_compilation.py` | One 16:9 video: cold open, episodes 1-6 framed on a blurred copy with their titles, then episode 7; writes YouTube chapters |
+| `youtube_compilation.py` | One 16:9 video: cold open, episodes 1-6 framed on a blurred copy with their titles, then episode 7 and an 18 s end screen (Patapim knocking, part 3 teaser); writes YouTube chapters. `--original` uses the builds with the original calls, `--reuse` keeps parts already encoded |
 
 `"landscape": true` renders 1280x720 (`render.py`, scale 67) and composes 1920x1080 with captions placed for 16:9.
 
