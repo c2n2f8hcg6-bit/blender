@@ -15,6 +15,11 @@ T = json.load(open(os.path.join(BUILD, "timings.json")))
 SHOTS = json.load(open(os.path.join(BUILD, "shots_frames.json")))
 FPS = 30
 DUR = (SHOTS[-1]["f1"]) / FPS
+LAND = bool(STORY.get("landscape"))          # 16:9 (YouTube) instead of 9:16
+W, H = (1920, 1080) if LAND else (1080, 1920)
+CX = W // 2
+Y_WORD, Y_LABEL, Y_END0, Y_END1 = (880, 120, 470, 600) if LAND else (1180, 430, 1100, 1250)
+FS = 0.75 if LAND else 1.0
 
 
 def at(name, offset_frames=0):
@@ -32,19 +37,20 @@ def ass_time(t):
 
 
 def captions():
-    head = """[Script Info]
+    z = lambda v: int(round(v * FS))
+    head = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: 1080
-PlayResY: 1920
+PlayResX: {W}
+PlayResY: {H}
 WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Word,Lilita One,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,10,5,5,40,40,0,1
-Style: Key,Lilita One,150,&H0033E1FF,&H0033E1FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,11,5,5,40,40,0,1
-Style: End,Lilita One,118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,10,5,5,40,40,0,1
-Style: Label,Lilita One,76,&H00FFFFFF,&H00FFFFFF,&H00301C12,&H00000000,0,0,0,0,100,100,2,0,3,18,0,5,40,40,0,1
+Style: Word,Lilita One,{z(128)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{z(10)},5,5,40,40,0,1
+Style: Key,Lilita One,{z(150)},&H0033E1FF,&H0033E1FF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{z(11)},5,5,40,40,0,1
+Style: End,Lilita One,{z(118)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{z(10)},5,5,40,40,0,1
+Style: Label,Lilita One,{z(76)},&H00FFFFFF,&H00FFFFFF,&H00301C12,&H00000000,0,0,0,0,100,100,2,0,3,{z(18)},0,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -52,7 +58,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     words = [w for b in T["beats"] for w in b["words"]]
     words[0]["start"] = 0.0
     lines = []
-    pop = r"{\pos(540,1180)\fscx65\fscy65\t(0,80,\fscx114\fscy114)\t(80,150,\fscx100\fscy100)}"
+    pop = rf"{{\pos({CX},{Y_WORD})\fscx65\fscy65\t(0,80,\fscx114\fscy114)\t(80,150,\fscx100\fscy100)}}"
     for i, w in enumerate(words):
         end = words[i + 1]["start"] if i + 1 < len(words) else w["end"] + 0.4
         end = min(end, w["end"] + 0.6)
@@ -70,13 +76,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         t1 = beats[j + 1]["start"] if j + 1 < len(beats) else DUR
         col = r"\c&H33E1FF&" if sb["label"].startswith("$") else ""
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1 - 0.05)},Label,,0,0,0,,"
-                     r"{\pos(540,430)\fscx50\fscy50\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)\fad(0,120)" + col + "}" + sb["label"])
+                     rf"{{\pos({CX},{Y_LABEL})\fscx50\fscy50\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)\fad(0,120)" + col + "}" + sb["label"])
     END = STORY.get("end_card", ["FOLLOW FOR", "PART 2!"])
     t_end0 = words[-1]["end"] + 0.45
     lines.append(f"Dialogue: 0,{ass_time(t_end0)},{ass_time(DUR)},End,,0,0,0,,"
-                 r"{\pos(540,1100)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}" + END[0])
+                 rf"{{\pos({CX},{Y_END0})\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}}" + END[0])
     lines.append(f"Dialogue: 0,{ass_time(t_end0 + 0.15)},{ass_time(DUR)},Key,,0,0,0,,"
-                 r"{\pos(540,1250)\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}" + END[1])
+                 rf"{{\pos({CX},{Y_END1})\fscx40\fscy40\t(0,120,\fscx110\fscy110)\t(120,220,\fscx100\fscy100)}}" + END[1])
     open(os.path.join(BUILD, "captions.ass"), "w").write(head + "\n".join(lines) + "\n")
     print("captions:", len(lines))
 
@@ -367,7 +373,7 @@ def video():
     fonts = os.path.join(HERE, "assets")
     run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", os.path.join(BUILD, "frames", "f_%04d.png"),
          "-i", os.path.join(BUILD, "mix.wav"),
-         "-vf", f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,subtitles='{ass}':fontsdir='{fonts}',format=yuv420p",
+         "-vf", f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6,subtitles='{ass}':fontsdir='{fonts}',format=yuv420p",
          "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", "30",
          "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     print("wrote", out)

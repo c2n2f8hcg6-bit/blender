@@ -1,0 +1,1244 @@
+{
+ "title": "The Last Sahur (Part 2)",
+ "out": "the_last_sahur.mp4",
+ "shots_module": "shots_ep7.py",
+ "landscape": true,
+ "narration_file": "assets/voice/ep7_narration_david.mp3",
+ "narration_words": "assets/voice/ep7_narration_words.json",
+ "narration_voice": "ElevenLabs 'David - Deep, Mature, and Smooth' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "gap_ext": 0.12,
+ "calls": {
+  "tung": {
+   "file": "assets/voice/ep6_tung_call.wav",
+   "words": [
+    [
+     0.04,
+     0.88
+    ],
+    [
+     1.08,
+     1.8
+    ],
+    [
+     1.96,
+     2.6
+    ],
+    [
+     2.76,
+     4.76
+    ],
+    [
+     5.08,
+     5.83
+    ]
+   ]
+  },
+  "tungdrum": {
+   "file": "assets/voice/ep7_tung_drum.wav",
+   "words": [
+    [
+     0.04,
+     0.88
+    ],
+    [
+     1.08,
+     1.8
+    ],
+    [
+     1.96,
+     2.6
+    ],
+    [
+     2.76,
+     4.76
+    ],
+    [
+     5.08,
+     5.83
+    ]
+   ]
+  },
+  "ballerina": {
+   "file": "assets/voice/ep6_ballerina_call.wav",
+   "words": [
+    [
+     0.06,
+     0.62
+    ],
+    [
+     0.7,
+     1.94
+    ],
+    [
+     1.98,
+     2.95
+    ]
+   ]
+  },
+  "tralalero": {
+   "file": "assets/voice/ep6_tralalero_call.wav",
+   "words": [
+    [
+     0.1,
+     0.75
+    ],
+    [
+     0.83,
+     1.95
+    ]
+   ]
+  },
+  "bombardiro": {
+   "file": "assets/voice/ep6_bombardiro_call.wav",
+   "words": [
+    [
+     0.13,
+     0.74
+    ],
+    [
+     0.82,
+     1.85
+    ]
+   ]
+  },
+  "patapim": {
+   "file": "assets/voice/ep7_patapim_call.wav",
+   "words": [
+    [
+     0.03,
+     0.27
+    ],
+    [
+     0.35,
+     1.19
+    ],
+    [
+     1.39,
+     2.55
+    ]
+   ]
+  }
+ },
+ "call_voices": "TUNG / TRALALERO / BOMBARDIRO / PATAPIM: ElevenLabs 'Gianmarco - Roman Italian Male'; BALLERINA: ElevenLabs 'Manuela' (eleven_v4)",
+ "music": false,
+ "loudness": -13,
+ "true_peak": -2.0,
+ "end_card": [
+  "SUBSCRIBE FOR",
+  "PART 3!"
+ ],
+ "beats": [
+  {
+   "text": "Last time, in this town... Leo heard the *call.*",
+   "shots": [
+    "c7_recap_phone",
+    "c7_recap_leo"
+   ],
+   "narration": "[dramatic] Last time, in this town... Leo heard the call."
+  },
+  {
+   "text": "His hands turned into *WOOD!*",
+   "shots": [
+    "c7_recap_hands"
+   ],
+   "narration": "His hands turned into WOOD!"
+  },
+  {
+   "text": "And if he didn't stop it before *SUNRISE...* he would stay a *log* forever!",
+   "shots": [
+    "c7_sky_moon",
+    "c7_leo_log_fear"
+   ],
+   "narration": "And if he didn't stop it before SUNRISE... he would stay a log forever!",
+   "label": "BEFORE SUNRISE"
+  },
+  {
+   "text": "Leo *ran home* through the dark streets.",
+   "shots": [
+    "c7_run_dark"
+   ],
+   "narration": "Leo ran home through the dark streets."
+  },
+  {
+   "text": "Every house had its lights on... but *nobody* was home.",
+   "shots": [
+    "c7_empty_houses"
+   ],
+   "narration": "Every house had its lights on... but nobody was home."
+  },
+  {
+   "text": "But the *brainrot* was everywhere.",
+   "shots": [
+    "c7_brainrot_wide"
+   ],
+   "narration": "[whispering] But the brainrot was everywhere."
+  },
+  {
+   "text": "*Log heads.* *Coffee cups.* *Banana monkeys!*",
+   "shots": [
+    "c7_head_log",
+    "c7_head_cup",
+    "c7_head_banana"
+   ],
+   "narration": "Log heads. Coffee cups. Banana monkeys!"
+  },
+  {
+   "text": "And right in front of his house...",
+   "shots": [
+    "c7_leo_corner"
+   ],
+   "narration": "And right in front of his house..."
+  },
+  {
+   "text": "*TRALALERO* *TRALALA!*",
+   "shots": [
+    "c7_tra_guard"
+   ],
+   "squeak": "happy",
+   "call": "tralalero",
+   "pause": 0.12
+  },
+  {
+   "text": "*Tralalero* was guarding the road.",
+   "shots": [
+    "c7_tra_patrol"
+   ],
+   "narration": "[whispering] Tralalero was guarding the road."
+  },
+  {
+   "text": "Leo had an *idea.* He took off his *sneaker...*",
+   "shots": [
+    "c7_leo_idea",
+    "c7_sneaker_close"
+   ],
+   "narration": "Leo had an idea. He took off his sneaker..."
+  },
+  {
+   "text": "and *THREW* it!",
+   "shots": [
+    "c7_throw"
+   ],
+   "narration": "[shouting] and THREW it!"
+  },
+  {
+   "text": "Tralalero *LOVES* sneakers!",
+   "shots": [
+    "c7_tra_love"
+   ],
+   "narration": "Tralalero LOVES sneakers!"
+  },
+  {
+   "text": "He chased it all the way down the street.",
+   "shots": [
+    "c7_tra_chase"
+   ],
+   "narration": "He chased it all the way down the street."
+  },
+  {
+   "text": "Leo ran inside and *locked* the door.",
+   "shots": [
+    "c7_leo_inside"
+   ],
+   "narration": "Leo ran inside and locked the door."
+  },
+  {
+   "text": "He hid under his blanket. His arms were getting *heavier...* and *heavier.*",
+   "shots": [
+    "c7_blanket",
+    "c7_arms_heavy"
+   ],
+   "narration": "He hid under his blanket. His arms were getting heavier... and heavier."
+  },
+  {
+   "text": "He checked his phone... the video had *ONE MILLION* views!",
+   "shots": [
+    "c7_phone_views"
+   ],
+   "narration": "He checked his phone... the video had ONE MILLION views!",
+   "label": "1,000,000 VIEWS"
+  },
+  {
+   "text": "Every single view... turned someone into *brainrot.*",
+   "shots": [
+    "c7_view_poof",
+    "c7_view_poof2"
+   ],
+   "narration": "Every single view... turned someone into brainrot."
+  },
+  {
+   "text": "But then Leo noticed something at the *end* of the video.",
+   "shots": [
+    "c7_phone_zoom"
+   ],
+   "narration": "But then Leo noticed something at the end of the video."
+  },
+  {
+   "text": "Tiny words... *WAKE UP* *FOR SAHUR.*",
+   "shots": [
+    "c7_phone_words"
+   ],
+   "narration": "Tiny words... WAKE UP FOR SAHUR."
+  },
+  {
+   "text": "Wait... Tung wasn't trying to *scare* anyone!",
+   "shots": [
+    "c7_leo_realize"
+   ],
+   "narration": "[surprised] Wait... Tung wasn't trying to scare anyone!"
+  },
+  {
+   "text": "Sahur is the *breakfast* before sunrise... and Tung was just trying to *wake* everyone up!",
+   "shots": [
+    "c7_flash_table",
+    "c7_flash_knock"
+   ],
+   "narration": "Sahur is the breakfast before sunrise... and Tung was just trying to wake everyone up!"
+  },
+  {
+   "text": "Every night he *knocked...* and every night, *nobody* answered.",
+   "shots": [
+    "c7_flash_doors",
+    "c7_flash_sad"
+   ],
+   "narration": "[sad] Every night he knocked... and every night, nobody answered."
+  },
+  {
+   "text": "So his call got *louder...* and *louder...* and *LOUDER.*",
+   "shots": [
+    "c7_louder1",
+    "c7_louder2",
+    "c7_louder3"
+   ],
+   "narration": "So his call got louder... and louder... and LOUDER."
+  },
+  {
+   "text": "Until the *whole town* turned brainrot.",
+   "shots": [
+    "c7_town_brainrot"
+   ],
+   "narration": "Until the whole town turned brainrot."
+  },
+  {
+   "text": "Leo *knew* what he had to do.",
+   "shots": [
+    "c7_leo_decide"
+   ],
+   "narration": "Leo knew what he had to do."
+  },
+  {
+   "text": "He did the one thing you should *NEVER* do in this town...",
+   "shots": [
+    "c7_hand_knob"
+   ],
+   "narration": "He did the one thing you should NEVER do in this town..."
+  },
+  {
+   "text": "He *opened* the door.",
+   "shots": [
+    "c7_door_opens"
+   ],
+   "narration": "[whispering] He opened the door."
+  },
+  {
+   "text": "*TUNG...* *TUNG...* *TUNG...* *TUNG-TUNG!* *SAHUR!*",
+   "shots": [
+    "c7_tung_tower",
+    "c7_tung_bat"
+   ],
+   "squeak": "happy",
+   "call": "tung",
+   "pause": 0.12
+  },
+  {
+   "text": "Leo looked up at Tung... and said: *I'm awake!*",
+   "shots": [
+    "c7_leo_up",
+    "c7_leo_awake"
+   ],
+   "narration": "Leo looked up at Tung... and said: I'm awake!"
+  },
+  {
+   "text": "Tung *froze.*",
+   "shots": [
+    "c7_tung_freeze"
+   ],
+   "narration": "Tung froze."
+  },
+  {
+   "text": "Nobody had *ever* answered before.",
+   "shots": [
+    "c7_tung_eyes"
+   ],
+   "narration": "Nobody had ever answered before."
+  },
+  {
+   "text": "And for the first time ever... Tung *smiled.*",
+   "shots": [
+    "c7_tung_smile"
+   ],
+   "narration": "And for the first time ever... Tung smiled."
+  },
+  {
+   "text": "But the town was *still* brainrot!",
+   "shots": [
+    "c7_still_brainrot"
+   ],
+   "narration": "But the town was still brainrot!"
+  },
+  {
+   "text": "*BOMBARDIRO* *CROCODILO!*",
+   "shots": [
+    "c7_bomber_low"
+   ],
+   "squeak": "happy",
+   "call": "bombardiro",
+   "pause": 0.12
+  },
+  {
+   "text": "Bombardiro was *bombing* the rooftops!",
+   "shots": [
+    "c7_roof_poofs"
+   ],
+   "narration": "Bombardiro was bombing the rooftops!"
+  },
+  {
+   "text": "*BALLERINA* *CAPPUCCINA!* *Mi-mi-mi!*",
+   "shots": [
+    "c7_sam_spin_street"
+   ],
+   "squeak": "happy",
+   "call": "ballerina",
+   "pause": 0.12
+  },
+  {
+   "text": "And Sam was still *spinning* in the street!",
+   "shots": [
+    "c7_sam_spin_wide"
+   ],
+   "narration": "And Sam was still spinning in the street!"
+  },
+  {
+   "text": "Leo shouted: *Sam!* It's me! *Wake up!*",
+   "shots": [
+    "c7_leo_shout"
+   ],
+   "narration": "Leo shouted: Sam! It's me! Wake up!"
+  },
+  {
+   "text": "But Sam just went... *mi mi mi.*",
+   "shots": [
+    "c7_sam_mimi"
+   ],
+   "narration": "But Sam just went... mi mi mi."
+  },
+  {
+   "text": "Then Bombardiro dropped a *bomb...* right on top of them!",
+   "shots": [
+    "c7_bomb_falls",
+    "c7_look_up"
+   ],
+   "narration": "Then Bombardiro dropped a bomb... right on top of them!"
+  },
+  {
+   "text": "Tung *swung* his bat... and knocked it into the *sky!*",
+   "shots": [
+    "c7_bat_swing",
+    "c7_bomb_sky"
+   ],
+   "narration": "[shouting] Tung swung his bat... and knocked it into the sky!"
+  },
+  {
+   "text": "Tung grabbed Leo, and they *ran* to the town square.",
+   "shots": [
+    "c7_run_square"
+   ],
+   "narration": "[excited] Tung grabbed Leo, and they ran to the town square."
+  },
+  {
+   "text": "The square was *full* of brainrot. *Hundreds* of them!",
+   "shots": [
+    "c7_square_crowd",
+    "c7_square_low"
+   ],
+   "narration": "The square was full of brainrot. Hundreds of them!"
+  },
+  {
+   "text": "Tralalero blocked the stairs... so Leo threw his *OTHER* sneaker!",
+   "shots": [
+    "c7_tra_stairs",
+    "c7_throw2"
+   ],
+   "narration": "Tralalero blocked the stairs... so Leo threw his OTHER sneaker!"
+  },
+  {
+   "text": "On the roof of the town hall... was the *biggest drum* in town.",
+   "shots": [
+    "c7_drum_reveal"
+   ],
+   "narration": "On the roof of the town hall... was the biggest drum in town."
+  },
+  {
+   "text": "Tung climbed all the way to the *top...*",
+   "shots": [
+    "c7_tung_climb"
+   ],
+   "narration": "Tung climbed all the way to the top..."
+  },
+  {
+   "text": "and hit it as *hard* as he could!",
+   "shots": [
+    "c7_drum_hit"
+   ],
+   "narration": "[shouting] and hit it as hard as he could!"
+  },
+  {
+   "text": "*TUNG...* *TUNG...* *TUNG...* *TUNG-TUNG!* *SAHUR!*",
+   "shots": [
+    "c7_drum_boom",
+    "c7_shock_town",
+    "c7_shock_houses"
+   ],
+   "squeak": "happy",
+   "call": "tungdrum",
+   "pause": 0.12
+  },
+  {
+   "text": "The sound rolled across the *whole town...*",
+   "shots": [
+    "c7_wave_street"
+   ],
+   "narration": "The sound rolled across the whole town..."
+  },
+  {
+   "text": "And one by one... everyone *woke up!*",
+   "shots": [
+    "c7_wake_crowd"
+   ],
+   "narration": "And one by one... everyone woke up!"
+  },
+  {
+   "text": "The log heads... the coffee cups... the banana monkeys... all turned back to *normal!*",
+   "shots": [
+    "c7_unlog",
+    "c7_uncup",
+    "c7_unbanana"
+   ],
+   "narration": "The log heads... the coffee cups... the banana monkeys... all turned back to normal!"
+  },
+  {
+   "text": "Leo's hands turned *back* too!",
+   "shots": [
+    "c7_leo_hands_back"
+   ],
+   "narration": "Leo's hands turned back too!"
+  },
+  {
+   "text": "And Sam looked down and said: Why am I wearing a *tutu?*",
+   "shots": [
+    "c7_sam_tutu"
+   ],
+   "narration": "And Sam looked down and said: Why am I wearing a tutu?"
+  },
+  {
+   "text": "Then... the *sun* came up.",
+   "shots": [
+    "c7_sunrise"
+   ],
+   "narration": "Then... the sun came up."
+  },
+  {
+   "text": "And for the very first time... the *whole town* came to *sahur.*",
+   "shots": [
+    "c7_breakfast_wide",
+    "c7_breakfast_close"
+   ],
+   "narration": "And for the very first time... the whole town came to sahur."
+  },
+  {
+   "text": "Even Tralalero got his *sneaker* back.",
+   "shots": [
+    "c7_tra_sneaker"
+   ],
+   "narration": "Even Tralalero got his sneaker back."
+  },
+  {
+   "text": "Bombardiro landed and brought the *pancakes.*",
+   "shots": [
+    "c7_bomber_pancakes"
+   ],
+   "narration": "Bombardiro landed and brought the pancakes."
+  },
+  {
+   "text": "And Tung finally had *friends* to eat breakfast with.",
+   "shots": [
+    "c7_tung_friends"
+   ],
+   "narration": "And Tung finally had friends to eat breakfast with."
+  },
+  {
+   "text": "Sometimes... the scariest knock is just someone who is *lonely.*",
+   "shots": [
+    "c7_tung_happy",
+    "c7_town_morning"
+   ],
+   "narration": "Sometimes... the scariest knock is just someone who is lonely."
+  },
+  {
+   "text": "But the next night... someone *knocked* again.",
+   "shots": [
+    "c7_night_door"
+   ],
+   "narration": "[whispering] But the next night... someone knocked again."
+  },
+  {
+   "text": "*BRR* *BRR...* *PATAPIM!*",
+   "shots": [
+    "c7_patapim_reveal"
+   ],
+   "squeak": "happy",
+   "call": "patapim",
+   "pause": 0.12
+  },
+  {
+   "text": "Who is at the door now? *Subscribe* for part three!",
+   "shots": [
+    "c7_peep_patapim",
+    "c7_end"
+   ],
+   "narration": "Who is at the door now? Subscribe for part three!"
+  }
+ ],
+ "sfx": [
+  [
+   "drone",
+   "c7_recap_phone",
+   0,
+   0.6
+  ],
+  [
+   "knock",
+   "c7_recap_hands",
+   20,
+   0.6
+  ],
+  [
+   "drone",
+   "c7_sky_moon",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "c7_brainrot_wide",
+   0,
+   0.5
+  ],
+  [
+   "ding",
+   "c7_head_log",
+   2,
+   0.35
+  ],
+  [
+   "ding",
+   "c7_head_cup",
+   2,
+   0.35
+  ],
+  [
+   "ding",
+   "c7_head_banana",
+   2,
+   0.35
+  ],
+  [
+   "shine",
+   "c7_tra_guard",
+   0,
+   0.5
+  ],
+  [
+   "ding",
+   "c7_leo_idea",
+   18,
+   0.5
+  ],
+  [
+   "click",
+   "c7_throw",
+   8,
+   0.7
+  ],
+  [
+   "shine",
+   "c7_tra_love",
+   18,
+   0.5
+  ],
+  [
+   "click",
+   "c7_leo_inside",
+   34,
+   0.8
+  ],
+  [
+   "click",
+   "c7_leo_inside",
+   40,
+   0.8
+  ],
+  [
+   "cash",
+   "c7_phone_views",
+   64,
+   0.7
+  ],
+  [
+   "ding",
+   "c7_phone_views",
+   64,
+   0.4
+  ],
+  [
+   "poof",
+   "c7_view_poof",
+   14,
+   0.7
+  ],
+  [
+   "shine",
+   "c7_view_poof",
+   18,
+   0.4
+  ],
+  [
+   "poof",
+   "c7_view_poof2",
+   14,
+   0.7
+  ],
+  [
+   "shine",
+   "c7_view_poof2",
+   18,
+   0.4
+  ],
+  [
+   "shine",
+   "c7_phone_words",
+   25,
+   0.5
+  ],
+  [
+   "ding",
+   "c7_leo_realize",
+   8,
+   0.5
+  ],
+  [
+   "knock",
+   "c7_flash_knock",
+   8,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_flash_knock",
+   18,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_flash_knock",
+   28,
+   0.45
+  ],
+  [
+   "drone",
+   "c7_flash_sad",
+   0,
+   0.5
+  ],
+  [
+   "knock",
+   "c7_louder1",
+   12,
+   0.55
+  ],
+  [
+   "knock",
+   "c7_louder1",
+   28,
+   0.55
+  ],
+  [
+   "knock",
+   "c7_louder2",
+   12,
+   0.75
+  ],
+  [
+   "knock",
+   "c7_louder2",
+   28,
+   0.75
+  ],
+  [
+   "knock",
+   "c7_louder3",
+   12,
+   1.0
+  ],
+  [
+   "knock",
+   "c7_louder3",
+   28,
+   1.0
+  ],
+  [
+   "boom",
+   "c7_louder3",
+   28,
+   0.6
+  ],
+  [
+   "drone",
+   "c7_town_brainrot",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "c7_hand_knob",
+   0,
+   0.6
+  ],
+  [
+   "click",
+   "c7_door_opens",
+   6,
+   0.8
+  ],
+  [
+   "shine",
+   "c7_door_opens",
+   8,
+   0.4
+  ],
+  [
+   "knock",
+   "c7_tung_tower",
+   9,
+   0.8
+  ],
+  [
+   "knock",
+   "c7_tung_tower",
+   40,
+   0.8
+  ],
+  [
+   "knock",
+   "c7_tung_tower",
+   67,
+   0.8
+  ],
+  [
+   "knock",
+   "c7_tung_bat",
+   5,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_tung_bat",
+   14,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_tung_bat",
+   23,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_tung_bat",
+   32,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_tung_bat",
+   41,
+   0.45
+  ],
+  [
+   "knock",
+   "c7_tung_bat",
+   50,
+   0.45
+  ],
+  [
+   "boom",
+   "c7_tung_bat",
+   61,
+   0.8
+  ],
+  [
+   "shine",
+   "c7_leo_awake",
+   27,
+   0.5
+  ],
+  [
+   "ding",
+   "c7_tung_freeze",
+   16,
+   0.4
+  ],
+  [
+   "shine",
+   "c7_tung_smile",
+   64,
+   0.6
+  ],
+  [
+   "boom",
+   "c7_bomber_low",
+   0,
+   0.4
+  ],
+  [
+   "poof",
+   "c7_roof_poofs",
+   14,
+   0.7
+  ],
+  [
+   "poof",
+   "c7_roof_poofs",
+   30,
+   0.7
+  ],
+  [
+   "poof",
+   "c7_roof_poofs",
+   46,
+   0.7
+  ],
+  [
+   "boom",
+   "c7_roof_poofs",
+   14,
+   0.5
+  ],
+  [
+   "boom",
+   "c7_roof_poofs",
+   30,
+   0.5
+  ],
+  [
+   "boom",
+   "c7_roof_poofs",
+   46,
+   0.5
+  ],
+  [
+   "shine",
+   "c7_sam_spin_street",
+   0,
+   0.4
+  ],
+  [
+   "drone",
+   "c7_bomb_falls",
+   0,
+   0.6
+  ],
+  [
+   "knock",
+   "c7_bat_swing",
+   38,
+   1.0
+  ],
+  [
+   "boom",
+   "c7_bat_swing",
+   38,
+   0.6
+  ],
+  [
+   "boom",
+   "c7_bomb_sky",
+   20,
+   0.8
+  ],
+  [
+   "poof",
+   "c7_bomb_sky",
+   20,
+   0.7
+  ],
+  [
+   "shine",
+   "c7_bomb_sky",
+   26,
+   0.5
+  ],
+  [
+   "drone",
+   "c7_square_crowd",
+   0,
+   0.5
+  ],
+  [
+   "click",
+   "c7_throw2",
+   8,
+   0.7
+  ],
+  [
+   "shine",
+   "c7_drum_reveal",
+   60,
+   0.5
+  ],
+  [
+   "boom",
+   "c7_drum_hit",
+   52,
+   1.0
+  ],
+  [
+   "knock",
+   "c7_drum_hit",
+   52,
+   0.9
+  ],
+  [
+   "boom",
+   "c7_drum_boom",
+   9,
+   0.9
+  ],
+  [
+   "boom",
+   "c7_drum_boom",
+   34,
+   0.9
+  ],
+  [
+   "boom",
+   "c7_drum_boom",
+   61,
+   0.9
+  ],
+  [
+   "knock",
+   "c7_drum_boom",
+   9,
+   0.8
+  ],
+  [
+   "knock",
+   "c7_drum_boom",
+   34,
+   0.8
+  ],
+  [
+   "knock",
+   "c7_drum_boom",
+   61,
+   0.8
+  ],
+  [
+   "drone",
+   "c7_shock_town",
+   0,
+   0.5
+  ],
+  [
+   "shine",
+   "c7_wave_street",
+   20,
+   0.5
+  ],
+  [
+   "poof",
+   "c7_wake_crowd",
+   10,
+   0.5
+  ],
+  [
+   "poof",
+   "c7_wake_crowd",
+   15,
+   0.5
+  ],
+  [
+   "poof",
+   "c7_wake_crowd",
+   20,
+   0.5
+  ],
+  [
+   "poof",
+   "c7_wake_crowd",
+   25,
+   0.5
+  ],
+  [
+   "shine",
+   "c7_wake_crowd",
+   30,
+   0.5
+  ],
+  [
+   "poof",
+   "c7_unlog",
+   12,
+   0.6
+  ],
+  [
+   "shine",
+   "c7_unlog",
+   16,
+   0.4
+  ],
+  [
+   "poof",
+   "c7_uncup",
+   12,
+   0.6
+  ],
+  [
+   "shine",
+   "c7_uncup",
+   16,
+   0.4
+  ],
+  [
+   "poof",
+   "c7_unbanana",
+   12,
+   0.6
+  ],
+  [
+   "shine",
+   "c7_unbanana",
+   16,
+   0.4
+  ],
+  [
+   "poof",
+   "c7_leo_hands_back",
+   4,
+   0.5
+  ],
+  [
+   "shine",
+   "c7_leo_hands_back",
+   34,
+   0.6
+  ],
+  [
+   "poof",
+   "c7_sam_tutu",
+   2,
+   0.5
+  ],
+  [
+   "shine",
+   "c7_sunrise",
+   20,
+   0.6
+  ],
+  [
+   "ding",
+   "c7_breakfast_wide",
+   0,
+   0.4
+  ],
+  [
+   "boom",
+   "c7_bomber_pancakes",
+   26,
+   0.3
+  ],
+  [
+   "ding",
+   "c7_bomber_pancakes",
+   30,
+   0.5
+  ],
+  [
+   "shine",
+   "c7_tung_friends",
+   10,
+   0.5
+  ],
+  [
+   "drone",
+   "c7_night_door",
+   0,
+   0.7
+  ],
+  [
+   "knock",
+   "c7_night_door",
+   59,
+   0.9
+  ],
+  [
+   "knock",
+   "c7_night_door",
+   67,
+   0.9
+  ],
+  [
+   "knock",
+   "c7_night_door",
+   75,
+   0.9
+  ],
+  [
+   "boom",
+   "c7_patapim_reveal",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "c7_peep_patapim",
+   0,
+   0.8
+  ],
+  [
+   "knock",
+   "c7_end",
+   4,
+   0.9
+  ],
+  [
+   "knock",
+   "c7_end",
+   14,
+   0.9
+  ],
+  [
+   "knock",
+   "c7_end",
+   24,
+   0.9
+  ],
+  [
+   "boom",
+   "c7_end",
+   30,
+   0.7
+  ]
+ ]
+}

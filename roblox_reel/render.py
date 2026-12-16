@@ -22,10 +22,12 @@ else:
     out = os.path.join(BUILD, "frames")
     frames = [(f"f_{f:04d}", f) for f in range(a, b + 1)]
 os.makedirs(out, exist_ok=True)
-sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+LAND = sc.render.resolution_x > sc.render.resolution_y      # a 16:9 story (build_scene sets 1280x720)
+sc.render.resolution_x, sc.render.resolution_y = (1920, 1080) if LAND else (1080, 1920)
 sc.render.resolution_percentage = scale  # 67 -> ~720x1280
 if scale == 67:
-    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 720, 1280, 100
+    sc.render.resolution_x, sc.render.resolution_y = (1280, 720) if LAND else (720, 1280)
+    sc.render.resolution_percentage = 100
 sc.eevee.taa_render_samples = samples
 t0 = time.time()
 for i, (name, f) in enumerate(frames):

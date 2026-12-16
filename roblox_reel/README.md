@@ -127,3 +127,27 @@ export REEL_STORY=story_ep6.json REEL_BUILD=build_ep6
 python make_voice_ext.py build_ep6 && python build_scene.py && python render.py range 1 1700 67 3
 python compose.py audio && python compose.py video      # -> build_ep6/dont_open_the_door.mp4
 ```
+
+## Episode 7: "The Last Sahur" (16:9, the YouTube finale)
+Part 2 of "Don't Open the Door". Leo has until sunrise before he turns into a log for good. He gets past
+Tralalero with a sneaker, finds "WAKE UP FOR SAHUR" at the end of the video and understands: Tung only wanted
+to wake the town for breakfast, and nobody ever answered. Leo opens the door. Tung smiles, knocks Bombardiro's
+bomb into the sky and hits the biggest drum in town; everyone wakes up, and the whole town comes to sahur.
+The next night... Brr Brr Patapim knocks.
+
+| File | What it does |
+|---|---|
+| `story_ep7.json` | Script (63 beats, 87 shots), `"landscape": true`, labels, SFX cues, calls with word times |
+| `shots_ep7.py` | Loads `shots_ep6.py`, then adds the sneakers, Leo's opening front door, Tung's faces (sad, shouting, tear), the drum on the town hall and its sound rings, breakfast tables, the sunrise, Brr Brr Patapim, shots |
+| `assets/voice/ep7_narration_david.mp3`, `ep7_narration_words.json` | ElevenLabs take ("David"); word times from a DTW alignment against a local Kokoro read of the same lines |
+| `assets/voice/ep7_patapim_call.wav`, `ep7_tung_drum.wav` | "Brr brr Patapim!" ("Gianmarco"), and the Tung call with a drum-hall echo |
+| `youtube_compilation.py` | One 16:9 video: cold open, episodes 1-6 framed on a blurred copy with their titles, then episode 7; writes YouTube chapters |
+
+`"landscape": true` renders 1280x720 (`render.py`, scale 67) and composes 1920x1080 with captions placed for 16:9.
+
+```bash
+export REEL_STORY=story_ep7.json REEL_BUILD=build_ep7
+python make_voice_ext.py build_ep7 && python build_scene.py && python render.py range 1 5516 67 3
+python compose.py audio && python compose.py video      # -> build_ep7/the_last_sahur.mp4
+python youtube_compilation.py build_ep7/in_this_town_all_episodes.mp4
+```
