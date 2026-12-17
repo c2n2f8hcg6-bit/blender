@@ -285,6 +285,15 @@ def sfx_kit():
     blast = lowpass(r8.standard_normal(xn), 700) * np.exp(-tx * 2.6)
     k["blast"] = (blast / (np.abs(blast).max() + 1e-9) * 0.7
                   + np.sin(2 * np.pi * (30 + 60 * np.exp(-tx * 8)) * tx) * np.exp(-tx * 2.2) * 0.9)
+    # episode 9: rain as single drops tapping (no hiss), 2 s
+    r9 = np.random.default_rng(909)
+    rain = np.zeros(int(2.0 * SR))
+    dn_ = int(0.03 * SR)
+    td_ = np.arange(dn_) / SR
+    for t0 in r9.uniform(0, 1.95, 160):
+        fq = r9.uniform(900, 2600)
+        add(rain, np.sin(2 * np.pi * fq * td_ * (1 + td_ * 8)) * np.exp(-td_ * 180) * r9.uniform(0.1, 0.35), t0)
+    k["rain"] = lowpass(rain, 3500)
     return k
 
 

@@ -173,3 +173,24 @@ export REEL_STORY=story_ep8.json REEL_BUILD=build_ep8
 python make_voice_ext.py build_ep8 && python build_scene.py && python render.py range 1 1341 67 3
 python compose.py audio && python compose.py video      # -> build_ep8/the_kid_with_no_power.mp4
 ```
+
+## Episode 9: "The Number Above Your Head"
+In this town everyone has a number above their head: how many people love them. Max has 900, Leo has 0.
+Leo helps everyone (groceries, a bike, his lunch) and his number never moves. One night Max's number falls,
+900... 400... 12, when the town finds out he was only nice for the numbers. Max sits alone in the rain; Leo
+sits down and shares his umbrella, and both numbers turn to ONE. Across the street an old man's number
+reads MINUS one hundred.
+
+| File | What it does |
+|---|---|
+| `story_ep9.json` | Script (16 beats, 25 shots), labels, SFX cues |
+| `shots_ep9.py` | Numbers over every head (text that always faces the camera, swapped per frame), the bench, groceries, bike, lunch box, umbrella, rain (two stacked layers of drops), the old man with the top hat and cane, night lamps |
+| `assets/voice/ep9_narration_onyx.wav`, `ep9_narration_words.json` | Local Kokoro read ("am_onyx"), line by line; word times from the read |
+
+`compose.py` has a `rain` cue for it (single drops tapping, no hiss).
+
+```bash
+export REEL_STORY=story_ep9.json REEL_BUILD=build_ep9
+python make_voice_ext.py build_ep9 && python build_scene.py && python render.py range 1 1617 67 3
+python compose.py audio && python compose.py video      # -> build_ep9/the_number_above_your_head.mp4
+```

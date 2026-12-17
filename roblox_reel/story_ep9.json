@@ -1,0 +1,370 @@
+{
+ "title": "The Number Above Your Head",
+ "out": "the_number_above_your_head.mp4",
+ "shots_module": "shots_ep9.py",
+ "narration_file": "assets/voice/ep9_narration_onyx.wav",
+ "narration_words": "assets/voice/ep9_narration_words.json",
+ "narration_voice": "local Kokoro 'am_onyx', read line by line (word times from the read)",
+ "squeak_dir": "assets/voice",
+ "calls": {},
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "PART 2!"
+ ],
+ "beats": [
+  {
+   "text": "In this town... everyone has a *number* above their head.",
+   "shots": [
+    "n9_hook",
+    "n9_numbers_close"
+   ],
+   "narration": "In this town... everyone has a number above their head."
+  },
+  {
+   "text": "It shows how many people *LOVE* you.",
+   "shots": [
+    "n9_love"
+   ],
+   "narration": "It shows how many people LOVE you.",
+   "label": "LOVE METER"
+  },
+  {
+   "text": "Max had *nine hundred.*",
+   "shots": [
+    "n9_max"
+   ],
+   "narration": "Max had nine hundred."
+  },
+  {
+   "text": "Leo had... *zero.*",
+   "shots": [
+    "n9_leo_zero"
+   ],
+   "narration": "Leo had... zero.",
+   "pause": 0.3
+  },
+  {
+   "text": "Nobody *sat* with him. Nobody *waved* back.",
+   "shots": [
+    "n9_bench_alone",
+    "n9_wave"
+   ],
+   "narration": "Nobody sat with him. Nobody waved back."
+  },
+  {
+   "text": "But every day, Leo *helped* someone.",
+   "shots": [
+    "n9_help_walk"
+   ],
+   "narration": "But every day, Leo helped someone."
+  },
+  {
+   "text": "He carried *groceries...* fixed a *bike...* and gave away his *lunch.*",
+   "shots": [
+    "n9_groceries",
+    "n9_bike",
+    "n9_lunch"
+   ],
+   "narration": "He carried groceries... fixed a bike... and gave away his lunch."
+  },
+  {
+   "text": "His number *never* changed.",
+   "shots": [
+    "n9_still_zero"
+   ],
+   "narration": "His number never changed.",
+   "pause": 0.3
+  },
+  {
+   "text": "Then one night... Max's number started *dropping.*",
+   "shots": [
+    "n9_night_max",
+    "n9_max_look"
+   ],
+   "narration": "Then one night... Max's number started dropping."
+  },
+  {
+   "text": "*Nine hundred...* *four hundred...* *TWELVE!*",
+   "shots": [
+    "n9_count"
+   ],
+   "narration": "Nine hundred... four hundred... TWELVE!"
+  },
+  {
+   "text": "Everyone found out Max was only nice for the *numbers.*",
+   "shots": [
+    "n9_crowd_leave"
+   ],
+   "narration": "Everyone found out Max was only nice for the numbers."
+  },
+  {
+   "text": "Max sat *alone* in the rain.",
+   "shots": [
+    "n9_rain"
+   ],
+   "narration": "Max sat alone in the rain.",
+   "pause": 0.3
+  },
+  {
+   "text": "Leo sat down next to him... and shared his *umbrella.*",
+   "shots": [
+    "n9_leo_comes",
+    "n9_umbrella"
+   ],
+   "narration": "Leo sat down next to him... and shared his umbrella."
+  },
+  {
+   "text": "And for the first time... both numbers turned to *ONE.*",
+   "shots": [
+    "n9_both_one",
+    "n9_one_close"
+   ],
+   "narration": "And for the first time... both numbers turned to ONE.",
+   "pause": 0.3
+  },
+  {
+   "text": "But then Leo saw the *old man* across the street...",
+   "shots": [
+    "n9_leo_sees",
+    "n9_old_wide"
+   ],
+   "narration": "But then Leo saw the old man across the street...",
+   "pause": 0.3
+  },
+  {
+   "text": "His number was... *MINUS one hundred.* Follow for part two!",
+   "shots": [
+    "n9_minus",
+    "n9_end"
+   ],
+   "narration": "His number was... MINUS one hundred. Follow for part two!"
+  }
+ ],
+ "sfx": [
+  [
+   "shine",
+   "n9_hook",
+   4,
+   0.5
+  ],
+  [
+   "ding",
+   "n9_numbers_close",
+   4,
+   0.5
+  ],
+  [
+   "ding",
+   "n9_love",
+   14,
+   0.6
+  ],
+  [
+   "shine",
+   "n9_love",
+   14,
+   0.5
+  ],
+  [
+   "cash",
+   "n9_max",
+   4,
+   0.6
+  ],
+  [
+   "shine",
+   "n9_max",
+   6,
+   0.4
+  ],
+  [
+   "drone",
+   "n9_leo_zero",
+   0,
+   0.5
+  ],
+  [
+   "click",
+   "n9_leo_zero",
+   6,
+   0.5
+  ],
+  [
+   "drone",
+   "n9_bench_alone",
+   0,
+   0.3
+  ],
+  [
+   "poof",
+   "n9_groceries",
+   4,
+   0.25
+  ],
+  [
+   "click",
+   "n9_bike",
+   8,
+   0.6
+  ],
+  [
+   "click",
+   "n9_bike",
+   16,
+   0.6
+  ],
+  [
+   "ding",
+   "n9_bike",
+   24,
+   0.4
+  ],
+  [
+   "shine",
+   "n9_lunch",
+   10,
+   0.3
+  ],
+  [
+   "drone",
+   "n9_still_zero",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "n9_night_max",
+   0,
+   0.5
+  ],
+  [
+   "shrink",
+   "n9_max_look",
+   6,
+   0.5
+  ],
+  [
+   "shrink",
+   "n9_count",
+   0,
+   0.6
+  ],
+  [
+   "boom",
+   "n9_count",
+   2,
+   0.3
+  ],
+  [
+   "drone",
+   "n9_crowd_leave",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "n9_rain",
+   0,
+   0.4
+  ],
+  [
+   "rain",
+   "n9_night_max",
+   30,
+   0.3
+  ],
+  [
+   "rain",
+   "n9_count",
+   0,
+   0.4
+  ],
+  [
+   "rain",
+   "n9_crowd_leave",
+   0,
+   0.5
+  ],
+  [
+   "rain",
+   "n9_crowd_leave",
+   55,
+   0.5
+  ],
+  [
+   "rain",
+   "n9_rain",
+   0,
+   0.7
+  ],
+  [
+   "rain",
+   "n9_rain",
+   55,
+   0.7
+  ],
+  [
+   "rain",
+   "n9_leo_comes",
+   0,
+   0.7
+  ],
+  [
+   "rain",
+   "n9_umbrella",
+   0,
+   0.6
+  ],
+  [
+   "rain",
+   "n9_both_one",
+   0,
+   0.4
+  ],
+  [
+   "click",
+   "n9_umbrella",
+   6,
+   0.4
+  ],
+  [
+   "shine",
+   "n9_both_one",
+   8,
+   0.8
+  ],
+  [
+   "ding",
+   "n9_one_close",
+   2,
+   0.6
+  ],
+  [
+   "drone",
+   "n9_leo_sees",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "n9_old_wide",
+   0,
+   0.7
+  ],
+  [
+   "boom",
+   "n9_minus",
+   6,
+   0.8
+  ],
+  [
+   "boom",
+   "n9_end",
+   0,
+   0.5
+  ]
+ ]
+}
