@@ -1,0 +1,422 @@
+{
+ "title": "100 Words",
+ "out": "100_words.mp4",
+ "shots_module": "shots_ep10.py",
+ "narration_file": "assets/voice/ep10_narration_puck.wav",
+ "narration_words": "assets/voice/ep10_narration_words.json",
+ "narration_voice": "local Kokoro 'am_puck', read line by line (the hook faster and driven harder)",
+ "squeak_dir": "assets/voice",
+ "calls": {
+  "memes": {
+   "file": "assets/voice/ep10_memes_call.wav",
+   "words": [
+    [
+     0.05,
+     0.85
+    ],
+    [
+     0.83,
+     1.45
+    ],
+    [
+     1.61,
+     2.05
+    ]
+   ]
+  },
+  "leo": {
+   "file": "assets/voice/ep10_leo_call.wav",
+   "words": [
+    [
+     0.0,
+     0.36
+    ],
+    [
+     0.4,
+     0.71
+    ],
+    [
+     0.75,
+     0.88
+    ],
+    [
+     0.92,
+     1.33
+    ],
+    [
+     1.37,
+     1.55
+    ],
+    [
+     1.59,
+     1.85
+    ],
+    [
+     1.89,
+     2.25
+    ]
+   ]
+  }
+ },
+ "call_voices": "kids and Leo: local Kokoro voices, pitched up",
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "PART 2!"
+ ],
+ "beats": [
+  {
+   "text": "In this town... you only get *ONE HUNDRED* words! For your *WHOLE* life!",
+   "shots": [
+    "w_hook",
+    "w_first_word"
+   ],
+   "narration": "In this town... you only get ONE HUNDRED words! For your WHOLE life!"
+  },
+  {
+   "text": "A counter above your head shows how many are *left.*",
+   "shots": [
+    "w_counters"
+   ],
+   "narration": "A counter above your head shows how many are left."
+  },
+  {
+   "text": "Kids wasted them on *stupid memes.*",
+   "shots": [
+    "w_memes_wide"
+   ],
+   "narration": "Kids wasted them on stupid memes."
+  },
+  {
+   "text": "*SKIBIDI!* *SIGMA!* *BRUH!*",
+   "shots": [
+    "w_skibidi",
+    "w_sigma",
+    "w_bruh"
+   ],
+   "squeak": "happy",
+   "call": "memes",
+   "pause": 0.1
+  },
+  {
+   "text": "Max ran out before he turned *ten.*",
+   "shots": [
+    "w_max_zero"
+   ],
+   "narration": "Max ran out before he turned ten."
+  },
+  {
+   "text": "Leo *never* said a single word.",
+   "shots": [
+    "w_leo_silent"
+   ],
+   "narration": "Leo never said a single word."
+  },
+  {
+   "text": "Everyone called him *weird.*",
+   "shots": [
+    "w_weird"
+   ],
+   "narration": "Everyone called him weird."
+  },
+  {
+   "text": "But Leo was *saving* them... for something *important.*",
+   "shots": [
+    "w_leo_lily",
+    "w_leo_counter"
+   ],
+   "narration": "But Leo was saving them... for something important."
+  },
+  {
+   "text": "Then one night... his house caught *FIRE!*",
+   "shots": [
+    "w_night_house",
+    "w_fire_wide"
+   ],
+   "narration": "Then one night... his house caught FIRE!",
+   "pause": 0.25
+  },
+  {
+   "text": "His little sister was still *inside!*",
+   "shots": [
+    "w_lily_window"
+   ],
+   "narration": "His little sister was still inside!"
+  },
+  {
+   "text": "Leo ran *in...*",
+   "shots": [
+    "w_leo_runs_in"
+   ],
+   "narration": "Leo ran in..."
+  },
+  {
+   "text": "She was hiding in the corner, too *scared* to move.",
+   "shots": [
+    "w_lily_corner"
+   ],
+   "narration": "She was hiding in the corner, too scared to move."
+  },
+  {
+   "text": "So Leo spoke... for the *first time.*",
+   "shots": [
+    "w_leo_breath"
+   ],
+   "narration": "So Leo spoke... for the first time."
+  },
+  {
+   "text": "\"Lily! Follow my voice! *I'm right here!*\"",
+   "shots": [
+    "w_leo_speaks"
+   ],
+   "squeak": "happy",
+   "call": "leo",
+   "pause": 0.15
+  },
+  {
+   "text": "He kept *talking...* and *talking...* so she wouldn't be *scared.*",
+   "shots": [
+    "w_count_down",
+    "w_lead_out"
+   ],
+   "narration": "He kept talking... and talking... so she wouldn't be scared."
+  },
+  {
+   "text": "They made it *out!*",
+   "shots": [
+    "w_out"
+   ],
+   "narration": "They made it out!"
+  },
+  {
+   "text": "But Leo's counter... said *ONE.*",
+   "shots": [
+    "w_counter_one"
+   ],
+   "narration": "But Leo's counter... said ONE."
+  },
+  {
+   "text": "One word left. What would *YOU* say? Follow for part two!",
+   "shots": [
+    "w_leo_look",
+    "w_end"
+   ],
+   "narration": "One word left. What would YOU say? Follow for part two!",
+   "pause": 0.3
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "w_hook",
+   0,
+   0.9
+  ],
+  [
+   "boom",
+   "w_hook",
+   20,
+   0.6
+  ],
+  [
+   "shine",
+   "w_hook",
+   6,
+   0.5
+  ],
+  [
+   "boom",
+   "w_first_word",
+   14,
+   0.7
+  ],
+  [
+   "click",
+   "w_first_word",
+   8,
+   0.6
+  ],
+  [
+   "click",
+   "w_counters",
+   8,
+   0.4
+  ],
+  [
+   "click",
+   "w_counters",
+   20,
+   0.4
+  ],
+  [
+   "click",
+   "w_counters",
+   34,
+   0.4
+  ],
+  [
+   "click",
+   "w_skibidi",
+   4,
+   0.7
+  ],
+  [
+   "click",
+   "w_sigma",
+   3,
+   0.7
+  ],
+  [
+   "click",
+   "w_bruh",
+   3,
+   0.7
+  ],
+  [
+   "shrink",
+   "w_max_zero",
+   6,
+   0.5
+  ],
+  [
+   "drone",
+   "w_leo_silent",
+   0,
+   0.4
+  ],
+  [
+   "boom",
+   "w_weird",
+   0,
+   0.3
+  ],
+  [
+   "shine",
+   "w_leo_counter",
+   4,
+   0.5
+  ],
+  [
+   "drone",
+   "w_night_house",
+   0,
+   0.6
+  ],
+  [
+   "crackle",
+   "w_fire_wide",
+   0,
+   1.0
+  ],
+  [
+   "boom",
+   "w_fire_wide",
+   0,
+   0.8
+  ],
+  [
+   "crackle",
+   "w_fire_wide",
+   24,
+   0.8
+  ],
+  [
+   "crackle",
+   "w_lily_window",
+   0,
+   0.8
+  ],
+  [
+   "crackle",
+   "w_leo_runs_in",
+   0,
+   0.8
+  ],
+  [
+   "boom",
+   "w_leo_runs_in",
+   12,
+   0.5
+  ],
+  [
+   "crackle",
+   "w_lily_corner",
+   0,
+   0.8
+  ],
+  [
+   "crackle",
+   "w_lily_corner",
+   26,
+   0.6
+  ],
+  [
+   "drone",
+   "w_leo_breath",
+   0,
+   0.7
+  ],
+  [
+   "click",
+   "w_leo_speaks",
+   2,
+   0.4
+  ],
+  [
+   "crackle",
+   "w_count_down",
+   0,
+   0.6
+  ],
+  [
+   "click",
+   "w_count_down",
+   10,
+   0.4
+  ],
+  [
+   "click",
+   "w_count_down",
+   22,
+   0.4
+  ],
+  [
+   "crackle",
+   "w_lead_out",
+   0,
+   0.7
+  ],
+  [
+   "boom",
+   "w_out",
+   0,
+   0.7
+  ],
+  [
+   "shine",
+   "w_out",
+   6,
+   0.5
+  ],
+  [
+   "drone",
+   "w_counter_one",
+   0,
+   0.8
+  ],
+  [
+   "ding",
+   "w_counter_one",
+   10,
+   0.6
+  ],
+  [
+   "boom",
+   "w_end",
+   0,
+   0.6
+  ]
+ ]
+}

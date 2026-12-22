@@ -194,3 +194,22 @@ export REEL_STORY=story_ep9.json REEL_BUILD=build_ep9
 python make_voice_ext.py build_ep9 && python build_scene.py && python render.py range 1 1617 67 3
 python compose.py audio && python compose.py video      # -> build_ep9/the_number_above_your_head.mp4
 ```
+
+## Episode 10: "100 Words"
+In this town you only get one hundred words for your whole life, counted above your head. Kids waste them on
+memes ("Skibidi!" "Sigma!" "Bruh!"), Max ran out before he turned ten, and Leo never says a word, so
+everyone calls him weird. Then his house catches fire with his little sister Lily inside. Leo speaks for the
+first time ("Lily! Follow my voice! I'm right here!") and keeps talking until she is out. His counter says ONE.
+
+| File | What it does |
+|---|---|
+| `story_ep10.json` | Script (18 beats, 25 shots), SFX cues, the meme shouts and Leo's line with word times |
+| `shots_ep10.py` | Loads `shots_ep9.py` (counters over every head), then adds Lily, the house fire (flames, smoke, firelight), the burning bedroom, counters that roll down word by word, shots |
+| `assets/voice/ep10_narration_puck.wav`, `ep10_narration_words.json` | Local Kokoro read ("am_puck"); the hook faster and driven harder |
+| `assets/voice/ep10_memes_call.wav`, `ep10_leo_call.wav` | Kids' shouts and Leo's first words: local Kokoro voices, pitched up |
+
+```bash
+export REEL_STORY=story_ep10.json REEL_BUILD=build_ep10
+python make_voice_ext.py build_ep10 && python build_scene.py && python render.py range 1 1325 67 3
+python compose.py audio && python compose.py video      # -> build_ep10/100_words.mp4
+```
