@@ -1,0 +1,355 @@
+{
+ "title": "Wrong Chat",
+ "out": "wrong_chat.mp4",
+ "shots_module": "shots_ep11.py",
+ "narration_file": "assets/voice/ep11_narration_liam.mp3",
+ "narration_words": "assets/voice/ep11_narration_words.json",
+ "narration_voice": "ElevenLabs 'Liam - Viral Short-Form Storyteller' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "calls": {},
+ "sfx_files": {
+  "woof": {
+   "file": "assets/voice/ep11_woof.wav"
+  }
+ },
+ "hook_title": {
+  "lines": [
+   "HE TEXTED THE",
+   "WRONG CHAT!"
+  ],
+  "end": 2.9
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE!"
+ ],
+ "beats": [
+  {
+   "text": "Leo just sent *this...* to the *WRONG* chat!",
+   "shots": [
+    "g_hook_face",
+    "g_phone_msg"
+   ],
+   "narration": "[panicked] Leo just sent this... to the WRONG chat!"
+  },
+  {
+   "text": "The *CLASS* group chat. With the *TEACHER* in it.",
+   "shots": [
+    "g_chat_members",
+    "g_members_zoom"
+   ],
+   "narration": "The CLASS group chat. With the TEACHER in it."
+  },
+  {
+   "text": "And *Mr. Brown* was *online.*",
+   "shots": [
+    "g_brown_porch"
+   ],
+   "narration": "And Mr. Brown was online."
+  },
+  {
+   "text": "Delete for everyone? *NO SIGNAL!*",
+   "shots": [
+    "g_delete",
+    "g_leo_shake"
+   ],
+   "narration": "[panicked] Delete for everyone? NO SIGNAL!"
+  },
+  {
+   "text": "So Leo did the only thing he could... he *RAN!*",
+   "shots": [
+    "g_leo_door",
+    "g_run_street"
+   ],
+   "narration": "So Leo did the only thing he could... he RAN!"
+  },
+  {
+   "text": "Past a *dog!* Over a *fence!* Around a *grandma!*",
+   "shots": [
+    "g_dog",
+    "g_fence",
+    "g_grandma"
+   ],
+   "narration": "Past a dog! Over a fence! Around a grandma!"
+  },
+  {
+   "text": "He made it to *Mr. Brown's* house...",
+   "shots": [
+    "g_arrive",
+    "g_pant"
+   ],
+   "narration": "He made it to Mr. Brown's house..."
+  },
+  {
+   "text": "but Mr. Brown was already *holding his phone.*",
+   "shots": [
+    "g_brown_phone",
+    "g_brown_scroll"
+   ],
+   "narration": "[whispering] but Mr. Brown was already holding his phone."
+  },
+  {
+   "text": "He *read* it.",
+   "shots": [
+    "g_read"
+   ],
+   "narration": "He read it."
+  },
+  {
+   "text": "Leo wanted to *disappear.*",
+   "shots": [
+    "g_leo_shrink"
+   ],
+   "narration": "Leo wanted to disappear."
+  },
+  {
+   "text": "Then Mr. Brown *slowly* turned his phone around...",
+   "shots": [
+    "g_turn",
+    "g_turn_close"
+   ],
+   "narration": "Then Mr. Brown slowly turned his phone around..."
+  },
+  {
+   "text": "He had sent a message *too...* to the *SAME* chat!",
+   "shots": [
+    "g_brown_screen",
+    "g_leo_shock"
+   ],
+   "narration": "He had sent a message too... to the SAME chat!"
+  },
+  {
+   "text": "\"Class 6B is the *WORST* class I've ever had.\"",
+   "shots": [
+    "g_brown_grin",
+    "g_leo_laugh"
+   ],
+   "narration": "[laughs] Class 6B is the WORST class I've ever had."
+  },
+  {
+   "text": "Now they *BOTH* have to explain it... to the *principal.*",
+   "shots": [
+    "g_principal_door",
+    "g_principal"
+   ],
+   "narration": "Now they BOTH have to explain it... to the principal."
+  },
+  {
+   "text": "Has this ever happened to *YOU?* Comment below!",
+   "shots": [
+    "g_end_look",
+    "g_end"
+   ],
+   "narration": "Has this ever happened to YOU? Comment below!"
+  }
+ ],
+ "sfx": [
+  [
+   "ding",
+   "g_hook_face",
+   2,
+   0.8
+  ],
+  [
+   "boom",
+   "g_hook_face",
+   0,
+   0.9
+  ],
+  [
+   "shrink",
+   "g_hook_face",
+   10,
+   0.5
+  ],
+  [
+   "ding",
+   "g_phone_msg",
+   2,
+   0.6
+  ],
+  [
+   "boom",
+   "g_phone_msg",
+   14,
+   0.6
+  ],
+  [
+   "click",
+   "g_chat_members",
+   6,
+   0.5
+  ],
+  [
+   "boom",
+   "g_chat_members",
+   26,
+   0.7
+  ],
+  [
+   "buzz",
+   "g_brown_porch",
+   4,
+   0.9
+  ],
+  [
+   "ding",
+   "g_brown_porch",
+   18,
+   0.5
+  ],
+  [
+   "click",
+   "g_delete",
+   2,
+   0.6
+  ],
+  [
+   "click",
+   "g_delete",
+   8,
+   0.6
+  ],
+  [
+   "boom",
+   "g_delete",
+   18,
+   0.8
+  ],
+  [
+   "shrink",
+   "g_delete",
+   18,
+   0.5
+  ],
+  [
+   "drone",
+   "g_leo_shake",
+   0,
+   0.5
+  ],
+  [
+   "boom",
+   "g_leo_door",
+   0,
+   0.7
+  ],
+  [
+   "zap",
+   "g_run_street",
+   0,
+   0.6
+  ],
+  [
+   "boom",
+   "g_dog",
+   2,
+   0.5
+  ],
+  [
+   "woof",
+   "g_dog",
+   4,
+   1.0
+  ],
+  [
+   "woof",
+   "g_dog",
+   14,
+   0.9
+  ],
+  [
+   "zap",
+   "g_fence",
+   2,
+   0.6
+  ],
+  [
+   "poof",
+   "g_fence",
+   16,
+   0.4
+  ],
+  [
+   "poof",
+   "g_grandma",
+   6,
+   0.5
+  ],
+  [
+   "zap",
+   "g_grandma",
+   2,
+   0.5
+  ],
+  [
+   "drone",
+   "g_arrive",
+   0,
+   0.5
+  ],
+  [
+   "drone",
+   "g_brown_phone",
+   0,
+   0.6
+  ],
+  [
+   "ding",
+   "g_read",
+   6,
+   0.5
+  ],
+  [
+   "shrink",
+   "g_leo_shrink",
+   4,
+   0.7
+  ],
+  [
+   "drone",
+   "g_turn",
+   0,
+   0.7
+  ],
+  [
+   "boom",
+   "g_brown_screen",
+   0,
+   1.0
+  ],
+  [
+   "ding",
+   "g_brown_screen",
+   4,
+   0.6
+  ],
+  [
+   "boom",
+   "g_leo_shock",
+   0,
+   0.6
+  ],
+  [
+   "shine",
+   "g_brown_grin",
+   6,
+   0.5
+  ],
+  [
+   "boom",
+   "g_principal",
+   0,
+   0.7
+  ],
+  [
+   "ding",
+   "g_end",
+   8,
+   0.5
+  ]
+ ]
+}

@@ -232,3 +232,23 @@ export REEL_STORY=story_wi1.json REEL_BUILD=build_wi1
 python make_voice_ext.py build_wi1 && python build_scene.py && python render.py range 1 1556 67 3
 python compose.py audio && python compose.py video      # -> build_wi1/what_if_earth_stopped.mp4
 ```
+
+## Episode 11: "Wrong Chat" (the everyday-disaster format)
+A new format for the Roblox channel: no slow "In this town" opening, frame one is the disaster. Leo's face
+and the message he just sent ("Mr. Brown is the WORST teacher ever lol") to the class group chat, with
+the teacher in it. No signal to delete it, so he runs across town past a dog, over a fence and around a
+grandma... and Mr. Brown turns his phone around: he sent "Class 6B is the WORST class ever" to the same
+chat. Now they both explain it to the principal.
+
+| File | What it does |
+|---|---|
+| `story_ep11.json` | Script (15 beats, 28 shots), the hook title, SFX cues (with a dog's bark) |
+| `shots_ep11.py` | Phone screens drawn with PIL (the chat, the members list, "Delete for everyone? NO SIGNAL!", the teacher's view) on a big phone and on hand phones; Leo's room, the principal's office, the porch bench, a fence, a dog, a grandma with shopping bags |
+| `assets/voice/ep11_narration_liam.mp3`, `ep11_narration_words.json` | ElevenLabs take ("Liam") with word times |
+| `assets/voice/ep11_woof.wav` | The dog: a local Kokoro "Woof!", pitched down |
+
+```bash
+export REEL_STORY=story_ep11.json REEL_BUILD=build_ep11
+python make_voice_ext.py build_ep11 && python build_scene.py && python render.py range 1 1261 67 3
+python compose.py audio && python compose.py video      # -> build_ep11/wrong_chat.mp4
+```
