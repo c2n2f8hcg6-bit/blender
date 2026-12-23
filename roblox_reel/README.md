@@ -213,3 +213,22 @@ export REEL_STORY=story_ep10.json REEL_BUILD=build_ep10
 python make_voice_ext.py build_ep10 && python build_scene.py && python render.py range 1 1325 67 3
 python compose.py audio && python compose.py video      # -> build_ep10/100_words.mp4
 ```
+
+## What If #1: "What if Earth stopped spinning for 1 second?" (stickman series pilot)
+The first of a second series, in a city of its own (the Roblox town and cast are hidden): glass and brick towers,
+wide streets with crossings and traffic lights, modern lamps, trees in planters, a far skyline. Stick figures, a calm British narrator and
+checked facts (the ground at the equator moves at about 1,670 km/h; in one second that is about 464 m; the
+poles barely move). The stickman flies east past a jet, cars, trees and houses follow, the wind outruns any
+tornado, a wave rolls over the town, and the only calm place is the North Pole.
+
+| File | What it does |
+|---|---|
+| `story_wi1.json` | Script (13 beats, 24 shots), labels, SFX cues |
+| `shots_wi1.py` | Stick figures (white head with an outline, thin limbs, a jacket, a cap or a beanie) built on the `Actor` rig; the globe in space with stars, a speedometer, flying cars, trees and houses, a jet, wind streaks, a tornado, a giant wave, the North Pole with a polar bear |
+| `assets/voice/wi1_narration_george.wav`, `wi1_narration_words.json` | Local Kokoro read ("bm_george") |
+
+```bash
+export REEL_STORY=story_wi1.json REEL_BUILD=build_wi1
+python make_voice_ext.py build_wi1 && python build_scene.py && python render.py range 1 1556 67 3
+python compose.py audio && python compose.py video      # -> build_wi1/what_if_earth_stopped.mp4
+```
