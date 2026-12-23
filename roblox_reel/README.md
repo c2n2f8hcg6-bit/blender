@@ -216,7 +216,7 @@ python compose.py audio && python compose.py video      # -> build_ep10/100_word
 
 ## What If #1: "What if Earth stopped spinning for 1 second?" (stickman series pilot)
 The first of a second series, in a city of its own (the Roblox town and cast are hidden): glass and brick towers,
-wide streets with crossings and traffic lights, modern lamps, trees in planters, a far skyline. Stick figures, a calm British narrator and
+wide streets with crossings and traffic lights, modern lamps, trees in planters, a far skyline. Stick figures, an energetic narrator (3-2-1 countdown, big hook title) and
 checked facts (the ground at the equator moves at about 1,670 km/h; in one second that is about 464 m; the
 poles barely move). The stickman flies east past a jet, cars, trees and houses follow, the wind outruns any
 tornado, a wave rolls over the town, and the only calm place is the North Pole.
