@@ -293,6 +293,33 @@ prim("cyl", "cup_body", (0, 0, 0), (0.22, 0.22, 0.45), C["white"], CUP, seg=12)
 prim("cyl", "cup_lid", (0, 0, 0.26), (0.24, 0.24, 0.08), C["brown"], CUP, seg=12)
 
 
+BANG_M = emat("bang", hexc("#ff2a2a"), 4.0)
+BANG = text("stick_bang", "!", (1.15, 0, 2.6), 1.6, BANG_M, STK.neck, extrude=0.12)
+_bc = BANG.constraints.new("TRACK_TO")
+_bc.target, _bc.track_axis, _bc.up_axis = CAM, "TRACK_Z", "UP_Y"
+SWEAT_M = emat("sweat", hexc("#8fd8ff"), 1.2)
+SWEAT = [prim("sphere", f"sweat{k}", (x, -0.75, 1.4), (0.12, 0.08, 0.2), SWEAT_M, STK.neck, sub=2, smooth=True) for k, x in enumerate((-0.85, 0.8))]
+CUP_FLY = prop("cup_fly")
+prim("cyl", "cupf_body", (0, 0, 0), (0.22, 0.22, 0.45), C["white"], CUP_FLY, seg=12)
+prim("cyl", "cupf_lid", (0, 0, 0.26), (0.24, 0.24, 0.08), C["brown"], CUP_FLY, seg=12)
+
+
+def bang(f, dur=24):
+    hide([BANG], f, False)
+    key_scale(BANG, f, 0.2, "BEZIER")
+    key_scale(BANG, f + 4, 1.2, "BEZIER")
+    key_scale(BANG, f + 8, 1.0, "CONSTANT")
+    hide([BANG], f + dur, True)
+
+
+def sweat(f0, f1):
+    hide(SWEAT, f0, False)
+    for k, o in enumerate(SWEAT):
+        x = o.location.x
+        key_loc(o, f0, (x, -0.75, 1.5), "LINEAR")
+        key_loc(o, f1, (x * 1.05, -0.7, 0.6), "CONSTANT")
+
+
 def winter(f, on):
     hide(group_objs(BEANIE), f, not on)
     hide(CAP_OBJS, f, on)
@@ -548,7 +575,7 @@ def scw(kind="day"):
                 key_rot(h_, f0, (0, 0, 0))
             winter(f0, False)
             cup(f0, False)
-            hide(DIST_MARKS + [DIST_TXT, GSPEED, EQ_RING], f0, True)
+            hide(DIST_MARKS + [DIST_TXT, GSPEED, EQ_RING, BANG] + SWEAT, f0, True)
             for a in STICKS:
                 key_rot(a.root, f0, (0, 0, 0))
             fn(f0, f1, used)
@@ -637,22 +664,54 @@ def s_calm_sip(f0, f1, used):
 
 
 @scw()
-def s_stop(f0, f1, used):
-    stop = word_f("s_stop", 4)
-    STK.walk(f0, stop, V(SX - 6, 0.5, 0.07), V(SX + 1, 0.5, 0.07), 30, 12)
+def s_count_city(f0, f1, used):
+    STK.walk(f0, f1, V(SX - 5, 6.4, 0.27), V(SX - 1, 6.4, 0.27), 28, 14)
     used.add(STK)
     cup(f0, True)
     STK.face(f0, "smile")
-    STK.face(stop, "shock")
-    key_loc(STK.root, stop + 1, V(SX + 1, 0.5, 0.07))
-    key_rot(STK.root, stop + 2, (math.radians(20), 0, math.radians(90)), "BEZIER")
-    key_rot(STK.root, stop, (0, 0, math.radians(90)), "BEZIER")
-    folk_around(f0, used, [(-8, 6.4, 0), (5, 6.4, 0), (8, -6.4, 180)])
-    for a in FOLK[:3]:
-        a.face(stop + 2, "shock")
-    cam(f0, stop - 1, V(SX - 2.5, -8.0, 4.0), V(SX - 2.5, 0.5, 3.6), V(SX + 0.5, -8.0, 4.0), V(SX + 0.5, 0.5, 3.6), lens=26, interp="LINEAR")
-    jolt(stop, V(SX + 0.5, -8.0, 4.0), V(SX + 0.5, 0.5, 3.6), 1.0)
-    cam(stop + 11, f1, V(SX + 0.5, -8.0, 4.0), V(SX + 0.5, 0.5, 3.6), V(SX + 0.5, -7.0, 4.2), V(SX + 1.0, 0.5, 3.8), lens=26)
+    folk_around(f0, used, [(-9, 6.4, 20), (6, 6.4, -20), (8, -6.4, 180), (-6, -6.4, 180)])
+    cam(f0, f1, V(SX - 2, -6.0, 6.0), V(SX - 3, 6.4, 4.0), V(SX - 2.2, -4.0, 5.4), V(SX - 2.5, 6.4, 4.2), lens=26)
+
+
+@scw("space")
+def s_count3(f0, f1, used):
+    r = globe_spin(f0, f1, 0.04, start=1.0)
+    cam(f0, f1, G0 + V(0, -78, 6), G0, G0 + V(0, -68, 5), G0, lens=40)
+
+
+@scw()
+def s_count2(f0, f1, used):
+    place(STK, f0, V(SX, 6.4, 0.27), 0, "open", used)
+    key_rot(STK.neck, f0, (math.radians(-14), 0, 0))
+    sweat(f0, f1)
+    cam(f0, f1, V(SX, 2.2, 5.5), V(SX, 6.4, 5.3), V(SX, 3.0, 5.4), V(SX, 6.4, 5.3), lens=30)
+
+
+@scw()
+def s_count1(f0, f1, used):
+    place(STK, f0, V(SX, 6.4, 0.27), 0, "shock", used)
+    sweat(f0, f1)
+    shake(f0 + 12, f1, V(SX, 4.2, 5.3), 0.05, V(SX, 6.4, 5.3), 0.03)
+    cam(f0, f0 + 11, V(SX, 3.4, 5.3), V(SX, 6.4, 5.3), V(SX, 4.2, 5.3), V(SX, 6.4, 5.3), lens=34)
+
+
+@scw()
+def s_stop(f0, f1, used):
+    place(STK, f0, V(SX, 0.5, 0.07), 90, "shock", used)
+    key_rot(STK.root, f0, (math.radians(28), 0, math.radians(90)))
+    STK.arms_pose(f0, (-150, 0, -30), (-150, 0, 30), "CONSTANT")
+    bang(f0)
+    used.add(CUP_FLY)
+    key_loc(CUP_FLY, f0, V(SX + 1.8, 0.5, 4.0), "LINEAR")
+    key_loc(CUP_FLY, f1, V(SX + 9, 0.5, 7.0), "CONSTANT")
+    key_rot(CUP_FLY, f0, (0, 0, 0), "LINEAR")
+    key_rot(CUP_FLY, f1, (0, 6.0, 0), "CONSTANT")
+    folk_around(f0, used, [(-6, 6.4, 0), (5, 6.4, 0), (7, -6.4, 180)], "shock")
+    exposure(f0, 2.6)
+    exposure(f0 + 1, 2.6, "LINEAR")
+    exposure(f0 + 7, 0.0, "CONSTANT")
+    jolt(f0, V(SX + 1.0, -7.4, 4.0), V(SX + 1.5, 0.5, 3.8), 1.2)
+    cam(f0 + 11, f1, V(SX + 1.0, -7.4, 4.0), V(SX + 1.5, 0.5, 3.8), V(SX + 1.0, -6.4, 4.1), V(SX + 2.0, 0.5, 3.8), lens=26)
 
 
 @scw()
@@ -670,6 +729,8 @@ def s_feet(f0, f1, used):
 @scw()
 def s_launch(f0, f1, used):
     fling(STK, f0, f1, V(SX + 1, 0.5, 0.6), V(SX + 16, 0.5, 4.5), used)
+    bang(f0, f1 - f0)
+    sweat(f0, f1)
     cam(f0, f1, V(SX - 2, -7.6, 3.0), V(SX + 3, 0.5, 3.4), V(SX + 6, -7.8, 4.0), V(SX + 17, 0.5, 6.0), lens=24)
 
 

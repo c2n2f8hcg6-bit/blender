@@ -2,13 +2,25 @@
  "title": "What If Earth Stopped Spinning for 1 Second?",
  "out": "what_if_earth_stopped.mp4",
  "shots_module": "shots_wi1.py",
- "narration_file": "assets/voice/wi1_narration_george.wav",
+ "narration_file": "assets/voice/wi1_narration_liam.mp3",
  "narration_words": "assets/voice/wi1_narration_words.json",
- "narration_voice": "local Kokoro 'bm_george'",
+ "narration_voice": "ElevenLabs 'Liam - Viral Short-Form Storyteller' (eleven_v4)",
  "squeak_dir": "assets/voice",
  "calls": {},
+ "sfx_files": {
+  "scream": {
+   "file": "assets/voice/wi1_scream.wav"
+  }
+ },
+ "hook_title": {
+  "lines": [
+   "EARTH STOPS",
+   "FOR 1 SECOND?!"
+  ],
+  "end": 3.2
+ },
  "music": false,
- "loudness": -13,
+ "loudness": -12,
  "true_peak": -2.0,
  "end_card": [
   "FOLLOW FOR",
@@ -16,108 +28,123 @@
  ],
  "beats": [
   {
-   "text": "What if Earth stopped spinning... for just *ONE* second?",
+   "text": "What if Earth stopped spinning... for *ONE* second?",
    "shots": [
     "s_hook",
     "s_globe_stop"
    ],
-   "narration": "What if Earth stopped spinning... for just ONE second?"
+   "narration": "[excited] What if Earth stopped spinning... for ONE second?"
   },
   {
-   "text": "Right now, you're spinning with the Earth at up to *1,670* kilometers per hour.",
+   "text": "Right now, you're spinning at *1,670* kilometers per hour...",
    "shots": [
     "s_globe_speed",
     "s_speed_meter"
    ],
-   "narration": "Right now, you're spinning with the Earth at up to 1,670 kilometers per hour.",
+   "narration": "Right now, you're spinning at 1,670 kilometers per hour...",
    "label": "1,670 KM/H"
   },
   {
-   "text": "That's faster than the *speed of sound.* You just can't *feel* it.",
+   "text": "faster than the *speed of sound!*",
    "shots": [
-    "s_calm_wide",
-    "s_calm_sip"
+    "s_calm_wide"
    ],
-   "narration": "That's faster than the speed of sound. You just can't feel it."
+   "narration": "faster than the speed of sound!"
   },
   {
-   "text": "Now... imagine it suddenly *STOPS.*",
+   "text": "You just can't *feel* it.",
+   "shots": [
+    "s_calm_sip"
+   ],
+   "narration": "You just can't feel it."
+  },
+  {
+   "text": "Now... *three...* *two...* *one...*",
+   "shots": [
+    "s_count_city",
+    "s_count3",
+    "s_count2",
+    "s_count1"
+   ],
+   "narration": "[whispering] Now... three... two... one..."
+  },
+  {
+   "text": "*STOP!*",
    "shots": [
     "s_stop"
    ],
-   "narration": "Now... imagine it suddenly STOPS."
+   "narration": "[shouting] STOP!"
   },
   {
-   "text": "The *ground* stops. But *YOU* don't.",
+   "text": "The *ground* stops. But *YOU* don't!",
    "shots": [
     "s_feet",
     "s_launch"
    ],
-   "narration": "The ground stops. But YOU don't."
+   "narration": "The ground stops. But YOU don't!"
   },
   {
-   "text": "You'd keep flying *east...* faster than a *passenger jet.*",
+   "text": "You're launched *east...* faster than a *jet!*",
    "shots": [
     "s_fly",
     "s_fly_jet"
    ],
-   "narration": "You'd keep flying east... faster than a passenger jet."
+   "narration": "[shouting] You're launched east... faster than a jet!"
   },
   {
-   "text": "In that one second, you'd slide almost *half a kilometer!*",
+   "text": "In *ONE* second, you fly *half a kilometer!*",
    "shots": [
     "s_distance"
    ],
-   "narration": "In that one second, you'd slide almost half a kilometer!",
+   "narration": "In ONE second, you fly half a kilometer!",
    "label": "464 METERS"
   },
   {
-   "text": "*Cars...* *trees...* even *houses* would be ripped away.",
+   "text": "*Cars!* *Trees!* Even *HOUSES* get ripped off the ground!",
    "shots": [
     "s_cars",
     "s_trees",
     "s_houses"
    ],
-   "narration": "Cars... trees... even houses would be ripped away."
+   "narration": "Cars! Trees! Even HOUSES get ripped off the ground!"
   },
   {
-   "text": "The *air* keeps moving too. Winds stronger than any *tornado* ever recorded.",
+   "text": "Winds hit faster than any *tornado* in history...",
    "shots": [
     "s_wind",
     "s_tornado"
    ],
-   "narration": "The air keeps moving too. Winds stronger than any tornado ever recorded."
+   "narration": "Winds hit faster than any tornado in history..."
   },
   {
-   "text": "And the *oceans* would crash over the land in *giant waves.*",
+   "text": "And the *oceans?* They *SLAM* into the cities.",
    "shots": [
     "s_wave_far",
     "s_wave_town"
    ],
-   "narration": "And the oceans would crash over the land in giant waves."
+   "narration": "And the oceans? They SLAM into the cities."
   },
   {
-   "text": "The only safe place? The *North Pole...* where you barely move at all.",
+   "text": "Only *one* place is safe... the *North Pole.*",
    "shots": [
-    "s_pole_wide",
+    "s_pole_wide"
+   ],
+   "narration": "Only one place is safe... the North Pole."
+  },
+  {
+   "text": "Because there... you barely *move* at all.",
+   "shots": [
     "s_pole_spin"
    ],
-   "narration": "The only safe place? The North Pole... where you barely move at all."
+   "narration": "[whispering] Because there... you barely move at all."
   },
   {
-   "text": "Relax: scientists say it won't happen for *billions* of years.",
-   "shots": [
-    "s_relax"
-   ],
-   "narration": "Relax: scientists say it won't happen for billions of years."
-  },
-  {
-   "text": "So... where would *YOU* be standing? Follow for more What Ifs!",
+   "text": "So where would *YOU* be standing? Comment below!",
    "shots": [
     "s_question",
     "s_end"
    ],
-   "narration": "So... where would YOU be standing? Follow for more What Ifs!"
+   "narration": "So where would YOU be standing? Comment below!"
   }
  ],
  "sfx": [
@@ -125,156 +152,240 @@
    "boom",
    "s_hook",
    0,
-   0.8
+   1.0
   ],
   [
-   "drone",
+   "scream",
+   "s_hook",
+   2,
+   0.55
+  ],
+  [
+   "zap",
    "s_hook",
    0,
-   0.5
+   0.6
   ],
   [
    "shrink",
    "s_globe_stop",
-   14,
-   0.6
+   6,
+   0.7
   ],
   [
    "boom",
    "s_globe_stop",
-   30,
-   0.7
+   12,
+   0.9
   ],
   [
    "shine",
    "s_globe_speed",
-   6,
+   4,
    0.4
   ],
   [
    "click",
    "s_speed_meter",
-   4,
+   2,
+   0.5
+  ],
+  [
+   "click",
+   "s_speed_meter",
+   6,
    0.5
   ],
   [
    "click",
    "s_speed_meter",
    10,
-   0.5
-  ],
-  [
-   "click",
-   "s_speed_meter",
-   16,
    0.5
   ],
   [
    "ding",
    "s_speed_meter",
-   24,
+   16,
    0.6
   ],
   [
    "boom",
    "s_calm_wide",
-   10,
-   0.5
+   4,
+   0.6
   ],
   [
    "click",
    "s_calm_sip",
-   10,
+   8,
    0.3
   ],
   [
-   "drone",
-   "s_stop",
+   "heart",
+   "s_count_city",
    0,
-   0.7
+   0.9
+  ],
+  [
+   "grow",
+   "s_count_city",
+   4,
+   0.35
+  ],
+  [
+   "heart",
+   "s_count3",
+   0,
+   1.0
+  ],
+  [
+   "boom",
+   "s_count3",
+   0,
+   0.4
+  ],
+  [
+   "heart",
+   "s_count2",
+   0,
+   1.0
+  ],
+  [
+   "boom",
+   "s_count2",
+   0,
+   0.5
+  ],
+  [
+   "heart",
+   "s_count1",
+   0,
+   1.1
+  ],
+  [
+   "boom",
+   "s_count1",
+   0,
+   0.6
+  ],
+  [
+   "grow",
+   "s_count1",
+   2,
+   0.5
   ],
   [
    "boom",
    "s_stop",
-   12,
-   1.0
+   0,
+   1.2
+  ],
+  [
+   "blast",
+   "s_stop",
+   0,
+   0.9
+  ],
+  [
+   "shrink",
+   "s_stop",
+   2,
+   0.5
   ],
   [
    "rumble",
    "s_feet",
    0,
-   0.6
+   0.7
+  ],
+  [
+   "scream",
+   "s_launch",
+   1,
+   1.0
   ],
   [
    "zap",
    "s_launch",
-   4,
-   0.9
+   1,
+   0.8
   ],
   [
    "boom",
    "s_launch",
-   4,
+   1,
    0.6
   ],
   [
    "rumble",
    "s_fly",
    0,
-   0.6
+   0.7
   ],
   [
    "zap",
    "s_fly_jet",
-   4,
-   0.5
+   2,
+   0.6
   ],
   [
    "ding",
    "s_distance",
-   30,
-   0.6
-  ],
-  [
-   "rumble",
-   "s_cars",
-   0,
+   26,
    0.7
   ],
   [
    "boom",
+   "s_distance",
+   30,
+   0.5
+  ],
+  [
+   "boom",
    "s_cars",
-   8,
-   0.6
+   2,
+   0.8
+  ],
+  [
+   "blast",
+   "s_cars",
+   6,
+   0.5
   ],
   [
    "boom",
    "s_trees",
-   6,
-   0.6
+   2,
+   0.8
   ],
   [
    "blast",
    "s_houses",
-   6,
+   4,
+   1.0
+  ],
+  [
+   "boom",
+   "s_houses",
+   4,
    0.8
   ],
   [
    "rumble",
    "s_wind",
    0,
-   0.9
+   1.0
   ],
   [
    "rumble",
    "s_tornado",
    0,
-   0.9
+   1.0
   ],
   [
    "boom",
    "s_tornado",
-   12,
+   8,
    0.5
   ],
   [
@@ -286,31 +397,31 @@
   [
    "blast",
    "s_wave_town",
-   10,
-   0.9
+   4,
+   1.0
+  ],
+  [
+   "boom",
+   "s_wave_town",
+   4,
+   0.8
   ],
   [
    "shine",
    "s_pole_wide",
-   6,
-   0.5
+   4,
+   0.6
   ],
   [
    "ding",
    "s_pole_spin",
-   10,
+   14,
    0.4
-  ],
-  [
-   "shine",
-   "s_relax",
-   4,
-   0.5
   ],
   [
    "ding",
    "s_question",
-   10,
+   6,
    0.5
   ],
   [

@@ -225,7 +225,7 @@ tornado, a wave rolls over the town, and the only calm place is the North Pole.
 |---|---|
 | `story_wi1.json` | Script (13 beats, 24 shots), labels, SFX cues |
 | `shots_wi1.py` | Stick figures (white head with an outline, thin limbs, a jacket, a cap or a beanie) built on the `Actor` rig; the globe in space with stars, a speedometer, flying cars, trees and houses, a jet, wind streaks, a tornado, a giant wave, the North Pole with a polar bear |
-| `assets/voice/wi1_narration_george.wav`, `wi1_narration_words.json` | Local Kokoro read ("bm_george") |
+| `assets/voice/wi1_narration_liam.mp3`, `wi1_narration_words.json`, `wi1_scream.wav` | ElevenLabs take ("Liam - Viral Short-Form Storyteller") with word times; the stickman's scream |
 
 ```bash
 export REEL_STORY=story_wi1.json REEL_BUILD=build_wi1

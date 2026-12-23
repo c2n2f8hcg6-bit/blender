@@ -77,6 +77,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         col = r"\c&H33E1FF&" if sb["label"].startswith("$") else ""
         lines.append(f"Dialogue: 1,{ass_time(t0)},{ass_time(t1 - 0.05)},Label,,0,0,0,,"
                      rf"{{\pos({CX},{Y_LABEL})\fscx50\fscy50\t(0,90,\fscx108\fscy108)\t(90,160,\fscx100\fscy100)\fad(0,120)" + col + "}" + sb["label"])
+    # a big two-line hook title over the first seconds ("hook_title": {"lines": [...], "end": seconds})
+    HT = STORY.get("hook_title")
+    if HT:
+        for k, ln in enumerate(HT["lines"]):
+            t0 = 0.05 + k * 0.18
+            y = Y_LABEL + z(40) + k * z(150)
+            lines.append(f"Dialogue: 2,{ass_time(t0)},{ass_time(HT['end'])},{'End' if k == 0 else 'Key'},,0,0,0,,"
+                         rf"{{\pos({CX},{y})\frz{-4 if k == 0 else 3}\fscx35\fscy35\t(0,110,\fscx118\fscy118)\t(110,200,\fscx100\fscy100)\fad(0,150)}}" + ln)
     END = STORY.get("end_card", ["FOLLOW FOR", "PART 2!"])
     t_end0 = words[-1]["end"] + 0.45
     lines.append(f"Dialogue: 0,{ass_time(t_end0)},{ass_time(DUR)},End,,0,0,0,,"
@@ -294,6 +302,13 @@ def sfx_kit():
         fq = r9.uniform(900, 2600)
         add(rain, np.sin(2 * np.pi * fq * td_ * (1 + td_ * 8)) * np.exp(-td_ * 180) * r9.uniform(0.1, 0.35), t0)
     k["rain"] = lowpass(rain, 3500)
+    # a heartbeat: lub-dub, low and close
+    hb = np.zeros(int(0.7 * SR))
+    for s0, g in ((0.0, 1.0), (0.2, 0.7)):
+        n_ = int(0.16 * SR)
+        th = np.arange(n_) / SR
+        add(hb, np.sin(2 * np.pi * (48 + 30 * np.exp(-th * 30)) * th) * np.exp(-th * 22) * g, s0)
+    k["heart"] = hb / np.abs(hb).max() * 0.95
     return k
 
 
