@@ -252,3 +252,23 @@ export REEL_STORY=story_ep11.json REEL_BUILD=build_ep11
 python make_voice_ext.py build_ep11 && python build_scene.py && python render.py range 1 1261 67 3
 python compose.py audio && python compose.py video      # -> build_ep11/wrong_chat.mp4
 ```
+
+## Facts #2: "How the President is protected" (stickman series)
+Stick figures in the series' own city (it loads `shots_wi1.py`). Hook: "The President's car carries bags of
+his OWN blood." Then the Beast (doors believed to be eight inches thick, five inches of bulletproof glass, its
+own oxygen supply, twelve of them), Marine One flying with identical decoys, and Air Force One with a medical
+suite that works as an operating room, a doctor on every flight and flares against heat-seeking missiles.
+Facts checked against press reports (Business Insider, Fox Business, CS Monitor, the White House page on
+Air Force One); the narration says "believed" where the numbers are estimates.
+
+| File | What it does |
+|---|---|
+| `story_wi2.json` | Script (12 beats, 26 shots), labels, the hook title, SFX cues |
+| `shots_wi2.py` | The President, Secret Service agents and a doctor as stick figures; the Beast (scaled to the figures, a thick opening door, tinted glass, flags) and eleven copies; its inside with a fridge of blood bags, a drip and an oxygen tank; a bullet, a crack, a gas cloud; Marine One and two decoys; Air Force One, its medical suite, flares, a missile |
+| `assets/voice/wi2_narration_liam.mp3`, `wi2_narration_words.json` | ElevenLabs take ("Liam") with word times |
+
+```bash
+export REEL_STORY=story_wi2.json REEL_BUILD=build_wi2
+python make_voice_ext.py build_wi2 && python build_scene.py && python render.py range 1 1438 67 3
+python compose.py audio && python compose.py video      # -> build_wi2/how_the_president_is_protected.mp4
+```

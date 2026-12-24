@@ -1,0 +1,339 @@
+{
+ "title": "How the President Is Protected",
+ "out": "how_the_president_is_protected.mp4",
+ "shots_module": "shots_wi2.py",
+ "narration_file": "assets/voice/wi2_narration_liam.mp3",
+ "narration_words": "assets/voice/wi2_narration_words.json",
+ "narration_voice": "ElevenLabs 'Liam - Viral Short-Form Storyteller' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "calls": {},
+ "hook_title": {
+  "lines": [
+   "HOW THE PRESIDENT",
+   "IS PROTECTED"
+  ],
+  "end": 3.0
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE FACTS!"
+ ],
+ "beats": [
+  {
+   "text": "The President's car carries bags of his *OWN blood.*",
+   "shots": [
+    "p_hook_car",
+    "p_blood_fridge"
+   ],
+   "narration": "[excited] The President's car carries bags of his OWN blood."
+  },
+  {
+   "text": "If he's ever hurt... it's ready for a *transfusion.*",
+   "shots": [
+    "p_transfusion",
+    "p_blood_bag"
+   ],
+   "narration": "If he's ever hurt... it's ready for a transfusion."
+  },
+  {
+   "text": "This car is called... *The Beast.*",
+   "shots": [
+    "p_beast_reveal"
+   ],
+   "narration": "This car is called... The Beast."
+  },
+  {
+   "text": "Its doors are believed to be *eight inches* thick... as heavy as the door of a *jet!*",
+   "shots": [
+    "p_door_open",
+    "p_door_push"
+   ],
+   "narration": "Its doors are believed to be eight inches thick... as heavy as the door of a jet!",
+   "label": "8 INCHES"
+  },
+  {
+   "text": "The windows? *Five inches* of *bulletproof* glass.",
+   "shots": [
+    "p_window",
+    "p_window_bullet"
+   ],
+   "narration": "The windows? Five inches of bulletproof glass.",
+   "label": "5 INCHES"
+  },
+  {
+   "text": "It even has its own *oxygen* supply... in case of a *chemical attack.*",
+   "shots": [
+    "p_gas_cloud",
+    "p_oxygen"
+   ],
+   "narration": "It even has its own oxygen supply... in case of a chemical attack."
+  },
+  {
+   "text": "And there's not just *one.* The Secret Service has *TWELVE* of them... so no one knows *which car* he's in.",
+   "shots": [
+    "p_twelve",
+    "p_twelve_top",
+    "p_which_car",
+    "p_motorcade"
+   ],
+   "narration": "And there's not just one. The Secret Service has TWELVE of them... so no one knows which car he's in.",
+   "label": "x12"
+  },
+  {
+   "text": "In the *sky,* it gets *crazier.*",
+   "shots": [
+    "p_sky"
+   ],
+   "narration": "In the sky, it gets crazier."
+  },
+  {
+   "text": "*Marine One* never flies *alone...* identical *decoy* helicopters fly with it, like a *shell game* in the sky.",
+   "shots": [
+    "p_marine_one",
+    "p_decoys",
+    "p_shell_game"
+   ],
+   "narration": "Marine One never flies alone... identical decoy helicopters fly with it, like a shell game in the sky."
+  },
+  {
+   "text": "And *Air Force One?* It has a medical suite that works as an *operating room...* with a *doctor* on every flight...",
+   "shots": [
+    "p_af1",
+    "p_med_suite",
+    "p_doctor"
+   ],
+   "narration": "And Air Force One? It has a medical suite that works as an operating room... with a doctor on every flight..."
+  },
+  {
+   "text": "and *flares* that can trick *heat-seeking missiles.*",
+   "shots": [
+    "p_flares",
+    "p_missile"
+   ],
+   "narration": "and flares that can trick heat-seeking missiles."
+  },
+  {
+   "text": "So... would *YOU* want this job? Follow for more!",
+   "shots": [
+    "p_question",
+    "p_end"
+   ],
+   "narration": "So... would YOU want this job? Follow for more!"
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "p_hook_car",
+   0,
+   1.0
+  ],
+  [
+   "shine",
+   "p_hook_car",
+   4,
+   0.5
+  ],
+  [
+   "click",
+   "p_blood_fridge",
+   4,
+   0.6
+  ],
+  [
+   "ding",
+   "p_blood_fridge",
+   10,
+   0.6
+  ],
+  [
+   "drone",
+   "p_transfusion",
+   0,
+   0.5
+  ],
+  [
+   "boom",
+   "p_beast_reveal",
+   14,
+   0.9
+  ],
+  [
+   "shine",
+   "p_beast_reveal",
+   16,
+   0.5
+  ],
+  [
+   "click",
+   "p_door_open",
+   4,
+   0.6
+  ],
+  [
+   "boom",
+   "p_door_open",
+   18,
+   0.6
+  ],
+  [
+   "boom",
+   "p_door_push",
+   30,
+   0.8
+  ],
+  [
+   "shrink",
+   "p_door_push",
+   6,
+   0.4
+  ],
+  [
+   "click",
+   "p_window_bullet",
+   10,
+   0.9
+  ],
+  [
+   "boom",
+   "p_window_bullet",
+   10,
+   0.8
+  ],
+  [
+   "ding",
+   "p_window_bullet",
+   14,
+   0.5
+  ],
+  [
+   "rumble",
+   "p_gas_cloud",
+   0,
+   0.6
+  ],
+  [
+   "shine",
+   "p_oxygen",
+   4,
+   0.5
+  ],
+  [
+   "click",
+   "p_twelve",
+   2,
+   0.4
+  ],
+  [
+   "click",
+   "p_twelve",
+   6,
+   0.4
+  ],
+  [
+   "click",
+   "p_twelve",
+   10,
+   0.4
+  ],
+  [
+   "ding",
+   "p_twelve",
+   20,
+   0.6
+  ],
+  [
+   "boom",
+   "p_which_car",
+   0,
+   0.5
+  ],
+  [
+   "grow",
+   "p_sky",
+   0,
+   0.4
+  ],
+  [
+   "rumble",
+   "p_marine_one",
+   0,
+   0.7
+  ],
+  [
+   "zap",
+   "p_decoys",
+   6,
+   0.5
+  ],
+  [
+   "zap",
+   "p_shell_game",
+   4,
+   0.5
+  ],
+  [
+   "zap",
+   "p_shell_game",
+   22,
+   0.5
+  ],
+  [
+   "rumble",
+   "p_af1",
+   0,
+   0.7
+  ],
+  [
+   "ding",
+   "p_med_suite",
+   6,
+   0.5
+  ],
+  [
+   "shine",
+   "p_doctor",
+   6,
+   0.4
+  ],
+  [
+   "zap",
+   "p_flares",
+   4,
+   0.7
+  ],
+  [
+   "crackle",
+   "p_flares",
+   10,
+   0.8
+  ],
+  [
+   "blast",
+   "p_missile",
+   22,
+   0.9
+  ],
+  [
+   "zap",
+   "p_missile",
+   2,
+   0.5
+  ],
+  [
+   "ding",
+   "p_question",
+   8,
+   0.5
+  ],
+  [
+   "boom",
+   "p_end",
+   0,
+   0.5
+  ]
+ ]
+}
