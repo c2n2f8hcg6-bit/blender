@@ -1,0 +1,212 @@
+{
+ "title": "Which Helicopter Is the President In?",
+ "out": "which_helicopter.mp4",
+ "shots_module": "shots_wi3.py",
+ "narration_file": "assets/voice/wi3_narration_liam.mp3",
+ "narration_words": "assets/voice/wi3_narration_words.json",
+ "narration_voice": "ElevenLabs 'Liam - Viral Short-Form Storyteller' (eleven_v4)",
+ "squeak_dir": "assets/voice",
+ "calls": {},
+ "hook_title": {
+  "lines": [
+   "WHICH ONE IS",
+   "THE PRESIDENT IN?"
+  ],
+  "end": 2.2
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE!"
+ ],
+ "beats": [
+  {
+   "text": "Which *helicopter* is the *President* in?",
+   "shots": [
+    "h_hook"
+   ],
+   "narration": "[excited] Which helicopter is the President in?"
+  },
+  {
+   "text": "Watch closely... he just got into number *TWO.*",
+   "shots": [
+    "h_board",
+    "h_door"
+   ],
+   "narration": "Watch closely... he just got into number TWO.",
+   "pause": 0.4
+  },
+  {
+   "text": "These helicopters look *EXACTLY* the same... and that's the *point.*",
+   "shots": [
+    "h_same",
+    "h_point"
+   ],
+   "narration": "These helicopters look EXACTLY the same... and that's the point."
+  },
+  {
+   "text": "*Marine One* often flies with identical *decoys.*",
+   "shots": [
+    "h_takeoff"
+   ],
+   "narration": "Marine One often flies with identical decoys.",
+   "label": "DECOYS"
+  },
+  {
+   "text": "In the air, they *swap* places... *again...* and *again.*",
+   "shots": [
+    "h_swap1",
+    "h_swap2"
+   ],
+   "narration": "In the air, they swap places... again... and again.",
+   "pause": 1.6
+  },
+  {
+   "text": "So anyone watching from the *ground...* has to *guess.*",
+   "shots": [
+    "h_ground"
+   ],
+   "narration": "So anyone watching from the ground... has to guess."
+  },
+  {
+   "text": "Still following number *two?*",
+   "shots": [
+    "h_still"
+   ],
+   "narration": "Still following number two?",
+   "pause": 1.0
+  },
+  {
+   "text": "He's actually in number *THREE.*",
+   "shots": [
+    "h_reveal"
+   ],
+   "narration": "[whispering] He's actually in number THREE."
+  },
+  {
+   "text": "Did you get it *right?* Comment below!",
+   "shots": [
+    "h_end"
+   ],
+   "narration": "Did you get it right? Comment below!"
+  }
+ ],
+ "sfx": [
+  [
+   "rumble",
+   "h_hook",
+   0,
+   0.6
+  ],
+  [
+   "boom",
+   "h_hook",
+   0,
+   0.8
+  ],
+  [
+   "click",
+   "h_board",
+   10,
+   0.4
+  ],
+  [
+   "ding",
+   "h_door",
+   6,
+   0.6
+  ],
+  [
+   "shine",
+   "h_same",
+   6,
+   0.4
+  ],
+  [
+   "boom",
+   "h_point",
+   4,
+   0.5
+  ],
+  [
+   "rumble",
+   "h_takeoff",
+   0,
+   0.9
+  ],
+  [
+   "zap",
+   "h_swap1",
+   10,
+   0.6
+  ],
+  [
+   "zap",
+   "h_swap1",
+   36,
+   0.6
+  ],
+  [
+   "zap",
+   "h_swap2",
+   10,
+   0.6
+  ],
+  [
+   "zap",
+   "h_swap2",
+   36,
+   0.6
+  ],
+  [
+   "rumble",
+   "h_swap2",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "h_ground",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "h_still",
+   0,
+   0.7
+  ],
+  [
+   "heart",
+   "h_still",
+   10,
+   0.8
+  ],
+  [
+   "heart",
+   "h_still",
+   30,
+   0.9
+  ],
+  [
+   "boom",
+   "h_reveal",
+   6,
+   1.0
+  ],
+  [
+   "shine",
+   "h_reveal",
+   8,
+   0.6
+  ],
+  [
+   "ding",
+   "h_end",
+   6,
+   0.5
+  ]
+ ]
+}

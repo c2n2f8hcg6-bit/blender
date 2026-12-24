@@ -272,3 +272,21 @@ export REEL_STORY=story_wi2.json REEL_BUILD=build_wi2
 python make_voice_ext.py build_wi2 && python build_scene.py && python render.py range 1 1438 67 3
 python compose.py audio && python compose.py video      # -> build_wi2/how_the_president_is_protected.mp4
 ```
+
+## Facts #3: "Which helicopter is the President in?" (stickman series)
+After #2 packed in too much, one fact played as a game: three identical Marine One helicopters on the White
+House lawn, the President gets into number two, in the air they swap places (Marine One often flies with
+identical decoys), and at the end he is in number three. In the air the three stack up, one over the other,
+so all of them and their numbers fit the tall frame.
+
+| File | What it does |
+|---|---|
+| `story_wi3.json` | Script (9 beats, 12 shots), the hook title, SFX cues, pauses for the swaps |
+| `shots_wi3.py` | The White House (portico, columns, balustrade, flag) and its lawn; Marine One with rounded (subdivided) shapes, five-blade rotor with a blur disc, seal, door and stairs; slot numbers; the President, a Marine and a tourist with binoculars |
+| `assets/voice/wi3_narration_liam.mp3`, `wi3_narration_words.json` | ElevenLabs take ("Liam") with word times |
+
+```bash
+export REEL_STORY=story_wi3.json REEL_BUILD=build_wi3
+python make_voice_ext.py build_wi3 && python build_scene.py && python render.py range 1 910 67 3
+python compose.py audio && python compose.py video      # -> build_wi3/which_helicopter.mp4
+```
