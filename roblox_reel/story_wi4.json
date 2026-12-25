@@ -1,0 +1,300 @@
+{
+ "title": "Why Are Plane Windows Round?",
+ "out": "why_plane_windows_round.mp4",
+ "shots_module": "shots_wi4.py",
+ "narration_file": "assets/voice/wi4_narration_puck.wav",
+ "narration_words": "assets/voice/wi4_narration_words.json",
+ "narration_voice": "local Kokoro 'am_puck' (the hook faster and driven harder)",
+ "squeak_dir": "assets/voice",
+ "calls": {},
+ "hook_title": {
+  "lines": [
+   "WHY ARE PLANE",
+   "WINDOWS ROUND?"
+  ],
+  "end": 3.0
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE!"
+ ],
+ "beats": [
+  {
+   "text": "In *1954,* the world's newest jets started *falling* out of the sky.",
+   "shots": [
+    "c_hook"
+   ],
+   "narration": "In 1954, the world's newest jets started falling out of the sky."
+  },
+  {
+   "text": "And the reason... was hiding in their *windows.*",
+   "shots": [
+    "c_window_zoom"
+   ],
+   "narration": "And the reason... was hiding in their windows."
+  },
+  {
+   "text": "This is the *Comet...* the first *jet airliner* ever.",
+   "shots": [
+    "c_comet_reveal"
+   ],
+   "narration": "This is the Comet... the first jet airliner ever.",
+   "label": "FIRST JET AIRLINER"
+  },
+  {
+   "text": "It flew *higher* and *faster* than any plane before.",
+   "shots": [
+    "c_comet_fly"
+   ],
+   "narration": "It flew higher and faster than any plane before."
+  },
+  {
+   "text": "But in just a few months... two Comets *broke apart* in mid-air.",
+   "shots": [
+    "c_cloud_flash",
+    "c_newspaper"
+   ],
+   "narration": "But in just a few months... two Comets broke apart in mid-air."
+  },
+  {
+   "text": "Every Comet was *grounded.* Nobody knew *why.*",
+   "shots": [
+    "c_grounded",
+    "c_engineer_think"
+   ],
+   "narration": "Every Comet was grounded. Nobody knew why."
+  },
+  {
+   "text": "So engineers did something *crazy...* they put a whole Comet into a giant *water tank.*",
+   "shots": [
+    "c_idea",
+    "c_tank"
+   ],
+   "narration": "So engineers did something crazy... they put a whole Comet into a giant water tank."
+  },
+  {
+   "text": "They pumped it up and down... *again* and *again...* like *thousands* of real flights.",
+   "shots": [
+    "c_pump",
+    "c_counter"
+   ],
+   "narration": "They pumped it up and down... again and again... like thousands of real flights."
+  },
+  {
+   "text": "Until one day... *CRACK.*",
+   "shots": [
+    "c_crack"
+   ],
+   "narration": "Until one day... CRACK.",
+   "pause": 0.3
+  },
+  {
+   "text": "A tiny crack had started... at the *corner* of a *window.*",
+   "shots": [
+    "c_corner"
+   ],
+   "narration": "A tiny crack had started... at the corner of a window.",
+   "label": "THE CORNER"
+  },
+  {
+   "text": "Sharp *square* corners squeezed the metal... until it *tore.*",
+   "shots": [
+    "c_stress"
+   ],
+   "narration": "Sharp square corners squeezed the metal... until it tore."
+  },
+  {
+   "text": "That's why every plane window today... is *round.*",
+   "shots": [
+    "c_round"
+   ],
+   "narration": "That's why every plane window today... is round."
+  },
+  {
+   "text": "Look at *yours* next time you fly.",
+   "shots": [
+    "c_end"
+   ],
+   "narration": "Look at yours next time you fly."
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "c_hook",
+   0,
+   0.9
+  ],
+  [
+   "rumble",
+   "c_hook",
+   0,
+   0.6
+  ],
+  [
+   "drone",
+   "c_window_zoom",
+   0,
+   0.6
+  ],
+  [
+   "ding",
+   "c_window_zoom",
+   20,
+   0.6
+  ],
+  [
+   "shine",
+   "c_comet_reveal",
+   6,
+   0.5
+  ],
+  [
+   "rumble",
+   "c_comet_fly",
+   0,
+   0.8
+  ],
+  [
+   "zap",
+   "c_comet_fly",
+   10,
+   0.5
+  ],
+  [
+   "drone",
+   "c_cloud_flash",
+   0,
+   0.6
+  ],
+  [
+   "blast",
+   "c_cloud_flash",
+   18,
+   0.8
+  ],
+  [
+   "boom",
+   "c_newspaper",
+   2,
+   0.7
+  ],
+  [
+   "boom",
+   "c_grounded",
+   10,
+   0.8
+  ],
+  [
+   "drone",
+   "c_engineer_think",
+   0,
+   0.5
+  ],
+  [
+   "ding",
+   "c_idea",
+   8,
+   0.8
+  ],
+  [
+   "shine",
+   "c_idea",
+   8,
+   0.5
+  ],
+  [
+   "rumble",
+   "c_tank",
+   0,
+   0.5
+  ],
+  [
+   "click",
+   "c_pump",
+   6,
+   0.4
+  ],
+  [
+   "click",
+   "c_pump",
+   24,
+   0.4
+  ],
+  [
+   "click",
+   "c_pump",
+   42,
+   0.4
+  ],
+  [
+   "click",
+   "c_counter",
+   4,
+   0.5
+  ],
+  [
+   "click",
+   "c_counter",
+   16,
+   0.5
+  ],
+  [
+   "click",
+   "c_counter",
+   28,
+   0.5
+  ],
+  [
+   "heart",
+   "c_counter",
+   36,
+   0.8
+  ],
+  [
+   "boom",
+   "c_crack",
+   14,
+   1.1
+  ],
+  [
+   "blast",
+   "c_crack",
+   14,
+   0.6
+  ],
+  [
+   "drone",
+   "c_corner",
+   0,
+   0.6
+  ],
+  [
+   "ding",
+   "c_corner",
+   20,
+   0.5
+  ],
+  [
+   "shrink",
+   "c_stress",
+   10,
+   0.6
+  ],
+  [
+   "shine",
+   "c_round",
+   10,
+   0.6
+  ],
+  [
+   "ding",
+   "c_end",
+   8,
+   0.5
+  ]
+ ]
+}

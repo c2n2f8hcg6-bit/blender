@@ -290,3 +290,22 @@ export REEL_STORY=story_wi3.json REEL_BUILD=build_wi3
 python make_voice_ext.py build_wi3 && python build_scene.py && python render.py range 1 910 67 3
 python compose.py audio && python compose.py video      # -> build_wi3/which_helicopter.mp4
 ```
+
+## Facts #4: "Why are plane windows round?" (stickman series)
+Built on the structure of a reference reel the user liked: one character, a mystery in the first frame, the
+investigation, the answer about an everyday thing, a line for the viewer at the end. The true story: in 1954 two
+de Havilland Comets (the first jet airliner) broke up in the air; engineers put a whole Comet in a water tank and
+pressurised it again and again until a fatigue crack opened at the corner of a window. Windows have been rounded
+since.
+
+| File | What it does |
+|---|---|
+| `story_wi4.json` | Script (13 beats, 17 shots), hook title, labels, SFX cues |
+| `shots_wi4.py` | The Comet (split front/rear so it can break apart; square windows; gear; crack and highlight on one window), an airfield with hangars and a tower, the water tank with a control panel, lever, gauge and bubbles, a newspaper (PIL texture), a blueprint board (square vs round window), a modern cabin with a round window (boolean cut) in the air; the engineer (hard hat, glasses) with "?", "!" and a light bulb |
+| `assets/voice/wi4_narration_puck.wav`, `wi4_narration_words.json` | Local Kokoro "am_puck" narration with word times |
+
+```bash
+export REEL_STORY=story_wi4.json REEL_BUILD=build_wi4
+python make_voice_ext.py build_wi4 && python build_scene.py && python render.py range 1 1259 67 3
+python compose.py audio && python compose.py video      # -> build_wi4/why_plane_windows_round.mp4
+```
