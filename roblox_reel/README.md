@@ -309,3 +309,23 @@ export REEL_STORY=story_wi4.json REEL_BUILD=build_wi4
 python make_voice_ext.py build_wi4 && python build_scene.py && python render.py range 1 1259 67 3
 python compose.py audio && python compose.py video      # -> build_wi4/why_plane_windows_round.mp4
 ```
+
+## Episode 12: "No Firefighters" (In this town, grease fire)
+In this town there are no firefighters: if something catches fire, you put it out yourself. Frame one is the
+payoff: Leo throws water on a burning pan and a fireball hits the ceiling. Ten minutes earlier he was making
+fries for his mom's birthday, left the oil on high and went to the couch. A cutaway shows why water makes it
+worse (it sinks under the oil, flashes to steam, steam takes up about 1,600 times the space and throws the
+burning oil up); then Leo, covered in soot, does it right: heat off, lid on. Mom comes home to a black ceiling.
+The last line tells viewers to call the firefighters in real life.
+
+| File | What it does |
+|---|---|
+| `story_ep12.json` | Script (16 beats, 22 shots), hook title, labels, SFX cues (the scream is `wi1_scream.wav`) |
+| `shots_ep12.py` | The closed fire station in the town; kitchen and living room (counter, stove with a knob that turns, pan with oil, sink, fridge, birthday banner, couch, door), pan fire, fireball, smoke, ceiling scorch, water drops, glass, phone, oil bottle, lid; the cutaway pan (oil, water drop, steam, flying oil); Leo with an apron and soot, Mom with a shopping bag |
+| `assets/voice/ep12_narration_puck.wav`, `ep12_narration_words.json` | Local Kokoro "am_puck" narration with word times |
+
+```bash
+export REEL_STORY=story_ep12.json REEL_BUILD=build_ep12
+python make_voice_ext.py build_ep12 && python build_scene.py && python render.py range 1 1489 67 3
+python compose.py audio && python compose.py video      # -> build_ep12/no_firefighters.mp4
+```

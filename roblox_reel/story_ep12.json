@@ -1,0 +1,343 @@
+{
+ "title": "No Firefighters",
+ "out": "no_firefighters.mp4",
+ "shots_module": "shots_ep12.py",
+ "narration_file": "assets/voice/ep12_narration_puck.wav",
+ "narration_words": "assets/voice/ep12_narration_words.json",
+ "narration_voice": "local Kokoro 'am_puck' (the hook faster and driven harder)",
+ "squeak_dir": "assets/voice",
+ "calls": {},
+ "sfx_files": {
+  "scream": {
+   "file": "assets/voice/wi1_scream.wav"
+  }
+ },
+ "hook_title": {
+  "lines": [
+   "IN THIS TOWN...",
+   "NO FIREFIGHTERS!"
+  ],
+  "end": 3.0
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE!"
+ ],
+ "beats": [
+  {
+   "text": "In this town... there are *NO* firefighters.",
+   "shots": [
+    "k_hook"
+   ],
+   "narration": "In this town... there are NO firefighters.",
+   "pause": 0.3
+  },
+  {
+   "text": "If something catches *fire...* you have to put it out *YOURSELF.*",
+   "shots": [
+    "t_station"
+   ],
+   "narration": "If something catches fire... you have to put it out YOURSELF.",
+   "pause": 0.3
+  },
+  {
+   "text": "Today was Mom's *birthday...* and Leo wanted to make her *fries.*",
+   "shots": [
+    "k_rewind",
+    "k_birthday"
+   ],
+   "narration": "Today was Mom's birthday... and Leo wanted to make her fries.",
+   "label": "10 MINUTES EARLIER"
+  },
+  {
+   "text": "Lots of *oil,* the heat on *high...* and then his phone *buzzed.*",
+   "shots": [
+    "k_oil",
+    "k_knob",
+    "k_buzz"
+   ],
+   "narration": "Lots of oil, the heat on high... and then his phone buzzed."
+  },
+  {
+   "text": "Just *one minute* on the couch.",
+   "shots": [
+    "k_couch"
+   ],
+   "narration": "Just one minute on the couch."
+  },
+  {
+   "text": "Then he smelled *smoke.*",
+   "shots": [
+    "k_smell"
+   ],
+   "narration": "Then he smelled smoke."
+  },
+  {
+   "text": "The pan was on *fire...* and *nobody* was coming.",
+   "shots": [
+    "k_fire"
+   ],
+   "narration": "The pan was on fire... and nobody was coming."
+  },
+  {
+   "text": "So he did what most people think is *right...* he grabbed a glass of *water.*",
+   "shots": [
+    "k_panic",
+    "k_glass"
+   ],
+   "narration": "So he did what most people think is right... he grabbed a glass of water."
+  },
+  {
+   "text": "Big *mistake.*",
+   "shots": [
+    "k_throw"
+   ],
+   "narration": "Big mistake.",
+   "pause": 0.5
+  },
+  {
+   "text": "*Water* is heavier than *oil,* so it *sinks* right to the bottom...",
+   "shots": [
+    "x_sink"
+   ],
+   "narration": "Water is heavier than oil, so it sinks right to the bottom..."
+  },
+  {
+   "text": "where the super hot oil turns it into *steam* in a *split second.*",
+   "shots": [
+    "x_steam"
+   ],
+   "narration": "where the super hot oil turns it into steam in a split second."
+  },
+  {
+   "text": "Steam takes up about *sixteen hundred* times more space... so it *blasts* the burning oil into the air.",
+   "shots": [
+    "x_blast",
+    "k_fireball"
+   ],
+   "narration": "Steam takes up about sixteen hundred times more space... so it blasts the burning oil into the air.",
+   "label": "1,600x BIGGER"
+  },
+  {
+   "text": "But Leo didn't *give up.* Heat *off...* and a *lid* on top.",
+   "shots": [
+    "k_off",
+    "k_lid"
+   ],
+   "narration": "But Leo didn't give up. Heat off... and a lid on top.",
+   "label": "DO THIS"
+  },
+  {
+   "text": "No *air...* no *fire.*",
+   "shots": [
+    "k_out"
+   ],
+   "narration": "No air... no fire."
+  },
+  {
+   "text": "Mom came home to a *black ceiling...* and the best *birthday* story ever.",
+   "shots": [
+    "k_soot"
+   ],
+   "narration": "Mom came home to a black ceiling... and the best birthday story ever."
+  },
+  {
+   "text": "In real life, call the *firefighters...* but *NEVER* throw water on a burning pan!",
+   "shots": [
+    "k_end"
+   ],
+   "narration": "In real life, call the firefighters... but NEVER throw water on a burning pan!"
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "k_hook",
+   16,
+   1.0
+  ],
+  [
+   "blast",
+   "k_hook",
+   16,
+   0.9
+  ],
+  [
+   "scream",
+   "k_hook",
+   18,
+   0.7
+  ],
+  [
+   "rumble",
+   "k_hook",
+   16,
+   0.7
+  ],
+  [
+   "drone",
+   "t_station",
+   0,
+   0.6
+  ],
+  [
+   "boom",
+   "t_station",
+   20,
+   0.6
+  ],
+  [
+   "shrink",
+   "k_rewind",
+   0,
+   0.6
+  ],
+  [
+   "ding",
+   "k_birthday",
+   6,
+   0.6
+  ],
+  [
+   "click",
+   "k_knob",
+   8,
+   0.6
+  ],
+  [
+   "click",
+   "k_knob",
+   14,
+   0.5
+  ],
+  [
+   "ding",
+   "k_buzz",
+   2,
+   0.6
+  ],
+  [
+   "ding",
+   "k_buzz",
+   14,
+   0.5
+  ],
+  [
+   "drone",
+   "k_couch",
+   0,
+   0.4
+  ],
+  [
+   "shine",
+   "k_smell",
+   10,
+   0.4
+  ],
+  [
+   "crackle",
+   "k_fire",
+   0,
+   0.9
+  ],
+  [
+   "heart",
+   "k_fire",
+   6,
+   0.7
+  ],
+  [
+   "crackle",
+   "k_panic",
+   0,
+   0.7
+  ],
+  [
+   "click",
+   "k_glass",
+   6,
+   0.4
+  ],
+  [
+   "crackle",
+   "k_glass",
+   0,
+   0.5
+  ],
+  [
+   "heart",
+   "k_throw",
+   0,
+   0.9
+  ],
+  [
+   "drone",
+   "x_sink",
+   0,
+   0.5
+  ],
+  [
+   "zap",
+   "x_steam",
+   12,
+   0.6
+  ],
+  [
+   "blast",
+   "x_blast",
+   10,
+   0.9
+  ],
+  [
+   "boom",
+   "k_fireball",
+   4,
+   1.0
+  ],
+  [
+   "rumble",
+   "k_fireball",
+   4,
+   0.7
+  ],
+  [
+   "click",
+   "k_off",
+   10,
+   0.6
+  ],
+  [
+   "shield",
+   "k_lid",
+   14,
+   0.6
+  ],
+  [
+   "ding",
+   "k_out",
+   12,
+   0.7
+  ],
+  [
+   "shine",
+   "k_out",
+   12,
+   0.5
+  ],
+  [
+   "shrink",
+   "k_soot",
+   18,
+   0.5
+  ],
+  [
+   "ding",
+   "k_end",
+   6,
+   0.5
+  ]
+ ]
+}
