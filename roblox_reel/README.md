@@ -329,3 +329,22 @@ export REEL_STORY=story_ep12.json REEL_BUILD=build_ep12
 python make_voice_ext.py build_ep12 && python build_scene.py && python render.py range 1 1489 67 3
 python compose.py audio && python compose.py video      # -> build_ep12/no_firefighters.mp4
 ```
+
+## Episode 13: "She Called Her Teacher MOM" (everyday embarrassing moment)
+Picked from what was breaking out in animated Shorts at the time (family and school feelings, a premise in the
+title, a twist): frame one is the embarrassing moment itself. New girl Mia raises her hand, "Mom, can I go to
+the bathroom?", the class laughs and the nickname follows her down the hall and to lunch. Next class cool kid
+Jay raises his hand, "DAD! Can I sharpen my pencil?", then Sam, "Grandma...", then the whole class; the teacher
+laughs and nobody remembers what Mia said. Jay winks. Ends on a question for the comments.
+
+| File | What it does |
+|---|---|
+| `story_ep13.json` | Script (17 beats: narration plus five character calls), hook title, SFX cues |
+| `shots_ep13.py` | Classroom (board, nine desks and chairs, teacher's desk, windows, door), hallway with lockers, cafeteria; Mia (blush, red face, shrinking), Jay (cap and shades), Sam, Tom, Mrs. Green and five more kids; laughing, pointing, hands up, head turns |
+| `assets/voice/ep13_*` | Local Kokoro narration (`af_heart`) with word times; the kids' lines and two class laughs (pitched Kokoro voices) |
+
+```bash
+export REEL_STORY=story_ep13.json REEL_BUILD=build_ep13
+python make_voice_ext.py build_ep13 && python build_scene.py && python render.py range 1 1221 67 3
+python compose.py audio && python compose.py video      # -> build_ep13/she_called_her_teacher_mom.mp4
+```

@@ -1,0 +1,336 @@
+{
+ "title": "She Called Her Teacher MOM",
+ "out": "she_called_her_teacher_mom.mp4",
+ "shots_module": "shots_ep13.py",
+ "narration_file": "assets/voice/ep13_narration_heart.wav",
+ "narration_words": "assets/voice/ep13_narration_words.json",
+ "narration_voice": "local Kokoro 'af_heart'; kids: af_sky, am_puck, am_echo, am_fenrir (pitched up)",
+ "squeak_dir": "assets/voice",
+ "calls": {
+  "mia": {
+   "file": "assets/voice/ep13_mia_call.wav",
+   "words": [
+    [
+     0.0,
+     0.26
+    ],
+    [
+     0.3,
+     0.49
+    ],
+    [
+     0.53,
+     0.63
+    ],
+    [
+     0.67,
+     0.81
+    ],
+    [
+     0.85,
+     0.99
+    ],
+    [
+     1.03,
+     1.22
+    ],
+    [
+     1.26,
+     1.83
+    ]
+   ]
+  },
+  "tease": {
+   "file": "assets/voice/ep13_tease_call.wav",
+   "words": [
+    [
+     0.0,
+     0.18
+    ],
+    [
+     0.22,
+     0.49
+    ],
+    [
+     0.53,
+     0.81
+    ]
+   ]
+  },
+  "jay": {
+   "file": "assets/voice/ep13_jay_call.wav",
+   "words": [
+    [
+     0.0,
+     0.27
+    ],
+    [
+     0.31,
+     0.45
+    ],
+    [
+     0.49,
+     0.56
+    ],
+    [
+     0.6,
+     0.9
+    ],
+    [
+     0.94,
+     1.05
+    ],
+    [
+     1.09,
+     1.47
+    ]
+   ]
+  },
+  "sam": {
+   "file": "assets/voice/ep13_sam_call.wav",
+   "words": [
+    [
+     0.0,
+     0.45
+    ],
+    [
+     0.49,
+     0.67
+    ],
+    [
+     0.71,
+     0.81
+    ],
+    [
+     0.85,
+     1.08
+    ],
+    [
+     1.12,
+     1.31
+    ],
+    [
+     1.35,
+     1.82
+    ]
+   ]
+  },
+  "laugh": {
+   "file": "assets/voice/ep13_laugh_call.wav",
+   "words": [
+    [
+     0.05,
+     2.1999999999999997
+    ]
+   ]
+  },
+  "laugh2": {
+   "file": "assets/voice/ep13_laugh2_call.wav",
+   "words": [
+    [
+     0.05,
+     2.5999999999999996
+    ]
+   ]
+  }
+ },
+ "hook_title": {
+  "lines": [
+   "SHE CALLED HER",
+   "TEACHER MOM!"
+  ],
+  "end": 2.6
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE!"
+ ],
+ "beats": [
+  {
+   "text": "\"*Mom,* can I go to the *bathroom?*\"",
+   "shots": [
+    "c_hook"
+   ],
+   "squeak": "happy",
+   "call": "mia",
+   "pause": 0.1
+  },
+  {
+   "text": "*HAHAHA!*",
+   "shots": [
+    "c_laugh"
+   ],
+   "squeak": "happy",
+   "call": "laugh"
+  },
+  {
+   "text": "It was Mia's *first week* at a *new school.*",
+   "shots": [
+    "c_shrink"
+   ],
+   "narration": "It was Mia's first week at a new school."
+  },
+  {
+   "text": "And now *everyone* had a *new name* for her.",
+   "shots": [
+    "c_hall"
+   ],
+   "narration": "And now everyone had a new name for her."
+  },
+  {
+   "text": "\"Hey, *mommy's girl!*\"",
+   "shots": [
+    "c_tease"
+   ],
+   "squeak": "happy",
+   "call": "tease"
+  },
+  {
+   "text": "At lunch, she sat *alone...* and wished she could just *disappear.*",
+   "shots": [
+    "c_lunch"
+   ],
+   "narration": "At lunch, she sat alone... and wished she could just disappear."
+  },
+  {
+   "text": "Then, in the next class... *Jay* raised his hand.",
+   "shots": [
+    "c_jay"
+   ],
+   "narration": "Then, in the next class... Jay raised his hand."
+  },
+  {
+   "text": "\"*DAD!* Can I sharpen my *pencil?*\"",
+   "shots": [
+    "c_jay_call"
+   ],
+   "squeak": "happy",
+   "call": "jay",
+   "pause": 0.2
+  },
+  {
+   "text": "Mrs. Green... is a *woman.*",
+   "shots": [
+    "c_teacher_face"
+   ],
+   "narration": "Mrs. Green... is a woman."
+  },
+  {
+   "text": "*HAHAHA!*",
+   "shots": [
+    "c_laugh2"
+   ],
+   "squeak": "happy",
+   "call": "laugh2"
+  },
+  {
+   "text": "Then *Sam* raised his hand *too.*",
+   "shots": [
+    "c_sam"
+   ],
+   "narration": "Then Sam raised his hand too."
+  },
+  {
+   "text": "\"*Grandma,* can I open the *window?*\"",
+   "shots": [
+    "c_sam_call"
+   ],
+   "squeak": "happy",
+   "call": "sam"
+  },
+  {
+   "text": "*One by one...* the *whole class* did it.",
+   "shots": [
+    "c_all"
+   ],
+   "narration": "One by one... the whole class did it."
+  },
+  {
+   "text": "Even the *teacher* was *laughing.*",
+   "shots": [
+    "c_teacher_laugh"
+   ],
+   "narration": "Even the teacher was laughing."
+  },
+  {
+   "text": "And *nobody* remembered what Mia said *anymore.*",
+   "shots": [
+    "c_mia_smile"
+   ],
+   "narration": "And nobody remembered what Mia said anymore."
+  },
+  {
+   "text": "Jay just *winked* at her.",
+   "shots": [
+    "c_wink"
+   ],
+   "narration": "Jay just winked at her."
+  },
+  {
+   "text": "Have *you* ever called your teacher *mom?* Tell me *below!*",
+   "shots": [
+    "c_end"
+   ],
+   "narration": "Have you ever called your teacher mom? Tell me below!"
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "c_hook",
+   30,
+   0.6
+  ],
+  [
+   "shrink",
+   "c_shrink",
+   6,
+   0.7
+  ],
+  [
+   "drone",
+   "c_lunch",
+   0,
+   0.5
+  ],
+  [
+   "ding",
+   "c_jay",
+   10,
+   0.5
+  ],
+  [
+   "boom",
+   "c_teacher_face",
+   4,
+   0.5
+  ],
+  [
+   "click",
+   "c_sam",
+   6,
+   0.4
+  ],
+  [
+   "shine",
+   "c_mia_smile",
+   8,
+   0.6
+  ],
+  [
+   "ding",
+   "c_wink",
+   10,
+   0.7
+  ],
+  [
+   "ding",
+   "c_end",
+   6,
+   0.5
+  ]
+ ]
+}
