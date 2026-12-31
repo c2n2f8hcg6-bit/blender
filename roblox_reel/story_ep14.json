@@ -1,0 +1,349 @@
+{
+ "title": "He Forgot His Gym Shoes",
+ "out": "he_forgot_his_gym_shoes.mp4",
+ "shots_module": "shots_ep14.py",
+ "narration_file": "assets/voice/ep14_narration_heart.wav",
+ "narration_words": "assets/voice/ep14_narration_words.json",
+ "narration_voice": "local Kokoro 'af_heart'; coach am_onyx, Brock am_fenrir, the class (pitched Kokoro voices)",
+ "squeak_dir": "assets/voice",
+ "calls": {
+  "coach": {
+   "file": "assets/voice/ep14_coach_call.wav",
+   "words": [
+    [
+     0.0,
+     0.12
+    ],
+    [
+     0.16,
+     0.52
+    ],
+    [
+     0.56,
+     0.75
+    ],
+    [
+     0.79,
+     0.95
+    ],
+    [
+     0.99,
+     1.19
+    ],
+    [
+     1.23,
+     1.34
+    ],
+    [
+     1.38,
+     1.58
+    ],
+    [
+     1.62,
+     1.98
+    ]
+   ]
+  },
+  "brock": {
+   "file": "assets/voice/ep14_brock_call.wav",
+   "words": [
+    [
+     0.0,
+     0.35
+    ],
+    [
+     0.39,
+     0.57
+    ],
+    [
+     0.61,
+     0.74
+    ],
+    [
+     0.78,
+     1.04
+    ],
+    [
+     1.08,
+     1.44
+    ]
+   ]
+  },
+  "laugh": {
+   "file": "assets/voice/ep14_laugh_call.wav",
+   "words": [
+    [
+     0.05,
+     2.1999999999999997
+    ]
+   ]
+  },
+  "chant": {
+   "file": "assets/voice/ep14_chant_call.wav",
+   "words": [
+    [
+     0.05,
+     1.1
+    ],
+    [
+     1.15,
+     2.4
+    ]
+   ]
+  }
+ },
+ "hook_title": {
+  "lines": [
+   "HE FORGOT HIS",
+   "GYM SHOES..."
+  ],
+  "end": 2.8
+ },
+ "music": false,
+ "loudness": -12,
+ "true_peak": -2.0,
+ "end_card": [
+  "FOLLOW FOR",
+  "MORE!"
+ ],
+ "beats": [
+  {
+   "text": "\"No shoes? Then you play in your *SOCKS!*\"",
+   "shots": [
+    "g_hook"
+   ],
+   "squeak": "happy",
+   "call": "coach",
+   "pause": 0.1
+  },
+  {
+   "text": "*HAHAHA!*",
+   "shots": [
+    "g_laugh"
+   ],
+   "squeak": "happy",
+   "call": "laugh"
+  },
+  {
+   "text": "Leo *forgot* his gym *shoes.*",
+   "shots": [
+    "g_forgot"
+   ],
+   "narration": "Leo forgot his gym shoes."
+  },
+  {
+   "text": "And this morning... he grabbed the *first socks* he could find.",
+   "shots": [
+    "g_morning"
+   ],
+   "narration": "And this morning... he grabbed the first socks he could find.",
+   "label": "THIS MORNING"
+  },
+  {
+   "text": "His little sister's *pink unicorn* socks.",
+   "shots": [
+    "g_socks"
+   ],
+   "narration": "His little sister's pink unicorn socks."
+  },
+  {
+   "text": "And today was *dodgeball.*",
+   "shots": [
+    "g_balls"
+   ],
+   "narration": "And today was dodgeball."
+  },
+  {
+   "text": "\"*Unicorn boy* is going *down!*\"",
+   "shots": [
+    "g_brock"
+   ],
+   "squeak": "happy",
+   "call": "brock"
+  },
+  {
+   "text": "*Brock* threw the ball as *hard* as he could...",
+   "shots": [
+    "g_throw"
+   ],
+   "narration": "Brock threw the ball as hard as he could..."
+  },
+  {
+   "text": "Leo tried to *run...* but in socks, the floor was like *ice.*",
+   "shots": [
+    "g_slip"
+   ],
+   "narration": "Leo tried to run... but in socks, the floor was like ice."
+  },
+  {
+   "text": "He *slipped...* and the ball missed him by an *inch.*",
+   "shots": [
+    "g_miss"
+   ],
+   "narration": "He slipped... and the ball missed him by an inch."
+  },
+  {
+   "text": "Then he *slid* again... and *again.*",
+   "shots": [
+    "g_slide1",
+    "g_slide2"
+   ],
+   "narration": "Then he slid again... and again."
+  },
+  {
+   "text": "*Nobody* could hit him.",
+   "shots": [
+    "g_nohit"
+   ],
+   "narration": "Nobody could hit him."
+  },
+  {
+   "text": "He slid across the *whole gym...* and *caught* the last ball.",
+   "shots": [
+    "g_catch"
+   ],
+   "narration": "He slid across the whole gym... and caught the last ball."
+  },
+  {
+   "text": "Brock was *OUT.*",
+   "shots": [
+    "g_out"
+   ],
+   "narration": "Brock was OUT."
+  },
+  {
+   "text": "*UNICORN!* *UNICORN!*",
+   "shots": [
+    "g_chant"
+   ],
+   "squeak": "happy",
+   "call": "chant"
+  },
+  {
+   "text": "The *next day...* the *whole class* came in socks.",
+   "shots": [
+    "g_nextday"
+   ],
+   "narration": "The next day... the whole class came in socks.",
+   "label": "THE NEXT DAY"
+  },
+  {
+   "text": "Even the *coach.*",
+   "shots": [
+    "g_coach_socks"
+   ],
+   "narration": "Even the coach."
+  },
+  {
+   "text": "What's the worst thing *YOU* forgot for school? *Comment below!*",
+   "shots": [
+    "g_end"
+   ],
+   "narration": "What's the worst thing YOU forgot for school? Comment below!"
+  }
+ ],
+ "sfx": [
+  [
+   "boom",
+   "g_hook",
+   0,
+   0.5
+  ],
+  [
+   "shrink",
+   "g_forgot",
+   4,
+   0.5
+  ],
+  [
+   "shine",
+   "g_socks",
+   4,
+   0.7
+  ],
+  [
+   "ding",
+   "g_balls",
+   8,
+   0.6
+  ],
+  [
+   "rumble",
+   "g_brock",
+   0,
+   0.4
+  ],
+  [
+   "blast",
+   "g_throw",
+   14,
+   0.5
+  ],
+  [
+   "zap",
+   "g_slip",
+   18,
+   0.5
+  ],
+  [
+   "zap",
+   "g_miss",
+   10,
+   0.6
+  ],
+  [
+   "zap",
+   "g_slide1",
+   4,
+   0.5
+  ],
+  [
+   "zap",
+   "g_slide2",
+   4,
+   0.5
+  ],
+  [
+   "zap",
+   "g_nohit",
+   6,
+   0.4
+  ],
+  [
+   "zap",
+   "g_nohit",
+   20,
+   0.4
+  ],
+  [
+   "click",
+   "g_catch",
+   30,
+   0.6
+  ],
+  [
+   "boom",
+   "g_out",
+   4,
+   0.7
+  ],
+  [
+   "shine",
+   "g_nextday",
+   8,
+   0.5
+  ],
+  [
+   "ding",
+   "g_coach_socks",
+   8,
+   0.7
+  ],
+  [
+   "ding",
+   "g_end",
+   6,
+   0.5
+  ]
+ ]
+}

@@ -348,3 +348,21 @@ export REEL_STORY=story_ep13.json REEL_BUILD=build_ep13
 python make_voice_ext.py build_ep13 && python build_scene.py && python render.py range 1 1221 67 3
 python compose.py audio && python compose.py video      # -> build_ep13/she_called_her_teacher_mom.mp4
 ```
+
+## Episode 14: "He Forgot His Gym Shoes" (everyday embarrassing moment)
+The user's idea: Leo forgot his gym shoes and has to play in socks, and the socks he grabbed this morning are
+his little sister's pink unicorn socks. The class laughs. It is dodgeball day; in socks the gym floor is like
+ice, so he slips under Brock's throw, slides past every ball and catches the last one. Brock is out, the class
+chants "Unicorn!", and the next day everyone comes in socks, even the coach. Ends on a question for comments.
+
+| File | What it does |
+|---|---|
+| `story_ep14.json` | Script (18 beats: narration plus the coach, Brock, a class laugh and a chant), hook title, labels, SFX cues |
+| `shots_ep14.py` | A gym (glossy planks, court lines, hoops, bleachers, ball rack, banner) and Leo's bedroom; socks and sneakers on every kid (`feet()` swaps them), unicorn socks with horns and twinkling sparkles; balls thrown on arcs, slides with a speed trail, laughing, cheering |
+| `assets/voice/ep14_*` | Local Kokoro narration (`af_heart`) with word times; coach, Brock, the laugh and the chant |
+
+```bash
+export REEL_STORY=story_ep14.json REEL_BUILD=build_ep14
+python make_voice_ext.py build_ep14 && python build_scene.py && python render.py range 1 1325 67 3
+python compose.py audio && python compose.py video      # -> build_ep14/he_forgot_his_gym_shoes.mp4
+```
